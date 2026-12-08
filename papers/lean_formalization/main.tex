@@ -1,0 +1,516 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[obeyspaces]{url}
+\def\UrlBreaks{\do\/\do-\do:\do_\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9\do a\do b\do c\do d\do e\do f}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+\DeclareMicrotypeSet*[expansion]{bodytext}{encoding=*,size=normalsize}
+\raggedbottom
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Mod}[1]{\,(\mathrm{mod}\,#1)}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\RE}{\mathrm{RE}}
+\newcommand{\QRH}{\mathrm{QRH}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\maj}{\mathrm{maj}}
+\newcommand{\mem}{\mathrm{mem}}
+\newcommand{\mom}{\mathrm{mom}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\DeclareUrlCommand\codeurl{\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}\def\UrlBigBreaks{}}
+\DeclareRobustCommand{\code}[1]{\ifmmode\text{\texttt{\small\detokenize{#1}}}\else\codeurl{#1}\fi}
+
+\title[Formalized Proof of $\Omega(N - p) = 27$ in Lean~4]{A Formalized Proof of Prime Representations \texorpdfstring{$N = \lowercase{p} + \lowercase{m}$}{N = p + m} with Fixed Odd \texorpdfstring{$\Omega(N - \lowercase{p}) = 27$}{Omega(N - p) = 27} in Lean~4}
+\author{Bradley Arthur Taylor}
+\date{December 8, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present a machine-checked Lean~4 formalization proving a conditional implication: assuming a zero-free half-plane $\QRH(\theta)$ ($1/2 \le \theta < 1$) for primitive Dirichlet $L$-functions together with two classical theorems---the de la Vall\'ee Poussin M\"obius bound and the Bombieri--Vinogradov theorem in Chebyshev $\psi$-form (or alternatively Dirichlet GRH together with the Ernvall-Hyt\"onen--Paloj\"arvi and RH $\psi$-bounds in arithmetic progressions)---every sufficiently large even integer $N$ admits a prime $p \in (N/4, N/2]$ such that $\Omega(N - p) = 27$. No zero-free half-plane $\Re s > \theta$ with $\theta < 1$ was known prior to autumn 2026; today it rests on two external, unrefereed Lean developments on newer toolchains that have not yet been built together with this codebase. Inside Lean~4, the entire intermediate analytic and combinatorial chain is proved from first principles without non-classical black boxes: (i) an elementary $3/4$-exponent Kloosterman bound for all moduli via Kloosterman's 1926 fourth-moment argument and Hensel linearization, bypassing algebraic geometry; (ii) the entire \emph{unconditional} reflected minor-arc operator estimate~\textup{(RE1)}, including the determinant-$N$ root-counting lemma, projective block-diagonality, Minkowski primitive lattice block sizes, exact $N$-conjugacy, $J_0$-shear transfer, all local return-moment walk contractions of L\"u--Wang--Wu, one-edge excluded-endpoint removal, and exact bilinear recovery of $Q_Y^{\sgn} - Q_Y^{(N),\maj}$; (iii) the reflected major-arc estimate~\textup{(RE2)} together with a self-contained uniform smoothed-Perron proof passing from $\QRH(\theta)$ to twisted prime sums via discrete Abel summation, local holomorphic logarithms, Borel--Carath\'eodory, Cauchy derivative estimates, Fourier inversion, and rectangle contour shifting; and (iv) the sifted Vaughan decomposition, Type~I/II estimates, partial summation, and formal reductions from the textbook Chebyshev-$\psi$ sources. Formalization architecture, dependency pinning, source manifest, and verification details are given in \S\ref{sec:verification}.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+% ============================================================================
+\section{Introduction and Scope of Formalization}\label{sec:intro}
+% ============================================================================
+
+Let $N$ be a large even integer, and let $\Omega(n)$ denote the number of prime factors of $n$ counted with multiplicity (in Mathlib, \code{ArithmeticFunction.cardFactors n}, equivalently \code{n.primeFactorsList.length}). Chen's theorem~\cite{Chen1973} proves that every sufficiently large even integer $N$ can be written as $N = p + u$ with $p$ prime and $\Omega(u) \le 2$, but does not rule out $\Omega(u) = 2$ for every witness. A complementary line of work initiated by L\"u--Wang--Wu~\cite{LWW2026v2} (for fixed shifts $n + h$) and adapted by Aquila~\cite{Aquila2026} to the reflected shift $N - p$ reduces the existence of a prime $p \in (N/4, N/2]$ with a \emph{fixed odd} value of $\Omega(N - p)$ to a reflected bilinear dispersion estimate $\RE(\cB_{\exp}, \theta)$ consisting of a minor-arc comparison bound~\textup{(RE1)} and a major-arc cancellation bound~\textup{(RE2)} under a zero-free half-plane $\QRH(\theta)$ for Dirichlet $L$-functions.
+
+In the unpublished companion analytic manuscript~\cite{Companion2026}, Hypothesis $\RE(\cB_{\exp}, \theta)$ was discharged in prose across all Type~II boxes, giving $\Omega(N - p) = 27$ under the conservative operator parameters ($K = 26$ auxiliary prime bands, retaining the global walk count of~\cite{LWW2026v2}) and proposing $\Omega(N - p) = 9$ under sharpened parameters ($K = 8$; the sharpened $\Omega = 9$ argument is not part of the present Lean formalization). That prose proof, however, imported several substantial analytic black boxes: the Weil--Estermann bound for Kloosterman sums~\cite{Estermann1961}, the local operator and good-state estimates~\textup{(4.26)--(4.31)} and \textup{(4.119)--(4.147)} of~\cite{LWW2026v2}, the one-dimensional upper-bound sieve, and the uniform Perron contour-shift estimate passing from $\QRH(\theta)$ to twisted prime sums.
+
+The purpose of the present paper is to document and explain a complete Lean~4 formalization of the $\Omega(N - p) = 27$ theorem that \emph{eliminates every one of those intermediate black boxes inside Lean}. Specifically, the 36-module, 92{,}731-line formalization rooted at \code{ConcreteOmega27Perron.lean} proves inside Lean~4 (\code{v4.30.0-rc2} + Mathlib):
+\begin{enumerate}
+\item an elementary $3/4$-exponent bound for complete Kloosterman sums $K_t(A, B)$ for \emph{all} moduli $t \ge 1$ (\code{KloostermanFourthMoment.lean}), following Kloosterman's 1926 fourth-moment method~\cite{Kloosterman1926} and completely replacing Weil--Estermann;
+\item the entire unconditional reflected minor-arc estimate~\textup{(RE1)} (\S\ref{sec:re1}), proving from scratch every L\"u--Wang--Wu good-state, return-moment, high-rank, low-rank, first-excess, and unmodified-edge bound together with all reflected $N$-scaling ingredients and exact recovery of the bilinear form $Q_Y^{\sgn} - Q_Y^{(N),\maj}$;
+\item the entire reflected major-arc estimate~\textup{(RE2)} (\S\ref{sec:re2}), \emph{including} a self-contained uniform smoothed-Perron formalization (\S\ref{sec:perron}) deriving the twisted prime-sum bound directly from Dirichlet $L$-function nonvanishing $\QRH(\theta)$ for any $1/2 \le \theta < 1$;
+\item the complete sifted Vaughan decomposition, Type~I estimate (via elementary Bonferroni inclusion--exclusion rather than an imported sieve theorem), Type~II trapezoidal Fourier smoothing, partial summation, and final deduction of $\Omega(N - p) = 27$ (\S\ref{sec:typeI-deduction});
+\item formal bridges (\S\ref{sec:audit}) reducing the analytic interfaces of the main theorem to the two external zero-free half-plane Lean declarations (Alp\"oge's Dirichlet GRH declaration~\cite{Alpoge2026} and OpenAI's $\QRH(7/8)$ declaration~\cite{QRH2026}, neither yet merged into this toolchain) together with standard classical textbook statements: the de la Vall\'ee Poussin / Vinogradov--Korobov M\"obius bounds~\cite{MV2007,IK2004}, Bombieri--Vinogradov in $\psi$-form~\cite{Davenport2000,IK2004}, and Ernvall-Hyt\"onen--Paloj\"arvi Theorem~3~\cite{EHP2022}.
+\end{enumerate}
+
+\subsection{Explicit Statement of the Verified Main Theorems}\label{subsec:main-theorems}
+
+We first record the exact formal definitions of the three minimal external analytic hypotheses.
+
+\begin{definition}[Formalized External Analytic Inputs]\label{def:external-inputs}
+In \code{ConcreteOmega27AnalyticSources.lean} and \code{ConcreteOmega27SourceAudit.lean}, define:
+\begin{enumerate}
+\item \emph{Dirichlet $L$-function nonvanishing:} For $\theta \in [1/2, 1)$,
+\begin{align*}
+ \code{QRH}\,\theta &:\iff \forall q \ge 1,\ \chi \bmod q,\ s \in \CC,\ \theta < \Re s \wedge s \ne 1 \Rightarrow L(s, \chi) \ne 0, \\
+ \code{QRHStrong}\,\theta &:\iff \forall q \ge 1,\ \chi \bmod q,\ s \in \CC,\ \theta < \Re s \wedge (\chi \ne 1 \vee s \ne 1) \Rightarrow L(s, \chi) \ne 0, \\
+ \code{QRHPrimitive}\,\theta &:\iff \forall f \ge 1,\ \psi \bmod f \text{ primitive},\ s \in \CC,\ \theta < \Re s \wedge (\psi \ne 1 \vee s \ne 1) \Rightarrow L(s, \psi) \ne 0.
+\end{align*}
+\item \emph{Classical M\"obius bound (\code{DeLaValleePoussinMobius}):} There exist $c > 0$ and $C \ge 0$ such that for all real $y \ge 2$,
+\[
+ \left|\sum_{1 \le n \le \lfloor y \rfloor} \mu(n)\right| \le C y \exp\!\bigl(-c \sqrt{\log y}\bigr).
+\]
+(This follows formally from the Vinogradov--Korobov bound \code{VinogradovKorobovMobiusExact} with exponent $(\log y)^{3/5} (\log\log y)^{-1/5}$ for $y \ge 3$.)
+\item \emph{Progression bounds in Chebyshev $\psi$-form:} Put $\psi(z; m, c) := \sum_{\substack{1 \le n \le \lfloor z \rfloor \\ n \equiv c \Mod{m}}} \Lambda(n)$.
+\begin{itemize}
+\item \code{BombieriVinogradovPsi}: for every $A > 0$, there exist $B > 0$ and $C \ge 0$ such that for all $H \ge 2$, $1 \le Q \le H^{1/2}/(\log H)^B$, and any reduced classes $c(m)$ with $(c(m), m) = 1$ and endpoints $z(m) \in [2, H]$,
+\[
+ \sum_{1 \le m \le \lfloor Q \rfloor} \left|\psi\bigl(z(m); m, c(m)\bigr) - \frac{z(m)}{\varphi(m)}\right| \le \frac{C H}{(\log H)^A}.
+\]
+\item \code{EHP2022Theorem1Psi} (qualitative form of~\cite[Theorem~3]{EHP2022}) and \code{RHPsiBound}: there exist $C_1, C_2 \ge 0$ such that
+\begin{align*}
+ \bigl|\psi(z; m, c) - z/\varphi(m)\bigr| &\le C_1 z^{1/2} (\log(2mz))^2 \qquad (m \ge 3,\ (c, m) = 1,\ z \ge m), \\
+ \bigl|\psi(z) - z\bigr| &\le C_2 z^{1/2} (\log(2z))^2 \qquad (z \ge 2).
+\end{align*}
+\end{itemize}
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Formalized Main Theorem --- General $\QRH(\theta)$ + Bombieri--Vinogradov Route]\label{thm:lean-main-bv}
+\emph{(\code{ConcreteOmega27Perron.exists_prime_omega27_of_qrh_dlvp_bv}.)}
+Let $\theta \in [1/2, 1)$. Assume $\code{QRHPrimitive}\,\theta$, \code{DeLaValleePoussinMobius}, and \code{BombieriVinogradovPsi}. Then there exists $N_0 \in \NN$ such that for every even integer $N \ge N_0$, there exists a prime $p$ with $N/4 < p \le N/2$ and
+\[
+ \Omega(N - p) = 27
+\]
+\textup{(formalized simultaneously as \code{ArithmeticFunction.cardFactors (N - p) = 27} and \code{(N - p).primeFactorsList.length = 27})}.
+\end{theorem}
+
+\begin{theorem}[Formalized Main Theorem --- Dirichlet GRH + Effective Progression Route]\label{thm:lean-main-grh}
+\emph{(\code{ConcreteOmega27Perron.exists_prime_omega27_of_dirichlet_grh_dlvp_ehp}.)}
+Assume \code{QRHStrong (1 / 2)}, \code{DeLaValleePoussinMobius}, \code{EHP2022Theorem1Psi}, and \code{RHPsiBound}. Then there exists $N_0 \in \NN$ such that every even integer $N \ge N_0$ admits a prime $p \in (N/4, N/2]$ with $\Omega(N - p) = 27$.
+\end{theorem}
+
+\begin{remark}[Honest Boundary of Machine Verification, Effectiveness, and External Status]\label{rem:honest-boundary}
+In Theorems~\ref{thm:lean-main-bv}--\ref{thm:lean-main-grh}, every step of the implication from the named hypotheses to $\Omega(N - p) = 27$ is type-checked by Lean~4 using only the three standard axioms \code{[propext, Classical.choice, Quot.sound]}. In particular, the uniform Perron bridge $\QRH(\theta) \implies \code{QRHPrimeSumInput}\,\theta$ is \emph{proved inside Lean}, not assumed. What remains unformalized inside this repository is strictly the proof of the external hypotheses themselves: the two classical theorems \code{DeLaValleePoussinMobius} and \code{BombieriVinogradovPsi} (or, on the alternative GRH route of Theorem~\ref{thm:lean-main-grh}, \code{EHP2022Theorem1Psi} and \code{RHPsiBound}, included to offer a progression interface proved directly under GRH rather than via the large sieve), together with the zero-free half-plane $\code{QRHPrimitive}\,\theta$ (or \code{QRHStrong (1 / 2)}). No zero-free half-plane $\Re s > \theta$ with $\theta < 1$ was known prior to autumn 2026; today \code{QRHStrong (1 / 2)} matches Alp\"oge's unrefereed Lean~4.33.1 declaration \code{LFunction_ne_zero_of_half_lt_re}~\cite{Alpoge2026} verbatim and \code{QRHStrong (7 / 8)} is equivalent to OpenAI's unrefereed Lean~4.34.1 declaration~\cite{QRH2026}, neither of which has been compiled in a shared build with our Lean~4.30.0-rc2 codebase. The threshold $N_0$ is purely existential in the Lean statements and astronomically large: even disjointness of the $26$ consecutive prime bands $P_i^N$ requires $L^{1/27000} \ge 2$, i.e., $\log N \ge 2^{27000} \approx 10^{8128}$.
+\end{remark}
+
+% ============================================================================
+\section{Conservative Parameter Datum and Setup}\label{sec:setup}
+% ============================================================================
+
+The Lean formalization works directly with the concrete conservative datum of Theorem~1.5 in the companion manuscript:
+\begin{gather*}
+ K = 26, \qquad a_i = \frac{1}{1000} + \frac{i}{27000} \in (0.001, 0.002) \quad (1 \le i \le 26), \qquad \gamma_Z = 0.24, \\
+ \eta = 0.495, \qquad b = 0.498, \qquad \gamma_B = 0.996, \qquad \gamma_M = 0.996, \\
+ A = 5.200, \qquad E_{\mom} = 5.750, \qquad G = 5.800, \qquad A_0 = 7.
+\end{gather*}
+For an even integer $N$ and scale parameter $L = \log x$ (with $x = N/4$ in the final deduction), put $Z := \exp(L^{0.24})$ and define the $26$ punctured prime bands
+\[
+ P_i^N := \bigl\{p \text{ prime} : \exp(L^{a_i}) < p \le \exp(2 L^{a_i}),\ p \nmid N\bigr\}, \qquad V_i^N := \sum_{p \in P_i^N} \frac{1}{p},
+\]
+and the mark set $A_N := \{p_1 \cdots p_{26} : p_i \in P_i^N\ (1 \le i \le 26)\}$. Explicit smooth cutoffs $\psi_0$ (supported on $[1, 4]$ with $\sum_{k \in \ZZ} \psi_0(u/2^k) = 1$) and $\psi_1$ (supported on $[-8, 8]$ with $\psi_1 \equiv 1$ on $[-4, 4]$) are constructed in \code{ConcreteOmega27AnalyticIngredients.lean}, together with the major-arc set $\fM_1$ of height $L^7$ and width $2 L^7 / Y$, the reflected kernel
+\[
+ H_N(t; a, b) := \psi_1\!\left(\frac{t}{NY}\right) \ind_{N \mid t} \int_{\fM_1} \e\!\left(\phi\!\left(\frac{t}{N} - b + a\right)\right) d\phi,
+\]
+and the exact bilinear forms $Q_Y^{\sgn}(\alpha, \beta)$ and $Q_Y^{(N),\maj}(\alpha, \beta)$ (\code{ConcreteOmega27MinorArc.Q_Y_sgn}, \code{Q_Y_maj}). The conservative admissibility inequalities
+\begin{gather*}
+ \eta + a_{\max} < b, \qquad b + \eta + a_{\max} < \gamma_B < 1 - a_{\max}, \qquad \gamma_M > b + \eta + a_{\max}, \\
+ E_{\mom} > A + \eta + a_{\max}, \qquad G > E_{\mom}, \qquad A_0 > G + a_{\max}, \qquad \eta K = 12.87 > 12.596 = 2 G + \gamma_M
+\end{gather*}
+are all checked explicitly in Lean with strict rational margins.
+
+% ============================================================================
+\section{Elementary \texorpdfstring{$3/4$}{3/4}-Exponent Kloosterman Bounds and Determinant-\texorpdfstring{$N$}{N} Root Counting}\label{sec:kloosterman}
+% ============================================================================
+
+A major formalization bottleneck in the prose proof of the determinant-$N$ root-counting lemma is its invocation of the Weil--Estermann bound $|K_t(A, B)| \le \tau(t) t^{1/2} \gcd(A, B, t)^{1/2}$, whose prime-modulus case relies on the Riemann Hypothesis for curves over finite fields. The minor-arc operator argument does not require the Weil exponent $1/2$: the elementary exponent $3/4$ (established by Kloosterman~\cite{Kloosterman1926} for prime moduli and extended elementarily to prime powers below) suffices uniformly across all dyadic aspect ratios.
+
+\begin{theorem}[Elementary $3/4$-Exponent Kloosterman Bound]\label{thm:kloosterman-34}
+\textup{(\code{KloostermanFourthMoment.kloosterman_three_fourths_bound}.)}
+For every integer $t \ge 1$ and all $A, B \in \ZZ$, the complete Kloosterman sum $K_t(A, B) := \sum_{x \in (\ZZ/t\ZZ)^\times} \e((A x + B \bar{x})/t)$ satisfies
+\[
+ \abs{K_t(A, B)} \le 2\, \tau(t)\, t^{3/4}\, \gcd(A, B, t)^{1/4}.
+\]
+\end{theorem}
+
+\begin{proof}[Outline of the Formalized Proof]
+The proof proceeds in four completely elementary stages:
+\begin{enumerate}
+\item \emph{Prime moduli ($t = p$):} Kloosterman's 1926 fourth-moment identity (\code{kloosterman_fourth_moment_eq}) expresses the full double sum $\sum_{a, b \in \FF_p} \abs{K_p(a, b)}^4$ as $p^2$ times the count of quadruples $(x_1, x_2, x_3, x_4) \in (\FF_p^\times)^4$ with $x_1 + x_2 = x_3 + x_4$ and $x_1^{-1} + x_2^{-1} = x_3^{-1} + x_4^{-1}$. Eliminating $x_4$ reduces this count to at most $(p - 1)^2 + 2(p - 1)(p - 2) \le 3 p (p - 1)$ solutions (\code{fourth_moment_solutions_card_le}). For $p \nmid \gcd(A, B)$, rescaling $x \mapsto c x$ ($c \in \FF_p^\times$) produces $p - 1$ distinct pairs $(c A, c^{-1} B) \in \FF_p^2$ with equal Kloosterman sum $K_p(c A, c^{-1} B) = K_p(A, B)$, so $(p - 1)\abs{K_p(A, B)}^4 \le 3 p^3 (p - 1)$ and hence $\abs{K_p(A, B)} \le 3^{1/4} p^{3/4} \le 2 p^{3/4}$ (including $p = 2$).
+\item \emph{Prime-power moduli ($t = p^k$, $k \ge 2$):} Split $k = m + n$ with $n = \lfloor k/2 \rfloor$ and $m = \lceil k/2 \rceil$ ($2m \ge k$). Writing $x = u + p^m v$ linearizes the inverse modulo $p^k$ via $(u + p^m v)^{-1} \equiv u^{-1} - p^m u^{-2} v \Mod{p^k}$, so summing over $v \bmod p^n$ forces the quadratic congruence $A u^2 \equiv B \Mod{p^n}$. Counting roots in $(\ZZ/p^n\ZZ)^\times$ (with explicit handling of $p = 2$) gives $\abs{K_{p^k}(A, B)} \le C_p p^{\lceil k/2 \rceil} \le C_p (p^k)^{3/4}$ with $C_p = 2$ for odd $p$ and $C_2 = 4$ (\code{kloosterman_prime_pow_prim_bound}).
+\item \emph{Common-factor pullout:} Reducing $K_{p^k}(A, B)$ when $p^e = \gcd(A, B, p^k)$ scales the bound by $(p^e)^{1/4}$ (\code{kloosterman_prime_pow_bound}).
+\item \emph{CRT twisted multiplicativity:} Factoring $t = \prod p^k$ via \code{kloosterman_mul_coprime} yields $2 \tau(t) t^{3/4} \gcd(A, B, t)^{1/4}$, where the single factor of $2$ absorbs $C_2 / 2 = 2$ at $p = 2$.
+\end{enumerate}
+\end{proof}
+
+Combining Theorem~\ref{thm:kloosterman-34} with two-dimensional Vaaler/Fej\'er Fourier discrepancy smoothing in \code{RootCountAndLineEquidist.lean}, \code{FixedURectangleDiscrepancy.lean}, and \code{Lemma31AndCor32Concrete.lean} yields the concrete determinant-$N$ root-counting theorem for arbitrary rectangular boxes $(U, V)$ and composite $\gcd(u, N)$, uniformly in both orientations $U \le V$ and $V < U$, with zero external dependencies.
+
+% ============================================================================
+\section{Unconditional Reflected Minor-Arc Estimate \texorpdfstring{\textup{(RE1)}}{(RE1)}}\label{sec:re1}
+% ============================================================================
+
+The largest component of the formalization (23 modules in Layers~2--4, totaling 57{,}841 lines) proves the unconditional minor-arc comparison bound~\textup{(RE1)} for the concrete $K = 26$ bilinear form. For $N \ge 2$ and real $M, Z, B$, define the bounded $Z$-rough coefficient class (\code{ConcreteOmega27MinorArc.InCoeffClass}):
+\begin{align*}
+ \cC_N(M; Z, B) := \bigl\{\alpha : \NN \to \CC \;\big|\; &\alpha(m) \ne 0 \Rightarrow m \in (M, 2M] \wedge R_Z(m) = 1 \wedge (m, N) = 1, \\
+ &\text{and } \forall m \in \NN,\ \abs{\alpha(m)} \le B\bigr\}.
+\end{align*}
+\begin{theorem}[Unconditional Reflected Minor-Arc Estimate \textup{(RE1)}]\label{thm:lean-re1}
+\emph{(\code{ConcreteOmega27MinorArc.concreteOmega27_RE1_minor_arc_scaled}.)}
+For every $C_N \ge 1$, $C_H > 0$, and $C_X \ge 1$, there exist $C_{\mathrm{RE1}} \ge 0$ and $L_0 \ge 2$ such that for every integer $N \ge 2$, all real $M, N_2, Y, x, L, B$ satisfying $L \ge L_0$, $e^L \le x$, $\log N \le C_N L$, $Y > 0$, $B \ge 0$, $M, N_2 \ge x^{1/5}/2$, $N \le C_H M N_2$, and $M N_2 \le C_X N$, and all $\alpha \in \cC_N(M; Z(L), B)$, $\beta \in \cC_N(N_2; Z(L), B)$ with $Z(L) = \exp(L^{0.24})$,
+\[
+ \bigl|Q_Y^{\sgn}(\alpha, \beta) - Q_Y^{(N),\maj}(\alpha, \beta)\bigr| \le C_{\mathrm{RE1}}\, B^4\, M N_2\, Y\, L^{-5.2}.
+\]
+\textup{(In the Type~II deduction, $L = \log x$ and the normalized sifted coefficients satisfy $B = 1$; evenness of $N$ is not needed in Theorem~\ref{thm:lean-re1}.)}
+\end{theorem}
+
+The formalized proof follows the reflected operator architecture of~\cite{LWW2026v2} and the companion manuscript~\cite{Companion2026}, discharging every single component inside Lean:
+\begin{enumerate}
+\item \emph{Projective blocks, Minkowski size bound, and exact $N$-conjugacy (\code{GoodStateAndLatticeBox.lean}, \code{ReflectedBlockConjugacy.lean}):} For coprime-mark pairs with shared band divisor $D$, auxiliary products $a, b$, and variables $(m, n, r, s)$, the marked vectors $P = (D b m, s)^T$ and $Q = (D a r, n)^T$ have determinant $\det(P, Q) = D(b m n - a r s)$. Contributing terms in $Q_Y^{\sgn} - Q_Y^{(N),\maj}$ satisfy $t := \det(P, Q)/D = b m n - a r s \equiv 0 \Mod{N}$, hence $N \mid \det(P, Q)$ and $P_2 P_1^{-1} \equiv Q_2 Q_1^{-1} \Mod{N}$, which partitions the operator strictly into projective blocks indexed by $\lambda(P) := P_2 P_1^{-1} \bmod N \in (\ZZ/N\ZZ)^\times$. A lattice-point packing argument bounds each primitive lattice block size uniformly across all aspect ratios $M / N_2$, and the explicit $N$-conjugacy $T_\lambda^+$ removes the $\lambda$-dependence from the kernel coordinates on enlarged blocks $\widehat{C}_\lambda$.
+\item \emph{Local return-moment walk expansion from first principles (12 modules, \code{RootFiberWalk.lean} through \code{Proposition44Discharged.lean}):} Rather than citing~\textup{(4.119)--(4.147)} of~\cite{LWW2026v2}, we formalize the entire trace-moment expansion of length $2R$ with Bonferroni truncation $B$ and memory cap $M_{\mem}$:
+\begin{itemize}
+\item \code{ReturnMomentHistoryIdentity.lean} and \code{ReturnMomentOperatorBounds.lean} establish the algebraic history identity and Schur-test local operator norms;
+\item \code{ReflectedOperatorWalkMoment.lean}, \code{ActiveSelectionExpansion.lean}, and the module \code{CappedReturnMomentHistory.lean} separate the $J_0$-sheared trace into capped-memory histories and excess-memory tails;
+\item \code{CappedHistorySlotExpansion.lean}, \code{HighRankRowBound.lean}, \code{FirstExcessMemoryTail.lean}, \code{LowRankOperatorChain.lean}, and \code{UnmodifiedEdgeContraction.lean} (7{,}811 lines) carry out the complete combinatorial contraction of high-rank rows, first-excess memory tails, low-rank operator chains, and distinct-prime unmodified edges;
+\item \code{Proposition44Discharged.lean} assembles the pointwise return-moment bound $\abs{M_{\mathrm{ref}}(R; p_3)} \le (3 + \norm{b}_2^2) L^{-2 R \cdot 5.75}$.
+\end{itemize}
+\item \emph{The \code{filterZBox} slice bridge (\code{ConcreteOmega27Dyad.lean}):} On the global $p_3$-independent union box \code{concreteZBox N U V}, determinant fibers $\det(z, z') = m$ can grow with $UV/N$, whereas for each fixed $p_3 \in \mathrm{box}_3$ the admissible slice $Z_{\mathrm{box}}(p_3)$ satisfies $\abs{\{z' \in Z_{\mathrm{box}}(p_3) : \det(z, z') = m\}} \le 16$ (\code{card_det2_eq_of_refPositionOK_le_16}). The \code{filterZBox} construction proves that restricting $Z_{\mathrm{box}}$ to $Z_{\mathrm{box}}(p_3)$ leaves the walk moment $M_{\mathrm{ref}}(R; p_3)$ and $\norm{b}_2^2$ identically unchanged, bridging per-$p_3$ Proposition~4.4 back to the $p_3$-independent dyad.
+\item \emph{One-edge excluded-endpoint removal, dyad summation, and exact recovery:} The three Layer~2 modules \code{OneEdgeLineCount.lean}, \code{Proposition45OneEdge.lean}, and \code{RootToIntegral2R.lean} remove the excluded diagonal endpoints and recover the $B_{d_0}/d_0$ scaling; the three Layer~4 modules \code{ConcreteOmega27RE1.lean}, \code{ConcreteOmega27WalkEnvelopes.lean}, and \code{ConcreteOmega27MinorArc.lean} then instantiate the coprime-mark reduction and dyad-count/scale envelopes uniformly across the concrete $K = 26$ dyad family, yielding Theorem~\ref{thm:lean-re1}.
+\end{enumerate}
+
+% ============================================================================
+\section{Reflected Major-Arc Estimate \texorpdfstring{\textup{(RE2)}}{(RE2)} and the Uniform Smoothed-Perron Bridge}\label{sec:re2}
+% ============================================================================
+
+The reflected major-arc estimate~\textup{(RE2)} splits cleanly into an unconditional harmonic-analysis core, a conditional rough-M\"obius Euler-product argument, and the uniform Perron bridge from Dirichlet $L$-function nonvanishing $\QRH(\theta)$.
+
+\subsection{Parseval Separation and Rough M\"obius Extraction}\label{subsec:re2-core}
+
+In \code{ConcreteOmega27RE2Parseval.lean} (4{,}734 lines), we prove unconditionally:
+\begin{enumerate}
+\item \emph{Fourier-square separation and combined Parseval modulo $kN$:} Separating the reflected major-arc kernel $H_N(bmn - ars; a, b)$ by Fourier inversion on $\psi_1$ and orthogonality of Dirichlet characters modulo $q = kN$ reduces $Q_Y^{(N),\maj}(\alpha, \beta)$ to character-twisted bilinear forms with conductor $f \mid kN$.
+\item \emph{Band extraction:} For every primitive character $\psi \bmod f$, splitting the $26$-prime product $a = p_1 \cdots p_{26} \in A_N$ decouples the character twist over the $26$ disjoint prime bands.
+\end{enumerate}
+
+In \code{ConcreteOmega27RE2Mobius.lean} (3{,}616 lines) and \code{ConcreteOmega27RE2.lean} (1{,}761 lines), we handle the two character regimes:
+\begin{itemize}
+\item \emph{Principal character ($\psi = 1$):} Using \code{MobiusPNTBound} (deduced from \code{DeLaValleePoussinMobius} inside \code{ConcreteOmega27AnalyticSources.lean}), we bound the rough M\"obius sum $\sum_{m \in I} \mu(m) R_Z(m) \ind_{(m, kN)=1} m^{iv}$ via Buchstab/finite-Euler-product extraction, saving an arbitrary power of $L$.
+\item \emph{Nonprincipal primitive characters ($\psi \ne 1$, $f > 1$):} Given $\code{QRHPrimeSumInput}\,\theta$---namely, that for every $\sigma_0 \in (\theta, 1)$ there exists $C \ge 0$ such that for all $f > 1$, primitive $\psi \ne 1 \bmod f$, $y \ge 2$, and $w \in \RR$,
+\begin{equation}\label{eq:qrh-prime-sum}
+ \left|\sum_{\substack{p \le y \\ p \text{ prime}}} \psi(p)\, p^{-i w}\right| \le C\, y^{\sigma_0} \bigl(\log(f(2 + \abs{w} + y))\bigr)^2
+\end{equation}
+---band extraction yields full power saving $\exp(-c L^{a_{\min}})$ on every nonprincipal primitive character, closing~\textup{(RE2)} (\code{ConcreteOmega27RE2.concreteOmega27_RE2_major_arc}) and hence the combined reflected bilinear estimate \code{concreteOmega27_RE_combined_unit}.
+\end{itemize}
+
+\subsection{The Uniform Smoothed-Perron Bridge Inside Lean}\label{sec:perron}
+
+A central formalization contribution of this development is the self-contained proof in \code{ConcreteOmega27Perron.lean} (2{,}481 lines) and \code{ConcreteOmega27SourceAudit.lean} of the implication
+\begin{equation}\label{eq:perron-bridge}
+ \code{QRH}\,\theta \implies \code{QRHVonMangoldtInput}\,\theta \implies \code{QRHPrimeSumInput}\,\theta \qquad (1/2 \le \theta < 1),
+\end{equation}
+packaged as \code{ConcreteOmega27Perron.qrh_implies_primeSum_bridge}. Bounding $L'/L$ in a zero-free half-plane via Borel--Carath\'eodory and a Cauchy derivative estimate is standard~\cite[\S\S3.9--3.11, \S14.2]{Titchmarsh1986}, as is smoothed Perron inversion with kernel $1/(s(s+1))$. The resulting bound $O(y^{\sigma_0} \log^2)$ for $\sigma_0 > \theta$ is weaker than sharp classical explicit-formula bounds, but suffices for~\textup{(RE2)} and allows a compact four-step formalization in Mathlib without needing the functional equation, Phragm\'en--Lindel\"of, or Hadamard products.
+
+\begin{lemma}[Elementary Growth and Right-Half-Plane Lower Bound for $L(s, \psi)$]\label{lem:L-growth}
+\emph{(\code{norm_LFunction_le_of_re_ge}, \code{norm_LFunction_sub_one_le_of_re_ge_three}.)}
+Let $f > 1$ and let $\psi \ne 1$ be a nontrivial Dirichlet character modulo $f$. Then:
+\begin{enumerate}
+\item For every $\delta > 0$ and every $s \in \CC$ with $\Re s \ge \delta$,
+\[
+ \abs{L(s, \psi)} \le f\, \abs{s}\, \bigl(1 + \delta^{-1}\bigr).
+\]
+\item For every $s \in \CC$ with $\Re s \ge 3$, $\abs{L(s, \psi) - 1} \le 1/2$, and consequently $\abs{\operatorname{Log} L(s, \psi)} \le 4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $S_\psi(n) := \sum_{k=1}^n \psi(k)$. By orthogonality (\code{MulChar.sum_eq_zero_of_ne_one}), every complete block of length $f$ sums to $0$, so $\abs{S_\psi(n)} \le f$ for all $n \ge 0$. For $n \ge 1$ and $\Re s > 0$, the mean value inequality applied to $t \mapsto \exp(-s \log t)$ on $[n, n+1]$ yields $\abs{n^{-s} - (n+1)^{-s}} \le \abs{s} n^{-\Re s - 1}$. Hence the Abel-summed series
+\[
+ F(s) := \sum_{n=1}^\infty S_\psi(n)\bigl(n^{-s} - (n+1)^{-s}\bigr)
+\]
+converges locally uniformly on $\{s \in \CC : \Re s > 0\}$, defines a holomorphic function there (\code{differentiableOn_tsum_of_summable_norm}), and coincides with $L(s, \psi)$ on $\{s : \Re s > 1\}$ by finite summation by parts. By the identity theorem on the connected open half-plane $\{\Re s > 0\}$, $L(s, \psi) = F(s)$ for all $\Re s > 0$, giving (1) via $\sum_{n=1}^\infty n^{-1-\delta} \le 1 + \delta^{-1}$. For (2), the Dirichlet series at $\Re s \ge 3$ satisfies $\abs{L(s, \psi) - 1} \le \sum_{n \ge 2} n^{-3} \le \frac{1}{2} \sum_{n \ge 2} ((n-1)^{-1} - n^{-1}) = 1/2$, whence $\abs{\log\abs{L(s, \psi)}} \le \log 2 < 0.7$ and $\abs{\arg L(s, \psi)} \le \pi < 3.15$.
+\end{proof}
+
+\begin{proposition}[Log-Derivative Bound via Borel--Carath\'eodory]\label{prop:logderiv-bound}
+\textup{(\code{ConcreteOmega27Perron.norm_logDeriv_LFunction_le}.)}
+Assume $\code{QRH}\,\theta$ for some $\theta \in [1/2, 1)$, and let $\sigma_0 \in (\theta, 1)$. Then there exists $C_0 = C_0(\theta, \sigma_0) > 0$ such that for all $f > 1$, every nontrivial character $\psi \ne 1 \bmod f$, and all $s \in \CC$ with $\sigma_0 \le \Re s \le 3$,
+\[
+ \left|-\frac{L'(s, \psi)}{L(s, \psi)}\right| \le C_0 \log\bigl(f(2 + \abs{\Im s})\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $\theta_1 := (\theta + \sigma_0)/2$, $R := 3 - \theta_1$, $r_1 := 3 - (\theta_1 + \sigma_0)/2$, and $r_2 := 3 - \sigma_0$, so $0 < r_2 < r_1 < R$ with $R - r_1 = r_1 - r_2 = (\sigma_0 - \theta)/4 > 0$. Fix $s$ with $\sigma_0 \le \Re s \le 3$ and center a single open disk at $s_0 := 3 + i \Im s$. Every $z \in B(s_0, R)$ has $\Re z > \theta_1 > \theta$, so $L(z, \psi) \ne 0$ (using $\code{QRH}\,\theta$ and Mathlib's \code{LFunction_apply_one_ne_zero} at $z = 1$). Hence $L'/L$ is holomorphic on $B(s_0, R)$, so by Morera's primitive theorem on disks (\code{DifferentiableOn.isExactOn_ball}) there exists a holomorphic function $g$ on $B(s_0, R)$ with $g(s_0) = \operatorname{Log} L(s_0, \psi)$ and $g' = L'/L$. Since $\frac{d}{dz}(e^{-g(z)} L(z, \psi)) = 0$ on $B(s_0, R)$, we have $e^{g(z)} = L(z, \psi)$ throughout $B(s_0, R)$.
+
+Put $X := f(2 + \abs{\Im s}) \ge 4$. On $B(s_0, R)$, $\Re z > 1/2$ and $\abs{z} \le \abs{s_0} + R \le 6 + \abs{\Im s} \le 3(2 + \abs{\Im s})$, so Lemma~\ref{lem:L-growth}(1) at $\delta = 1/2$ gives
+\[
+ \abs{L(z, \psi)} \le 3 f \abs{z} \le 9 X \le X^3 \implies \Re g(z) = \log\abs{L(z, \psi)} \le 3 \log X.
+\]
+Meanwhile Lemma~\ref{lem:L-growth}(2) gives $\abs{g(s_0)} \le 4 \le 4 \log X$. Applying Mathlib's Borel--Carath\'eodory theorem (\code{Complex.borelCaratheodory}) to $w \mapsto g(s_0 + w)$ on $B(0, R)$ bounds $\abs{g(z)} \le C_{\mathrm{bc}} \log X$ on $\overline{B}(s_0, r_1)$. Since $\overline{B}(s, r_1 - r_2) \subseteq \overline{B}(s_0, r_1)$, Cauchy's first-derivative estimate (\code{Complex.norm_deriv_le_of_forall_mem_sphere_norm_le}) yields $\abs{L'(s, \psi)/L(s, \psi)} = \abs{g'(s)} \le (C_{\mathrm{bc}}/(r_1 - r_2)) \log X$.
+\end{proof}
+
+\begin{theorem}[Uniform Smoothed-Perron Bound]\label{thm:perron-vm}
+\emph{(\code{ConcreteOmega27Perron.qrh_implies_vonMangoldt} and \code{qrh_implies_primeSum_bridge}.)}
+For every $\theta \in [1/2, 1)$, $\code{QRH}\,\theta$ implies $\code{QRHVonMangoldtInput}\,\theta$: for every $\sigma_0 \in (\theta, 1)$ there exists $C_1 = C_1(\theta, \sigma_0) > 0$ such that for all $f > 1$, primitive $\psi \ne 1 \bmod f$, $y \ge 2$, and $w \in \RR$,
+\[
+ \left|\sum_{1 \le n \le \lfloor y \rfloor} \Lambda(n)\, \psi(n)\, n^{-i w}\right| \le C_1\, y^{\sigma_0} \bigl(\log(f(2 + \abs{w} + y))\bigr)^2.
+\]
+Consequently, $\code{QRHToPrimeSumBridge}\,\theta$ holds unconditionally in Lean~4.
+\end{theorem}
+
+\begin{proof}
+Define the continuous $L^1(\RR)$ weight $h(x) := (e^{-2x} - e^{-3x})\ind_{x \ge 0}$. Its Fourier transform is $\widehat{h}(\xi) = ((2 + 2\pi i \xi)(3 + 2\pi i \xi))^{-1} \in L^1(\RR)$, so Mathlib's Fourier inversion theorem (\code{Continuous.fourierInv_fourier_eq}) evaluated at $x = \log u$ ($u > 0$) and rescaled by $t = 2\pi \xi$ yields the exact Mellin identity (\code{smoothed_perron_mellin})
+\[
+ \frac{1}{2\pi} \int_{-\infty}^\infty \frac{u^{2 + i t}}{(2 + i t)(3 + i t)}\, dt = \max(0, 1 - u^{-1}).
+\]
+For $x > 0$, define the Ces\`aro-1 sum $\Psi_1(\psi, w, x) := \sum_{1 \le n \le \lfloor x \rfloor} \Lambda(n) \psi(n) n^{-i w} (x - n)$. Setting $u = x/n$ and interchanging the absolutely convergent sum and integral via \code{integral_tsum_of_summable_integral_norm} together with Mathlib's \code{LSeries_twist_vonMangoldt_eq} gives
+\[
+ \Psi_1(\psi, w, y + 1) - \Psi_1(\psi, w, y) = \frac{1}{2\pi} \int_{-\infty}^\infty G(2 + i t)\, dt,
+\]
+where
+\[
+ G(s) := \left(-\frac{L'(s + i w, \psi)}{L(s + i w, \psi)}\right) \frac{(y + 1)^{s + 1} - y^{s + 1}}{s(s + 1)}.
+\]
+A convenient formalization device is that the unit difference $\Psi_1(\psi, w, y + 1) - \Psi_1(\psi, w, y)$ differs from the unsmoothed sum $\sum_{1 \le n \le \lfloor y \rfloor} \Lambda(n)\psi(n)n^{-iw}$ by a \emph{single} term at $n = \lfloor y \rfloor + 1$ with weight $y - \lfloor y \rfloor \in [0, 1)$, hence with error at most $\Lambda(\lfloor y \rfloor + 1) \le \log(y + 1)$ (\code{norm_vonMangoldtSum_sub_psi1Sum_diff_le}).
+
+Because $G$ is holomorphic on $\{\Re s > \theta\}$, Cauchy's theorem on rectangles (\code{integral_boundary_rect_eq_zero_of_differentiableOn}) applied to $[\sigma_0, 2] \times [-T, T]$ together with Proposition~\ref{prop:logderiv-bound} shows that the horizontal integrals are $O(T^{-3/2}) \to 0$ as $T \to \infty$, shifting the line integral cleanly to $\Re s = \sigma_0$ (\code{perron_line_shift}):
+\[
+ \int_{-\infty}^\infty G(2 + i t)\, dt = \int_{-\infty}^\infty G(\sigma_0 + i t)\, dt.
+\]
+Put $L := \log(f(2 + \abs{w} + y)) \ge 1$ and split $\int_{\RR} \abs{G(\sigma_0 + i t)}\, dt$ at $\abs{t} = y$:
+\begin{itemize}
+\item \emph{Inner range $\abs{t} \le y$ (\code{perron_inner_integral_bound}):} Applying the mean value inequality to $u \mapsto u^{s+1}$ on $[y, y+1]$ yields $\abs{(y+1)^{s+1} - y^{s+1}} \le \abs{s+1}(y+1)^{\sigma_0}$, \emph{canceling the denominator factor $\abs{s+1}$ identically}. Hence $\abs{G(\sigma_0 + i t)} \le 2 C_0 y^{\sigma_0} L / \abs{\sigma_0 + i t}$, whose integral over $[-y, y]$ is bounded by $4 C_0 (\sigma_0^{-1} + 1) y^{\sigma_0} L^2$.
+\item \emph{Outer range $\abs{t} > y$ (\code{perron_outer_integral_bound}):} Here $\abs{s(s+1)} \ge t^2$, $\abs{(y+1)^{s+1} - y^{s+1}} \le 8 y^{\sigma_0 + 1}$, and $\log(f(2 + \abs{t+w})) \le L + \log(\abs{t}/y)$. Using the exact improper antiderivative $\int_y^\infty (L + \log(t/y)) t^{-2}\, dt = (L + 1)/y$ (\code{integral_Ioi_add_log_div_sq}) on both $(y, \infty)$ and $(-\infty, -y)$ yields $32 C_0 y^{\sigma_0} L^2$.
+\end{itemize}
+Combining both ranges with the $\log(y + 1)$ single-term difference proves $\code{QRHVonMangoldtInput}\,\theta$. Finally, \code{qrhVonMangoldt_implies_primeSum} removes prime powers via Chebyshev's $\psi - \theta$ bound and applies finite Abel summation with $1/\log n$, yielding $\code{QRHPrimeSumInput}\,\theta$.
+\end{proof}
+
+% ============================================================================
+\section{Type~I/II Deduction and Final Assembly}\label{sec:typeI-deduction}
+% ============================================================================
+
+With both~\textup{(RE1)} and~\textup{(RE2)} combined into \code{ConcreteOmega27RE2.concreteOmega27_RE_combined_unit}, the deduction of $\Omega(N - p) = 27$ occupies three modules totaling 8{,}610 lines:
+
+\begin{enumerate}
+\item \emph{Sifted Vaughan identity and Type~I estimate (\code{VaughanIdentity.lean}, \code{ConcreteOmega27TypeI.lean}):}
+Define $G_N(k) := \sum_{\substack{a \in A_N,\, h \text{ prime} \\ a h = N - k}} 1$. For $k \le 2N/3$ and large $N$, unique prime factorization and the band separation $a_{i+1} - a_i = 1/27000$ force $G_N(k) \in \{0, 1\}$, and every $k$ with $G_N(k) = 1$ has $\Omega(N - k) = 27$ (\code{omega27GN_zero_or_one_and_cardFactors}). Applying \code{sifted_vaughan_above} at cutoff $U = x^{1/5}$ decomposes $T_N(x; y) := \sum_{x < k \le y} \Lambda(k) R_Z(k) G_N(k)$ into $T_1 - T_2 + T_3 + O(Z)$. Rather than importing a black-box one-dimensional sieve, we prove an exact combinatorial Bonferroni inclusion--exclusion bound (\code{bonferroni_rough_sieve}) via the alternating binomial identity $\sum_{j=0}^R (-1)^j \binom{m}{j} = (-1)^R \binom{m-1}{R}$, evaluate the rough totient M\"obius series $S_0, S_1$ directly from \code{MobiusPNTBound} via Rankin's trick at $\sigma = L^{-0.24}$ (\code{aquila_lemma46_S0_S1}), and combine this with \code{BombieriVinogradovInput} to obtain $\abs{(T_1 - T_2) - M_N(x; y)} \le C_I x L^{-A_I}$ (\code{omega27_typeI_estimate}).
+\item \emph{Trapezoidal Fourier smoothing, Type~II bound, and partial summation:} To decouple the hyperbola condition $x < d r \le y$ inside the Type~II sum $T_3$ (\code{ConcreteOmega27Theorem.lean}), we introduce an explicit trapezoidal cutoff $\code{trapCutoff}\ a\ b\ \eta\ t$ with closed-form Fourier transform \code{trapHat}, $L^1$ bound $8 + 2\log(1/\eta)$, tail bound $2/(\eta V)$, and exact Fourier inversion (\code{trapCutoff_fourier_inversion}) via Mathlib's \code{Continuous.fourierInv_fourier_eq}. Zero-rounding dyadic decomposition, Cauchy--Schwarz over $h \le N/Y$, and \code{concreteOmega27_RE_combined_unit} yield $\abs{T_3} \le C_{II} x L^{-1.05}$ (\code{omega27_typeII_estimate}). Removing prime powers via \code{chebyshev_prime_powers_Ioc_le}, carrying the positive main term $M_N(x; 2x) \ge (1/2)^{27} x/L$ through partial summation (\code{omega27_PN_lower_bound}), and using positivity of the singular series (\code{singularSeries_ge_one} and \code{twinPrimeConst_ge_half}) yields $\sum_{N/4 < p \le N/2} G_N(p) \ge (1/2)^{29} x/L^2 \ge 1$ for all sufficiently large even $N$, proving \code{exists_prime_omega27_of_even}.
+\end{enumerate}
+
+\clearpage
+% ============================================================================
+\section{Source Audit of External Analytic Hypotheses}\label{sec:audit}
+% ============================================================================
+
+To check that the top-level hypotheses of Theorems~\ref{thm:lean-main-bv}--\ref{thm:lean-main-grh} match their cited classical and external formal sources with exact quantifiers, domains, and uniformity, \code{ConcreteOmega27SourceAudit.lean} (1{,}627 lines) audits every analytic source and proves all elementary and Mathlib-accessible bridges, summarized in Table~\ref{tab:source-audit}.
+
+\begin{table}[htbp]
+\centering
+\caption{Source audit of external analytic hypothesis packages and proved Lean bridges.}
+\label{tab:source-audit}
+\scriptsize
+\DeclareUrlCommand\codeurl{\urlstyle{tt}\def\UrlBreaks{\do\_\do\.\do\/\do\-}\def\UrlBigBreaks{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
+\toprule
+Source Package & Audit Finding (Quantifiers / Ranges / Literature) & Proved Lean Bridge (Zero \code{sorry}) \\
+\midrule
+$\code{QRH}\,\theta$ vs.\ Alp\"oge~\cite{Alpoge2026} \& OpenAI~\cite{QRH2026} &
+Sound for all $\theta \ge 0$. Excluding $s = 1$ for all $\chi$ is equivalent to excluding only $(\chi = 1 \wedge s = 1)$ (\code{LFunction_apply_one_ne_zero}); primitive-only is equivalent via \code{LFunction_changeLevel}. \code{QRHStrong (1/2)} matches Alp\"oge's Dirichlet GRH declaration verbatim; \code{QRHStrong (7/8)} is equivalent to OpenAI's declaration. &
+\code{qrhStrong_iff_qrh}, \code{qrhPrimitive_iff_qrh}, and \code{qrh_mono}. (An auxiliary Dedekind-zeta bridge \code{alpoegeERH_implies_qrh_half} also exists in the file but is not relied upon by Theorems~\ref{thm:lean-main-bv}--\ref{thm:lean-main-grh}.) \\
+\addlinespace
+\code{VinogradovKorobovMobius} vs.~\cite[Ch.~6]{MV2007} &
+The bound $O(y \exp(-c\sqrt{\log y}))$ ($y \ge 2$) is the classical de la Vall\'ee Poussin bound, strictly weaker than Vinogradov--Korobov's $\exp(-c(\log y)^{3/5}(\log\log y)^{-1/5})$ ($y \ge 3$). Aliased as \code{DeLaValleePoussinMobius} (legacy identifier retained for compatibility). &
+\code{vinogradovKorobovExact_implies_dlvp} and \code{vinogradovKorobov_implies_mobiusPNT}. \\
+\addlinespace
+$\code{QRHPrimeSumInput}\,\theta$ &
+Uniform over $f > 1$, primitive $\psi \ne 1$, $y \ge 2$, $w \in \RR$. No longer an external assumption. &
+Completely proved in Lean via \code{qrh_implies_vonMangoldt} + \code{qrhVonMangoldt_implies_primeSum} (\code{qrh_implies_primeSum_bridge}). \\
+\addlinespace
+\code{BombieriVinogradovInput} vs.~\cite[Ch.~28]{Davenport2000}, \cite[Ch.~17]{IK2004} &
+Textbook Bombieri--Vinogradov with $\max_{y \le H}$ is stated for $\psi(z; m, c) - z/\varphi(m)$ (e.g.~\cite[Ch.~28]{Davenport2000}), not $\pi(z; m, c) - \operatorname{li}(z)/\varphi(m)$. Also, the compact range $2 \le H < e$ (where $0 < \log H < 1$) must be handled explicitly. &
+\code{bombieriVinogradovPsi_implies_pi} reduces \code{BombieriVinogradovPsi} to \code{BombieriVinogradovInput} via \code{abs_piAP_sub_liApprox_le_of_psiAP_bound} on both $H \ge e$ and $2 \le H < e$. \\
+\addlinespace
+\code{GRHPrimeProgressionInput} vs.~\cite[Thm.~3]{EHP2022} &
+Ernvall-Hyt\"onen--Paloj\"arvi~\cite{EHP2022} prove the $\psi$-bound in Theorem~3 (Theorem~1 and Corollary~2 concern $\pi$), for $m \ge 3$ and $(c, m) = 1$; the Lean identifier \code{EHP2022Theorem1Psi} encodes Theorem~3 (legacy name). Restricting to $z \ge m$ misses $2 \le z < m$, and $m \ge 3$ misses $m = 1, 2$. &
+\code{ehp2022_and_rh_implies_grh_pi} combines \code{EHP2022Theorem1Psi} ($m \ge 3, z \ge m$), \code{RHPsiBound} ($m = 1, 2$), and the unconditional bound \code{totient_ge_sqrt_div_two} ($\sqrt{m/2} \le \varphi(m)$ for $z < m$) to prove \code{GRHPrimeProgressionInput}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+% ============================================================================
+\section{Formalization Architecture and Verification Protocol}\label{sec:verification}
+% ============================================================================
+
+The active import DAG of \code{ConcreteOmega27Perron.lean} comprises 36 Lean~4 modules totaling 92{,}731 lines in \code{lean/}, with zero \code{sorry}, zero \code{admit}, zero custom axioms, and no \code{native_decide}, \code{unsafe}, or kernel-skipping options; the modules import only each other, Mathlib, and \code{Lean.Elab.Tactic.Omega}. The sorted per-file checksum manifest is recorded in \code{lean/SHA256SUMS.omega27} (generated via \code{LC_ALL=C sha256sum} over the 36 files; verifiable by \code{sha256sum -c SHA256SUMS.omega27}; manifest SHA-256 prefix \code{d6bf5cde0981}). The pinned toolchain is \code{leanprover/lean4:v4.30.0-rc2} against \code{mathlib4} commit \code{5450b53e5ddc75d46418fabb605edbf36bd0beb6} (declared in \code{lean-toolchain} and \code{lakefile.toml}). Table~\ref{tab:modules} gives the layer-by-layer architecture and line counts of the active import DAG, which can be read alongside the companion analytic manuscript~\cite{Companion2026}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Architecture and line counts of the 36 active Lean~4 modules in the \code{ConcreteOmega27Perron} import DAG (92{,}731 lines total; zero \code{sorry}, zero custom axioms).}
+\label{tab:modules}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\DeclareUrlCommand\codeurl{\urlstyle{tt}\def\UrlBreaks{\do\_\do\.\do\/\do\-}\def\UrlBigBreaks{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} l r r >{\raggedright\arraybackslash}p{7.8cm} @{}}
+\toprule
+Layer & Modules & Lines & Key Files and Verified Scope \\
+\midrule
+1. Kloosterman \& Root Counting & 4 & 9{,}767 &
+\code{KloostermanFourthMoment} (2{,}035), \code{RootCountAndLineEquidist} (1{,}895), \code{FixedURectangleDiscrepancy} (2{,}162), \code{Lemma31AndCor32Concrete} (3{,}675). \emph{100\% unconditional.} \\
+\addlinespace[2pt]
+2. Reflected Blocks \& One-Edge & 6 & 8{,}110 &
+\code{OneEdgeLineCount} (162), \code{GoodStateAndLatticeBox} (1{,}467), \code{ReflectedBlockConjugacy} (1{,}218), \code{ConservativeMinorArcAssembly} (903), \code{Proposition45OneEdge} (2{,}419), \code{RootToIntegral2R} (1{,}941). \emph{100\% unconditional.} \\
+\addlinespace[2pt]
+3. Local Return-Moment Walks & 12 & 34{,}323 &
+\code{RootFiberWalk} (101), \code{ReturnMomentHistoryIdentity} (3{,}431), \code{ReturnMomentOperatorBounds} (1{,}899), \code{ReflectedOperatorWalkMoment} (2{,}425), \code{ActiveSelectionExpansion} (229), \code{CappedReturnMomentHistory} (290), \code{CappedHistorySlotExpansion} (2{,}806), \code{HighRankRowBound} (4{,}415), \code{FirstExcessMemoryTail} (2{,}676), \code{LowRankOperatorChain} (5{,}740), \code{UnmodifiedEdgeContraction} (7{,}811), \code{Proposition44Discharged} (2{,}500). \emph{100\% unconditional.} \\
+\addlinespace[2pt]
+4. Concrete Minor Arc \textup{(RE1)} & 5 & 15{,}408 &
+\code{ConcreteOmega27AnalyticIngredients} (1{,}577), \code{ConcreteOmega27Dyad} (1{,}571), \code{ConcreteOmega27WalkEnvelopes} (2{,}398), \code{ConcreteOmega27RE1} (3{,}304), \code{ConcreteOmega27MinorArc} (6{,}558). \emph{100\% unconditional.} \\
+\addlinespace[2pt]
+5. Major Arc \textup{(RE2)} Core & 3 & 10{,}111 &
+\code{ConcreteOmega27RE2Parseval} (4{,}734, unconditional), \code{ConcreteOmega27RE2Mobius} (3{,}616), \code{ConcreteOmega27RE2} (1{,}761). \\
+\addlinespace[2pt]
+6. Type~I/II \& Final Deduction & 4 & 10{,}904 &
+\code{VaughanIdentity} (68), \code{ConcreteOmega27AnalyticSources} (2{,}294), \code{ConcreteOmega27TypeI} (5{,}711), \code{ConcreteOmega27Theorem} (2{,}831). \\
+\addlinespace[2pt]
+7. Source Audit \& Perron Bridge & 2 & 4{,}108 &
+\code{ConcreteOmega27SourceAudit} (1{,}627), \code{ConcreteOmega27Perron} (2{,}481). \emph{Discharges \code{QRHToPrimeSumBridge} unconditionally.} \\
+\midrule
+\textbf{Total Active DAG} & \textbf{36} & \textbf{92{,}731} &
+Zero \code{sorry}, zero \code{admit}, zero custom \code{axiom}. All audited declarations depend only on \code{[propext, Classical.choice, Quot.sound]}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{remark}[Reproducibility, Cold-Rebuild Verification, and Axiom Audit]
+The release archive packages all 36 Lean~4 modules as a self-contained Lake project (\code{lean-toolchain}, \code{lakefile.toml}, \code{lean/}, and \code{scripts/verify_lean.sh}) with global flag \code{-DmaxHeartbeats=200000} (two declarations raise \code{maxHeartbeats} locally: \code{Proposition45OneEdge.lean:752} to \code{400000} and \code{Lemma31AndCor32Concrete.lean:2238} to \code{2400000}). To verify a fresh checkout from scratch:
+\begin{enumerate}
+\item install \code{leanprover/lean4:v4.30.0-rc2} and fetch prebuilt Mathlib \code{.olean} files for commit \code{5450b53e5ddc75d46418fabb605edbf36bd0beb6};
+\item check the source manifest and build all 36 modules through \code{ConcreteOmega27Perron.lean}:
+\begin{quote}\footnotesize\raggedright
+\code{(cd lean && sha256sum -c SHA256SUMS.omega27)}\\
+\code{lake exe cache get}\\
+\code{lake build ConcreteOmega27Perron}
+\end{quote}
+(Offline verification against an existing Mathlib package directory is supported via \code{CLEAN=1 LEAN_PACKAGES_ROOT=/path/to/.lake/packages bash scripts/verify_lean.sh}.)
+\end{enumerate}
+A clean cold rebuild of all 36 modules in topological order from frozen copies of the sources (using \code{lean +leanprover/lean4:v4.30.0-rc2 -j1 -DmaxHeartbeats=200000} against Mathlib alone, with no cached project \code{.olean} files) completed with \code{36/36} modules exiting~\code{0}, zero warnings, 22~min 53~s wall time, and 2.41~GiB peak RAM (0~B swap); \code{ConcreteOmega27Perron.lean} alone compiled in 43.8~s (955~MiB peak RAM). No standalone external kernel checker (such as \code{lean4checker}, which is not shipped with \code{v4.30.0-rc2}) was run. All 9 \code{#print axioms} checks in \code{ConcreteOmega27Perron.lean} (\code{norm_LFunction_le_of_re_ge}, \code{norm_logDeriv_LFunction_le}, \code{smoothed_perron_mellin}, \code{perron_line_shift}, \code{qrh_implies_vonMangoldt}, \code{qrh_implies_primeSum_bridge}, \code{exists_prime_omega27_of_qrh_dlvp_bv}, \code{exists_prime_omega27_of_dirichlet_grh_dlvp_ehp}, and the auxiliary Dedekind-ERH implication \code{exists_prime_omega27_of_alpoege_ERH_dlvp_ehp}) reported strictly \code{[propext, Classical.choice, Quot.sound]}.
+\end{remark}
+
+\section{Remaining Steps Toward a Zero-Input Formal Proof}\label{sec:outlook}
+
+Three well-defined engineering and mathematical milestones remain to remove the last external hypotheses of Theorems~\ref{thm:lean-main-bv}--\ref{thm:lean-main-grh}:
+\begin{enumerate}
+\item \emph{Cross-version integration of $\QRH(\theta)$:} Because \code{QRHStrong (1/2)} already matches Alp\"oge's Lean~4.33.1 declaration \code{LFunction_ne_zero_of_half_lt_re}~\cite{Alpoge2026} (and \code{QRHStrong (7/8)} is equivalent to OpenAI's Lean~4.34.1 declaration~\cite{QRH2026}) at the statement level, porting either development to a common Lean/Mathlib toolchain would immediately discharge the $\QRH(\theta)$ hypothesis inside a single build.
+\item \emph{Formalization of \code{DeLaValleePoussinMobius}:} The de la Vall\'ee Poussin bound $\sum_{n \le y} \mu(n) = O(y \exp(-c\sqrt{\log y}))$ follows from the classical zero-free region of $\zeta(s)$ together with the smoothed-Perron machinery already formalized in \code{ConcreteOmega27Perron.lean}.
+\item \emph{Discharging the Type~I progression hypothesis:} Although \code{BombieriVinogradovInput} asks for level $x^{1/2}/(\log x)^B$, the Type~I module (\code{ConcreteOmega27TypeI.lean}) actually invokes it only for moduli up to $Q_0 = Q_{\max} Z^{R_I}$ with $Q_{\max} \le U^2 = x^{2/5}$. Weakening the Type~I progression interface to level $x^{2/5 + o(1)}$ would let our already-proved smoothed-Perron bound (\code{qrh_implies_vonMangoldt}, valid for any $\sigma_0 > \theta$, summed over characters modulo $q$ together with the principal-character bound) discharge the progression input directly for any $\theta < 3/5$---in particular under \code{QRHStrong (1/2)}---without needing to push the contour to $\sigma_0 = 1/2$ or formalize the large sieve.
+\end{enumerate}
+
+\begin{thebibliography}{10}
+
+\bibitem{Alpoge2026}
+L.~Alp\"oge, \emph{Lean proof of the Riemann hypothesis and Dirichlet GRH},
+November 2026. The declaration
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/d27f71347abceb76cd37dc8a5fccbe556ec2be90/src/Main.lean}{\texttt{LFunction\_ne\_zero\_of\_half\_lt\_re}}
+matches \code{QRHStrong (1 / 2)}.
+A.~V.~Sutherland records the statement and independent kernel checks at
+\url{https://math.mit.edu/~drew/grh/}.
+
+\bibitem{Aquila2026}
+W.~Aquila,
+\emph{Conditional results at $N - p$: higher divisor sums, band-prime cofactors, and a conditional reduction},
+preprint, Hexagon Math 2611.00959v1 (24 November 2026).
+
+\bibitem{Chen1973}
+J.~R.~Chen,
+\emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes},
+Sci. Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{Companion2026}
+B.~A.~Taylor, \emph{Prime representations $N = p + a h$ with fixed odd $\Omega(N - p) = 9$},
+companion analytic manuscript in this release archive, \code{papers/analytic_manuscript/main.tex}
+(dated 3 December 2026; SHA-256 prefix \code{6b7a829d5d53}).
+
+\bibitem{Davenport2000}
+H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery,
+Graduate Texts in Mathematics \textbf{74}, Springer (2000).
+
+\bibitem{EHP2022}
+A.-M.~Ernvall-Hyt\"onen and N.~Paloj\"arvi,
+\href{https://doi.org/10.1090/mcom/3691}{\emph{Explicit bound for the number of primes in arithmetic progressions assuming the generalized Riemann hypothesis}},
+Math.~Comp. \textbf{91} (2022), 1317--1365.
+
+\bibitem{Estermann1961}
+T.~Estermann, \href{https://doi.org/10.1112/S0025579300002187}{\emph{On Kloosterman's sum}},
+Mathematika \textbf{8} (1961), 83--86.
+
+\bibitem{IK2004}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory},
+American Mathematical Society Colloquium Publications \textbf{53} (2004).
+
+\bibitem{Kloosterman1926}
+H.~D.~Kloosterman, \emph{On the representation of numbers in the form $ax^2 + by^2 + cz^2 + dt^2$},
+Acta Math. \textbf{49} (1926), 407--464.
+
+\bibitem{LWW2026v2}
+G.~L\"u, Z.~Wang, and J.~Wu,
+\emph{On the Hardy--Littlewood--Chowla conjecture},
+arXiv:2610.20242v2 (19 November 2026).
+
+\bibitem{MV2007}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\href{https://doi.org/10.1017/CBO9780511618314}{\emph{Multiplicative Number Theory I: Classical Theory}},
+Cambridge Studies in Advanced Mathematics \textbf{97}, Cambridge University Press (2007).
+
+\bibitem{QRH2026}
+OpenAI, \emph{The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $\Re(s)>7/8$},
+30 September 2026.
+\href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{Lean declaration for Dirichlet characters}.
+
+\bibitem{Titchmarsh1986}
+E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D.~R.~Heath-Brown,
+Oxford University Press (1986).
+
+\end{thebibliography}
+
+\end{document}

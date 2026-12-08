@@ -1,0 +1,24 @@
+{
+  "title": "Prime Representations N = p + m with Fixed Odd Omega(N - p) = 27 in Lean 4 (with Companion Analytic Manuscript for Omega(N - p) = 9)",
+  "upload_type": "software",
+  "description": "Machine-checked Lean 4 formalization (36 active modules, 92,731 lines, zero sorry, zero custom axioms) proving the conditional implication from Dirichlet L-function nonvanishing QRH(theta) (1/2 <= theta < 1), the classical de la Vallee Poussin Mobius bound, and Bombieri-Vinogradov in Chebyshev psi-form (or Dirichlet GRH + Ernvall-Hytonen-Palojarvi + RH psi-bounds) to the existence of a prime p in (N/4, N/2] with Omega(N - p) = 27 for every sufficiently large even integer N. Includes the complete unconditional reflected minor-arc estimate (RE1), elementary 3/4-exponent Kloosterman bounds for all moduli, a self-contained uniform smoothed-Perron bridge inside Lean 4, SHA-256 source manifest, and both companion papers.",
+  "creators": [
+    {
+      "name": "Taylor, Bradley Arthur"
+    }
+  ],
+  "license": "Apache-2.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-08",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "analytic number theory",
+    "Goldbach problem",
+    "Kloosterman sums",
+    "Dirichlet L-functions",
+    "Bombieri-Vinogradov"
+  ],
+  "notes": "Code and scripts are licensed under Apache-2.0; manuscripts in papers/ are licensed under CC-BY-4.0 (see LICENSE and LICENSE-PAPERS.md)."
+}

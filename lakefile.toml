@@ -1,0 +1,51 @@
+name = "omega27_lean"
+version = "1.0.0"
+defaultTargets = ["Omega27"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+
+[[lean_lib]]
+name = "Omega27"
+srcDir = "lean"
+roots = [
+  "ActiveSelectionExpansion",
+  "CappedHistorySlotExpansion",
+  "CappedReturnMomentHistory",
+  "ConcreteOmega27AnalyticIngredients",
+  "ConcreteOmega27AnalyticSources",
+  "ConcreteOmega27Dyad",
+  "ConcreteOmega27MinorArc",
+  "ConcreteOmega27Perron",
+  "ConcreteOmega27RE1",
+  "ConcreteOmega27RE2",
+  "ConcreteOmega27RE2Mobius",
+  "ConcreteOmega27RE2Parseval",
+  "ConcreteOmega27SourceAudit",
+  "ConcreteOmega27Theorem",
+  "ConcreteOmega27TypeI",
+  "ConcreteOmega27WalkEnvelopes",
+  "ConservativeMinorArcAssembly",
+  "FirstExcessMemoryTail",
+  "FixedURectangleDiscrepancy",
+  "GoodStateAndLatticeBox",
+  "HighRankRowBound",
+  "KloostermanFourthMoment",
+  "Lemma31AndCor32Concrete",
+  "LowRankOperatorChain",
+  "OneEdgeLineCount",
+  "Proposition44Discharged",
+  "Proposition45OneEdge",
+  "ReflectedBlockConjugacy",
+  "ReflectedOperatorWalkMoment",
+  "ReturnMomentHistoryIdentity",
+  "ReturnMomentOperatorBounds",
+  "RootCountAndLineEquidist",
+  "RootFiberWalk",
+  "RootToIntegral2R",
+  "UnmodifiedEdgeContraction",
+  "VaughanIdentity"
+]
+moreLeanArgs = ["-DmaxHeartbeats=200000"]

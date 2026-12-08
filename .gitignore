@@ -1,0 +1,10 @@
+.lake/
+.olean/
+papers/*/*.aux
+papers/*/*.fdb_latexmk
+papers/*/*.fls
+papers/*/*.log
+papers/*/*.out
+papers/*/*.toc
+*.swp
+*~

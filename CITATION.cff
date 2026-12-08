@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this formalization or the accompanying manuscripts, please cite them as below."
+title: "Prime Representations N = p + m with Fixed Odd Omega(N - p) = 27 in Lean 4 (with Companion Analytic Manuscript for Omega(N - p) = 9)"
+type: software
+authors:
+  - family-names: Taylor
+    given-names: Bradley Arthur
+date-released: "2026-12-08"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/batchatco/omega27-lean"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - analytic number theory
+  - Goldbach problem
+  - Kloosterman sums
+  - Dirichlet L-functions
+  - Bombieri-Vinogradov
+abstract: >-
+  Machine-checked Lean 4 formalization (36 modules, 92,731 lines, zero sorry,
+  zero custom axioms) proving that under a zero-free half-plane QRH(theta)
+  (1/2 <= theta < 1) for primitive Dirichlet L-functions together with the
+  classical de la Vallee Poussin Mobius bound and Bombieri-Vinogradov in
+  Chebyshev psi-form (or Dirichlet GRH with Ernvall-Hytonen-Palojarvi and RH
+  psi-bounds), every sufficiently large even integer N admits a prime
+  p in (N/4, N/2] with Omega(N - p) = 27. Includes the complete unconditional
+  reflected minor-arc estimate (RE1), an elementary 3/4-exponent Kloosterman
+  bound for all moduli, a self-contained uniform smoothed-Perron bridge from
+  QRH(theta) to twisted prime sums, and both companion manuscripts.

@@ -1,0 +1,1181 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do:\do_\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9\do a\do b\do c\do d\do e\do f}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\DeclareMicrotypeSet*[expansion]{bodytext}{encoding=*,size=normalsize}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Mod}[1]{\,(\mathrm{mod}\,#1)}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\RE}{\mathrm{RE}}
+\newcommand{\QRH}{\mathrm{QRH}}
+\newcommand{\Bexp}{\mathcal{B}_{\exp}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\maj}{\mathrm{maj}}
+\newcommand{\refop}{\mathrm{ref}}
+\newcommand{\blk}{\mathrm{blk}}
+\newcommand{\atom}{\mathrm{atom}}
+\newcommand{\mem}{\mathrm{mem}}
+\newcommand{\mom}{\mathrm{mom}}
+\newcommand{\norm}{\mathrm{norm}}
+\newcommand{\coarse}{\mathrm{coarse}}
+\newcommand{\walks}{\mathrm{walks}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+
+\title[Fixed odd $\Omega(N - p) = 9$]{Prime representations \texorpdfstring{$N = \lowercase{p} + \lowercase{a h}$}{N = p + a h} with fixed odd \texorpdfstring{$\Omega(N - \lowercase{p}) = 9$}{Omega(N - p) = 9}}
+\author{Bradley Arthur Taylor}
+\date{December 3, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Every sufficiently large even integer $N$ admits a prime $p\in(N/4,N/2]$ with $\Omega(N-p)=9$. Alp\"oge's theorem on Dirichlet $L$-functions supplies the zero-free half-plane $\Re s>1/2$ used in this deduction. We prove a parameterized reflected minor- and major-arc bilinear theorem discharging Aquila's Hypothesis $\mathrm{RE}(\mathcal{B}_{\exp}, \theta)$ uniformly over all Type~II boxes $(x, M, N_2) \in \mathcal{R}_{\delta_0}(N)$, including the balanced boxes $M \approx N_2 \approx \sqrt{x}$.
+
+The unconditional reflected minor-arc estimate overcomes the $N$-scaling shift obstacle via exact projective block-diagonality over $\lambda \in (\mathbb{Z}/N\mathbb{Z})^\times$, a seven-line Minkowski primitive lattice block-size bound uniform over all aspect ratios $M/N_2$, exact $N$-conjugacy $T_\lambda^+$ on enlarged blocks $\widehat{C}_\lambda$, a determinant-$N$ root-counting lemma handling composite $\gcd(u, N)$ and both rectangular orientations $U \le V$ and $V < U$, and an $\mathrm{SL}_2(\mathbb{Z})$ shear transferring the local operator norms and one-edge excluded-endpoint removal of L\"u--Wang--Wu. On the reflected major arcs, exact Fourier-square separation, combined additive-to-multiplicative Parseval modulo $kN$, band extraction, and Perron inversion of a finite Euler product for the rough M\"obius sum under $\mathrm{QRH}(\theta)$ yield full power saving on the exceptional characters.
+
+Combining these estimates with Aquila's sifted Vaughan identity and Type~I analysis gives a hierarchy of fixed odd prime-factor counts $\Omega(N - p)$ for every sufficiently large even integer $N$: (i) $\Omega(N - p) = 5{,}403$ and $3{,}043$ directly at Aquila's original admissible datum; (ii) $\Omega(N - p) = 27$ ($K = 26$ auxiliary band primes) by co-optimizing the auxiliary list length $J = \lfloor L^\eta \rfloor$, moment power $R$, Bonferroni truncation $B$, and memory cap $M_{\mathrm{mem}}$ while retaining L\"u--Wang--Wu's global walk count; and (iii) $\Omega(N - p) = 9$ ($K = 8$ auxiliary band primes) by introducing an unordered orbit expansion on $\operatorname{im}(S)$, a compatible normalized prime-line damping factor, a global coarse-interval walk-counting lemma ($\eta < 1 - 3 a_{\max}$), a separate absolute-weight memory bound, a high Vaughan roughness cutoff $Z = \exp(L^{0.95})$, a direct rough-support majorant, and a dyad-summation lemma eliminating the dyadic overhead completely. The same estimates give every prescribed integer $k\ge 9$ as $\Omega(N-p)$ for all sufficiently large even $N$ depending on $k$, with a Hardy--Littlewood asymptotic for the primes $p\in(N/4,N/2]$ that satisfy the prescribed band conditions.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+% ============================================================================
+\section{Introduction, Notation, and Main Results}\label{sec:intro}
+% ============================================================================
+
+Let $N$ be a large even integer, and let $\Omega(n)$ denote the number of prime factors of $n$ counted with multiplicity. Chen's theorem~\cite{Chen1973} shows that every sufficiently large even $N$ can be written as $N = p + u$ with $p$ prime and $\Omega(u) \le 2$, but leaves open the parity of $\Omega(u)$: a priori every witness could be a semiprime ($\Omega(u) = 2$). Conversely, recent parity-breaking work at the reflected shift $N - p$ establishes representations with $\Omega(N - p)$ odd under Dirichlet GRH, at the expense of forcing $\Omega(N - p) \gg \log\log N$ prime factors distributed across a growing number of dyadic bands. A natural bridge between bounded factor count and odd parity is to establish a \emph{fixed} odd integer $\Omega_0$ independent of $N$ such that every sufficiently large even $N$ satisfies
+\[
+ N = p + u, \qquad p \text{ prime}, \qquad \Omega(u) = \Omega_0.
+\]
+
+In a recent preprint, Aquila~\cite{Aquila2026} formulated a conditional reduction (Theorem~B and Corollary~B.1 of~\cite{Aquila2026}) showing that if Dirichlet $L$-functions satisfy a uniform zero-free half-plane $\QRH(\theta)$ for some fixed $\theta < 1$, and if a reflected bilinear square $Q_Y^{\sgn}$ satisfies a minor-arc comparison estimate~\textup{(RE1)} and a major-arc cancellation estimate~\textup{(RE2)} (collectively, \emph{Hypothesis $\RE(\Bexp, \theta)$}) modeled on the fixed-shift operator method of L\"u, Wang, and Wu~\cite{LWW2026v2}, then every sufficiently large even $N$ admits $N = p + a h$ with $p \in (N/4, N/2]$ prime, $h$ prime, and $a$ a product of $K$ band primes. At Aquila's stated precision $A' = 2$, this gives $K = 5{,}402$ and $\Omega(N - p) = 5{,}403$; optimizing the Type~II normalization at Aquila's original admissible datum lowers this to $K = 3{,}042$ ($\Omega(N - p) = 3{,}043$).
+
+The purpose of this paper is twofold. First, we discharge Aquila's Hypothesis $\RE(\Bexp, \theta)$ completely across all Type~II boxes $(x, M, N_2) \in \cR_{\delta_0}(N)$---including the balanced boxes $M \approx N_2 \approx \sqrt{x}$---proving \textup{(RE1)} unconditionally and \textup{(RE2)} under $\QRH(\theta)$ alone (Theorem~\ref{thm:RE-general}). Second, we analyze the structural parameters of the operator proof---specifically the auxiliary shared list length $J = \lfloor L^\eta \rfloor$, moment power $R = \lceil L^b/2 \rceil$, Bonferroni truncation $B = \lceil L^{\gamma_B} \rceil$, memory cap $M_{\mem} = \lceil L^{\gamma_M} \rceil$, band exponents $a_1 < \dots < a_K$, and Vaughan roughness threshold $Z = \exp(L^{\gamma_Z})$---and show that the fixed odd factor count drops first to $\Omega(N - p) = 27$ while retaining L\"u--Wang--Wu's global walk count (Theorem~\ref{thm:27}), and then all the way to $\Omega(N - p) = 9$ via five new sharpened analytic ingredients (Theorem~\ref{thm:9}).
+
+\subsection{Notation and Setup}\label{subsec:notation}
+
+Throughout, $N$ denotes a large even integer, $\delta_0 \in (0, 1)$ is fixed, and $\cR_{\delta_0}(N)$ denotes the set of triples $(x, M, N_2)$ such that $x = 2^{-j} N$ ($j \ge 1$ an integer), $M, N_2 \ge x^{1/5}/2$, and $X := M N_2$ satisfies $x/5 < X < \min(3x, N)$ and $X \ge \delta_0 N$. (We write $N_2$ for Aquila's $\mathcal{N}$ to keep it distinct from $N$.) Put $L := \log x$.
+
+\begin{definition}[Quasi-Riemann Hypothesis $\QRH(\theta)$]\label{def:QRH}
+For a fixed real $\theta \in [1/2, 1)$, we say $\QRH(\theta)$ holds if no Dirichlet $L$-function $L(s, \chi)$ (for any modulus $q \ge 1$ and any Dirichlet character $\chi \bmod q$) has a zero in the half-plane $\Re s > \theta$. (If invoked for $\theta < 1/2$, the antecedent implies $\QRH(1/2)$, so we always work with $\theta \in [1/2, 1)$.) In particular, Dirichlet GRH corresponds to $\theta = 1/2$.
+\end{definition}
+
+Alp\"oge's theorem~\cite{Alpoge2026} gives $\QRH(1/2)$ in Definition~\ref{def:QRH} for every modulus and every character, including imprimitive characters. The exception at $s=1$ for a principal character is its pole. The major-arc estimate needs only one fixed $\theta<1$. The $\QRH(7/8)$ theorem of~\cite{QRH2026} also supplies this input with the same quantifiers.
+
+Fix parameters $\gamma_Z \in (0, 1)$, an integer $K \ge 1$, and strictly increasing band exponents
+\[
+ 0 < a_{\min} = a_1 < a_2 < \dots < a_K = a_{\max} < \gamma_Z < 1.
+\]
+Set $Z := \exp(L^{\gamma_Z})$ and $R_Z(n) := \ind_{P^-(n) > Z}$ (with $P^-(1) = \infty$, so $R_Z(1) = 1$). Define the bands punctured at $N$ by
+\[
+ P_i^N := \bigl\{p \text{ prime} : \exp(L^{a_i}) < p \le \exp(2 L^{a_i}),\ p \nmid N\bigr\}, \qquad V_i^N := \sum_{p \in P_i^N} \frac{1}{p},
+\]
+and let $A_N := \{p_1 \cdots p_K : p_i \in P_i^N\ (1 \le i \le K)\}$. The bands are pairwise disjoint once $L^{a_{i+1}-a_i}>2$ for all $i$. For sufficiently large $L$, every $a\in A_N$ is odd and squarefree with $(a,N)=1$ and $\exp(K L^{a_{\min}})<a\le\exp(2K L^{a_{\max}})$. Mertens' theorem together with $\omega(N)\le 2L$ gives
+\begin{equation}\label{eq:Vi-asymp}
+ V_i^N = \log 2 + O(L^{-a_{\min}}) \in \bigl[\tfrac{1}{2}, 1\bigr) \qquad (1 \le i \le K)
+\end{equation}
+uniformly in even $N$.
+
+The good-state count~\cite[(4.29)--(4.30)]{LWW2026v2} uses the spacing a second time. For the $K=26$ bands of Theorem~\ref{thm:27}, put $t=L^{1/27000}$. If $t\ge17$, then
+\[
+ 4\sum_{i<i_*}L^{a_i}
+ =\frac{4(L^{a_{i_*}}-L^{a_1})}{t-1}
+ \le \frac{L^{a_{i_*}}-L^{a_1}}{4}.
+\]
+For $J=\lfloor L^\eta\rfloor$, the remaining $L^{a_1}/4$ absorbs $\log 200+2K\log(J+1)=O_K(\log L)$ for sufficiently large $L$. Thus $\log\log x\ge27000\log 17$ is a sufficient spacing condition for this count. The other estimates in the theorem impose their own size conditions.
+
+Fix once and for all a smooth dyadic cutoff $\psi_0 : (0, \infty) \to [0, 1]$ supported in $[1, 4]$ with $\sum_{k \in \ZZ} \psi_0(u / 2^k) = 1$ for all $u > 0$ (written $\eta$ in~\cite{Aquila2026}; we reserve $\eta$ for the list-length exponent in $J = \lfloor L^\eta \rfloor$), and a real-valued Schwartz function $\psi_1 \in C_c^\infty(\RR)$ with $\psi_1(t) = 1$ for $\abs{t} \le 4$ and support radius $R_{\psi_1} \ge 4$ (so $\psi_1(t) = 0$ for $\abs{t} \ge R_{\psi_1}$). For $C \ge 0$ and $B_{\mathrm{Mel}} > 0$, let $\cC_N(M; C, Z)$ denote the class of complex sequences $\alpha = (\alpha_m)$ supported on a subinterval $I \subseteq (M, 2M]$ with $R_Z(m) = 1$, $(m, N) = 1$, and $\abs{\alpha_m} \le L^C$; let $\cC_N^\mu(M; B_{\mathrm{Mel}}, Z)$ denote the subclass of twisted rough M\"obius sequences $\alpha_m = \mu(m) R_Z(m) \ind_{(m, N)=1} \ind_I(m) m^{iv}$ with $\abs{v} \le L^{2 B_{\mathrm{Mel}}}$.
+
+For a dyadic mark scale $Y \in 2^\ZZ$ and a major-arc exponent $A_0 > 0$, set
+\[
+ \fM_1 := \bigcup_{1 \le k \le L^{A_0}} \bigcup_{\substack{h \bmod k \\ (h, k) = 1}} \left\{\phi \in \TT : \left\|\phi - \frac{h}{k}\right\| \le \frac{2 L^{A_0}}{Y}\right\}, \qquad \fM_N := \{\varphi \in \TT : N \varphi \in \fM_1\}.
+\]
+Because $\fM_1 = -\fM_1$ is symmetric on $\TT = \RR/\ZZ$, the integral $\int_{\fM_1} \e(\phi u)\,d\phi$ is real for every integer $u$. Define the reflected major-arc kernel
+\begin{equation}\label{eq:HN-def}
+ H_N(t; a, b) := \psi_1\!\left(\frac{t}{N Y}\right) \int_{\fM_N} \e\bigl(\varphi(t - N(b - a))\bigr)\,d\varphi = \psi_1\!\left(\frac{t}{N Y}\right) \ind_{N \mid t} \int_{\fM_1} \e\bigl(\phi(t/N - b + a)\bigr)\,d\phi \in \RR.
+\end{equation}
+For $\alpha \in \cC_N(M; C, Z)$ and $\beta \in \cC_N(N_2; C, Z)$, the reflected bilinear square and its major-arc model (Aquila~\cite[Definition~2.9]{Aquila2026}) are
+\begin{align}
+ Q_Y^{\sgn}(\alpha, \beta) &:= \left(\prod_{i=1}^K V_i^N\right)^{-2} \sum_{h \in \ZZ \setminus \{0\}} \left|\sum_{a \in A_N} \psi_0\!\left(\frac{a}{Y}\right) \sum_{\substack{m, n \ge 1 \\ N - mn = a h}} \alpha_m \beta_n\right|^2, \label{eq:QY-sgn}\\
+ Q_Y^{(N), \maj}(\alpha, \beta) &:= \left(\prod_{i=1}^K V_i^N\right)^{-2} \sum_{a, b \in A_N} \psi_0\!\left(\frac{a}{Y}\right) \psi_0\!\left(\frac{b}{Y}\right) \sum_{m, n, r, s \ge 1} \alpha_m \overline{\alpha_r} \beta_n \overline{\beta_s}\, H_N(bmn - ars; a, b). \label{eq:QY-maj}
+\end{align}
+With the same bands and arc exponent, \eqref{eq:HN-def}--\eqref{eq:QY-maj} are the kernel and two squares of~\cite[Definition~2.9 and Lemma~2.10(i)]{Aquila2026}. Both squares include ordered pairs of marks with common prime factors. Both vanish unless $\exp(K L^{a_{\min}})/4 \le Y \le \exp(2 K L^{a_{\max}})$.
+
+For even $n \ge 2$, let $\fS(n) := 2 C_2 \prod_{p \mid n,\, p > 2} \frac{p - 1}{p - 2}$ be the Hardy--Littlewood singular series, where $C_2 := \prod_{p > 2} (1 - (p - 1)^{-2}) > 0.66$. Define
+\[
+ P_N(x) := \#\bigl\{p \in (x, 2x] \text{ prime} : N - p = a h \text{ for some } a \in A_N \text{ and some prime } h\bigr\}.
+\]
+
+\subsection{Statements of the Main Results}\label{subsec:statements}
+
+\begin{definition}[Admissible Parameter Tuples]\label{def:admissible}
+Let $A > 0$, $C \ge 0$, $K \ge 1$, $0 < a_{\min} = a_1 < \dots < a_K = a_{\max} < \gamma_Z < 1$, and let $(\eta, b, \gamma_B, \gamma_M, E_{\mom}, G, A_0)$ be positive real numbers (with $A_0$ an integer). We say this parameter tuple is:
+\begin{enumerate}
+\item \emph{conservatively admissible} (retaining L\"u--Wang--Wu's global walk count) if
+\begin{gather}
+ \eta + a_{\max} \le b < \gamma_B, \qquad b + \eta + a_{\max} < \gamma_B, \qquad \gamma_B + a_{\max} < 1, \qquad \gamma_M > b + \eta + a_{\max}, \label{eq:adm-cons-geom}\\
+ E_{\mom} \ge A + 4C + \eta + a_{\max}, \qquad G > E_{\mom}, \qquad A_0 > G + a_{\max}, \qquad \eta K > 2 G + \gamma_M; \label{eq:adm-cons-prec}
+\end{gather}
+\item \emph{sharpened admissible} (using the orbit expansion, coarse walk count, and dyad summation) if
+\begin{gather}
+ \eta + a_{\max} \le b < \gamma_B, \qquad b + a_{\max} < \gamma_B, \qquad \gamma_B + a_{\max} < 1, \qquad \gamma_M > b + a_{\max}, \label{eq:adm-sharp-geom}\\
+ E_{\mom} \ge A + 4C - 2\gamma_Z, \qquad G > E_{\mom}, \qquad A_0 > G + a_{\max}, \qquad \eta K > 2 G + \gamma_M. \label{eq:adm-sharp-prec}
+\end{gather}
+\end{enumerate}
+(Here the $-2\gamma_Z$ gain in~\eqref{eq:adm-sharp-prec} applies when $\alpha, \beta$ satisfy the $Z$-rough pointwise bounds $\abs{\alpha_m} \le L^C R_Z(m)$ and $\abs{\beta_n} \le L^C R_Z(n)$, which hold for every sequence in $\cC_N(M; C, Z)$ and $\cC_N(N_2; C, Z)$.)
+\end{definition}
+
+\begin{theorem}[Parameterized Discharge of Reflected Estimates~\textup{(RE1)} and~\textup{(RE2)}]\label{thm:RE-general}
+Fix $\theta \in [1/2, 1)$, $\delta_0 \in (0, 1)$, $A > 0$, $C \ge 0$, $B_{\mathrm{Mel}} > 0$, and either a conservatively admissible or a sharpened admissible parameter tuple as in Definition~\ref{def:admissible}. Then there exist $x_0$ and $C_0$ (depending only on the fixed parameters, $\theta$, $\delta_0$, $\psi_0$, and $\psi_1$) such that for every even integer $N$, every box $(x, M, N_2) \in \cR_{\delta_0}(N)$ with $x \ge x_0$, and every dyadic $Y \in 2^\ZZ$:
+\begin{enumerate}
+\item[\textup{(RE1)}] \emph{(Unconditional reflected minor arcs.)} For all $\alpha \in \cC_N(M; C, Z)$ and $\beta \in \cC_N(N_2; C, Z)$,
+\begin{equation}\label{eq:RE1-bound}
+ \bigl|Q_Y^{\sgn}(\alpha, \beta) - Q_Y^{(N), \maj}(\alpha, \beta)\bigr| \le C_0 X Y L^{-A}.
+\end{equation}
+\item[\textup{(RE2)}] \emph{(Reflected major arcs under $\QRH(\theta)$.)} Assume $\QRH(\theta)$. For all $\alpha \in \cC_N^\mu(M; B_{\mathrm{Mel}}, Z)$ and $\beta \in \cC_N(N_2; C, Z)$,
+\begin{equation}\label{eq:RE2-bound}
+ \bigl|Q_Y^{(N), \maj}(\alpha, \beta)\bigr| \le C_0 X Y L^{-A}.
+\end{equation}
+\end{enumerate}
+In particular, Aquila's Hypothesis $\RE(\Bexp, \theta)$~\cite[\S2.3]{Aquila2026} holds unconditionally in its minor-arc part~\textup{(RE1)} and under $\QRH(\theta)$ in its major-arc part~\textup{(RE2)}.
+\end{theorem}
+
+\begin{corollary}[Aquila's Original Admissible Datum: $\Omega(N - p) = 5{,}403$, $4{,}603$, and $3{,}043$]\label{cor:aquila-datum}
+Applying Theorem~\ref{thm:RE-general} at $\theta=1/2$ and Aquila's original admissible parameters ($\eta = 0.01$, $b = 0.50$, $\gamma_B = 0.75$, $\gamma_M = 2$, $\gamma_Z = 0.24$, $E_0 > A + 4C + 2$, $G = E_0 + 5$, $A_0 = \lceil G + 4 \rceil$, $K > 200(G + 3)$) yields the following representations of every sufficiently large even integer $N$ as $N=p+ah$, with $p$ a prime in $(N/4,N/2]$, $h$ prime, and $a\in A_N$.
+\begin{enumerate}
+\item $\Omega(N - p) = 5{,}403$ ($K = 5{,}402$, $A' = 2$) and $\Omega(N - p) = 4{,}603$ ($K = 4{,}602$, $A' = 0.001$) directly via Aquila's Corollary~B.1~\cite{Aquila2026};
+\item $\Omega(N - p) = 3{,}043$ ($K = 3{,}042$, $a_i \in (0.10, 0.101)$, $A = 5.204$, $C = 0.001$, $E_0 = 7.209$, $A_0 = 17$) by normalizing Aquila's Type~II coefficient $\beta/(2L)$ before invoking~\eqref{eq:RE1-bound}--\eqref{eq:RE2-bound}.
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Conservative Fixed Odd Factor Count: $\Omega(N - p) = 27$]\label{thm:27}
+Let $K=26$ with band exponents $a_i=0.001+\frac{i}{1000(K+1)}\in(0.001,0.002)$, $x=N/4$, and $L=\log x$. Then as $N\to\infty$ through even integers,
+\begin{equation}\label{eq:asymp-27}
+ P_N(N/4) = \fS(N)(\log 2)^{26}\frac{x}{L^2}
+ \left(1+O\!\left(L^{-2647/27000}\log L\right)\right).
+\end{equation}
+In particular, every sufficiently large even integer $N$ has a representation $N = p + a h$ with $p \in (N/4, N/2]$ prime, $h$ prime, and $a = p_1 \cdots p_{26} \in A_N$, so that $\Omega(N - p) = 27$. If one restricts to Aquila's original band window $a_i \in (0.10, 0.20)$, the same conservative proof holds with $K = 36$ and $\Omega(N - p) = 37$.
+\end{theorem}
+
+\begin{theorem}[Sharpened Fixed Odd Factor Count: $\Omega(N - p) = 9$]\label{thm:9}
+Let $K = 8$ with band exponents $a_i = 0.001 + \frac{i}{1000(K+1)} \in (0.001, 0.002)$ and $x = N/4$. Then as $N \to \infty$ through even integers,
+\begin{equation}\label{eq:asymp-9}
+ P_N(N/4) = \fS(N) (\log 2)^8 \frac{N/4}{(\log(N/4))^2} \bigl(1 + o(1)\bigr).
+\end{equation}
+In particular, every sufficiently large even integer $N$ has a representation
+\[
+ N = p + p_1 p_2 \cdots p_8 h, \qquad p \in (N/4, N/2] \text{ prime}, \quad h \text{ prime}, \quad p_i \in P_i^N,
+\]
+so that $\Omega(N - p) = 9$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Parameter choices for the fixed factor-count results.}
+\label{tab:params}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Regime & $\eta$ & $b$ & $\gamma_B$ & $\gamma_M$ & $(a_{\min}, a_{\max})$ & $\gamma_Z$ & $A$ & $E_{\mom}$ & $G$ ($A_0$) & $K$ ($\Omega$) \\
+\midrule
+Aquila Cor.~B.1 ($A'=2$) & $0.010$ & $0.500$ & $0.750$ & $2.000$ & $(0.10, 0.20)$ & $0.24$ & $8.000$ & $19.000$ & $24.000$ ($28$) & $5{,}402$ ($5{,}403$) \\
+Aquila datum (Cor.~\ref{cor:aquila-datum}) & $0.010$ & $0.500$ & $0.750$ & $2.000$ & $(0.10, 0.101)$ & $0.24$ & $5.204$ & $7.209$ & $12.209$ ($17$) & $3{,}042$ ($3{,}043$) \\
+Conservative Aquila bands & $0.345$ & $0.447$ & $0.896$ & $0.896$ & $(0.10, 0.101)$ & $0.24$ & $5.203$ & $5.649$ & $5.650$ ($7$) & $36$ ($37$) \\
+Conservative (Thm.~\ref{thm:27}) & $0.495$ & $0.498$ & $0.996$ & $0.996$ & $(0.001, 0.002)$ & $0.24$ & $5.200$ & $5.750$ & $5.800$ ($7$) & $26$ ($27$) \\
+Sharpened, no $Z$-gain & $0.990$ & $0.993$ & $0.996$ & $0.996$ & $(0.001, 0.002)$ & $0.24$ & $5.005$ & $5.997$ & $5.998$ ($7$) & $14$ ($15$) \\
+Sharpened (Thm.~\ref{thm:9}) & $0.980$ & $0.983$ & $0.988$ & $0.988$ & $(0.001, 0.002)$ & $0.95$ & $5.005$ & $3.110$ & $3.200$ ($5$) & $8$ ($9$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Structure of Dependencies and Novelty]\label{rem:dependencies}
+Our proof relies on three cited components from the recent literature, each used only in the exact scope verified below:
+\begin{enumerate}
+\item From Aquila~\cite{Aquila2026}: the sifted Vaughan identity (Proposition~2.2, adapted from~\cite{LWW2026v2}), the Type~I framework (\S4.3, which we explicitly verify for small bands $a_{\min} = 0.001$ and high roughness cutoff $\gamma_Z = 0.95$ in Proposition~\ref{prop:typeI-adapted}), and the Type~II Cauchy--Schwarz reduction \textup{(46)--(47)} of~\cite[\S4.4]{Aquila2026}.
+\item The minor-arc proof takes the good-state measure estimate \textup{(4.26)--(4.31)}, the local estimates for $G_j$ and the three parts of $O_j$ in \textup{(4.119)--(4.135)}, and the distinct-prime expansion \textup{(4.137)--(4.147)} from version~2 of L\"u--Wang--Wu~\cite{LWW2026v2}. Proposition~\ref{prop:local-moment} tracks these inputs through the reflected operator, and the memory errors at the two caps are bounded in \S\ref{subsec:conservative-return} and Lemma~\ref{lem:Emem}, respectively.
+\item Classical analytic number theory: the Bombieri--Vinogradov theorem, the unconditional Vinogradov--Korobov bound for $\sum_{n \le y} \mu(n)$, the one-dimensional upper-bound sieve, and the shifted prime-sum bound under $\QRH(\theta)$. Lemma~\ref{lem:root-count} uses the classical Weil--Estermann bound for complete Kloosterman sums~\cite{Estermann1961}.
+\end{enumerate}
+Every reflected modification---the major-arc proof~\textup{(RE2)} (\S\ref{sec:RE2}), the determinant-$N$ root-counting lemma (\S\ref{sec:root-count}), the projective block-diagonality, primitive lattice block-size lemma, $N$-conjugacy, $J_0$-shear transfer, and one-edge excluded-endpoint removal (\S\ref{sec:RE1}), the five sharpened estimates behind Theorem~\ref{thm:9} (\S\ref{sec:sharpened}), and the adapted Type~I / Type~II deduction (\S\ref{sec:deduction})---is proved in full below.
+\end{remark}
+
+% ============================================================================
+\section{Reflected Major Arcs \textup{(RE2)} under \texorpdfstring{$\mathrm{QRH}(\theta)$}{QRH(theta)}}\label{sec:RE2}
+% ============================================================================
+
+In this section we prove part~\textup{(RE2)} of Theorem~\ref{thm:RE-general}. Fix $\theta \in [1/2, 1)$ (assuming $\QRH(\theta)$), $\delta_0 \in (0, 1)$, $A > 0$, $C \ge 0$, $B_{\mathrm{Mel}} > 0$, $A_0 \ge 1$, $0 < a_{\min} = a_1 < \dots < a_K = a_{\max} < \gamma_Z < 1$, $(x, M, N_2) \in \cR_{\delta_0}(N)$, and $Y \in 2^\ZZ$ with $\exp(K L^{a_{\min}})/4 \le Y \le \exp(2 K L^{a_{\max}})$. Take $\alpha \in \cC_N^\mu(M; B_{\mathrm{Mel}}, Z)$ (so $\alpha_m = \mu(m) R_Z(m) \ind_{(m, N)=1} \ind_I(m) m^{iv}$ with $I = (M_1, M_2] \subseteq (M, 2M]$ and $\abs{v} \le L^{2 B_{\mathrm{Mel}}}$) and $\beta \in \cC_N(N_2; C, Z)$ (supported on $I_\beta \subseteq (N_2, 2N_2]$ with $\abs{\beta_n} \le L^C$). By~\eqref{eq:Vi-asymp}, $\bigl(\prod_{i=1}^K V_i^N\bigr)^{-2} \asymp_K 1$.
+
+\begin{lemma}[Fourier-Square Separation and Combined Parseval Modulo $kN$]\label{lem:RE2-parseval}
+Fix $C_1>0$ and set $T_\xi := L^{C_1}$ and $T_M := L^{\max(A_0, C_1) + 2A + 4C + 10}$. For each integer $1 \le k \le L^{A_0}$, each Dirichlet character $\chi \bmod k$, each $\abs{\beta} \le 2 L^{A_0}/(N Y)$, and each $\abs{t} \le T_M$, define
+\begin{align*}
+ S_A(\psi, \chi; \beta, t) &:= \sum_{a \in A_N} \psi_0\!\left(\frac{a}{Y}\right) \e(-a N \beta) \chi(a) \psi(a) a^{it}, \\
+ S_\alpha(\psi; t) &:= \sum_{m \in I} \mu(m) R_Z(m) \ind_{(m, N)=1} \psi(m) m^{i(v + t)}, \qquad
+ S_\beta(\psi; t) := \sum_{n \in I_\beta} \beta_n \psi(n) n^{it}.
+\end{align*}
+Then, uniformly in even $N$, $(x, M, N_2) \in \cR_{\delta_0}(N)$, and $Y$,
+\begin{multline}\label{eq:RE2-master}
+ \bigl|Q_Y^{(N), \maj}(\alpha, \beta)\bigr| \ll_{K, \psi_1, \delta_0} L^{3 A_0 + 2 \max(A_0, C_1) + 2}
+ \sup_{\substack{1 \le k \le L^{A_0},\ \chi \bmod k \\ \abs{\beta} \le 2 L^{A_0}/(N Y),\ \abs{t} \le T_M}}
+ \frac{1}{N Y} \frac{k N}{\varphi(k N)} \\
+ \times \sum_{\psi \bmod{k N}} \abs{S_A}^2 \abs{S_\alpha}^2 \abs{S_\beta}^2
+ + O_{K, C_1}\bigl(X Y L^{-A - 10}\bigr).
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+Write $\psi_1(w) = \int_\RR \widehat{\psi}_1(\xi) \e(\xi w)\,d\xi$, where $\abs{\widehat{\psi}_1(\xi)} \ll_j (1 + \abs{\xi})^{-j}$ for every $j \ge 1$. On the tail $\abs{\xi} > T_\xi$, retain the factor $\ind_{N \mid (bmn - ars)}$ from~\eqref{eq:HN-def}. For fixed $a, b \in A_N \cap [Y, 4Y]$ and $k_1 = mn \in (X, 4X]$, since $(a, N) = 1$, the congruence $a \ell_1 \equiv b k_1 \Mod{N}$ fixes $\ell_1 = rs \Mod{N}$ uniquely, leaving at most $4X/N + 1 = O(1)$ choices of $\ell_1 \in (X, 4X]$; by symmetry the same holds in reverse, so Cauchy--Schwarz on $\tau(k_1)\tau(\ell_1)$ gives $\sum_{k_1, \ell_1} \tau(k_1)\tau(\ell_1) \ll X L^3$ per pair $(a, b)$. Multiplying by $\abs{\fM_1} \ll L^{3 A_0}/Y$, $L^{2C}$, and $O(Y^2)$ pairs $(a, b)$ gives an absolute bound $O(X Y L^{2C + 3 A_0 + 3})$, so choosing $j$ large bounds the $\abs{\xi} > T_\xi$ contribution by $O_{K, C_1}(X Y L^{-A - 10})$.
+
+At each fixed $\abs{\xi} \le T_\xi$, set $\beta' := \beta + \xi/(N Y)$ (so $\abs{\beta'} \le (2 L^{A_0} + T_\xi)/(N Y)$). Substituting~\eqref{eq:HN-def} into~\eqref{eq:QY-maj} factors the integrand into an exact nonnegative square over $\varphi \in \fM_N$:
+\[
+ \int_{\fM_N} \left|\sum_{a \in A_N} \psi_0\!\left(\frac{a}{Y}\right) \e(-a N \varphi) \sum_{m, n} \alpha_m \beta_n \e\bigl(a mn(\varphi + \xi/(N Y))\bigr)\right|^2 d\varphi.
+\]
+Decompose $\fM_N$ into arcs $\varphi = \frac{h}{k N} + \beta$ with $1 \le k \le L^{A_0}$, $0 \le h < k N$, $(h, k) = 1$, and $\abs{\beta} \le 2 L^{A_0}/(N Y)$. Since every prime $p \in P_i^N$ exceeds $\exp(L^{a_{\min}}) > L^{A_0} \ge k$, every $a \in A_N$ satisfies $(a, k) = 1$. Splitting $a \equiv a_0 \Mod{k}$ (which pulls the phase $\e(-a_0 h / k)$ outside the inner sum), applying Cauchy--Schwarz over $a_0 \in (\ZZ/k\ZZ)^\times$, and extending to all $0 \le h < k N$ by positivity bounds the $h$-sum at fixed $(k, \beta, \xi)$ by
+\[
+ \varphi(k) \sum_{a_0 \in (\ZZ/k\ZZ)^\times} \sum_{h = 0}^{k N - 1} \left|\sum_{\substack{a \in A_N \\ a \equiv a_0 \Mod{k}}} \psi_0\!\left(\frac{a}{Y}\right) \e(-a N \beta) \sum_{m, n} \alpha_m \beta_n \e\!\left(\frac{h a m n}{k N} + a m n \beta'\right)\right|^2.
+\]
+Every contributing $a, m, n$ is coprime to $k N$ (since $a \in A_N$ has $p > \exp(L^{a_{\min}}) > k$ and $(a, N) = 1$, while $m, n$ are $Z$-rough with $Z > k$ and $(mn, N) = 1$). Applying exact additive Parseval modulo $k N$, followed by multiplicative character Parseval on $(\ZZ/kN\ZZ)^\times$, turns the $h$-sum into $\frac{k N}{\varphi(k N)} \sum_{\psi \bmod{kN}}$. Next, expanding $\ind_{a \equiv a_0 \Mod{k}} = \varphi(k)^{-1} \sum_{\chi \bmod k} \overline{\chi(a_0)} \chi(a)$ and summing over $a_0 \in (\ZZ/k\ZZ)^\times$ by orthogonality modulo $k$ cancels the factor $\varphi(k)$ identically, leaving
+\begin{equation}\label{eq:post-parseval}
+ \frac{k N}{\varphi(k N)} \sum_{\chi \bmod k} \sum_{\psi \bmod{k N}} \left|\sum_{a \in A_N} \psi_0\!\left(\frac{a}{Y}\right) \e(-a N \beta) \chi(a)\psi(a) \sum_{m, n} \alpha_m \beta_n \psi(m)\psi(n) \e(a m n \beta')\right|^2.
+\end{equation}
+
+To separate $\e(a m n \beta')$, write $W := a m n / (X Y) \in [1, 16]$ and $\Lambda := X Y \beta'$, so $\abs{\Lambda} \ll L^{\max(A_0, C_1)}$. Fix smooth $\vartheta \in C_c^\infty((1/2, 32))$ equal to $1$ on $[1, 16]$, and set $f_\Lambda(u) := \vartheta(e^u) \e(\Lambda e^u)$. By Fourier inversion, $\e(a m n \beta') = \int_\RR \widehat{f}_\Lambda(t) (X Y)^{-it} (a m n)^{it}\,dt$ with $\int_\RR \abs{\widehat{f}_\Lambda(t)}\,dt \ll L^{\max(A_0, C_1)}$ and, by repeated integration by parts, $\int_{\abs{t} > T_M} \abs{\widehat{f}_\Lambda(t)}\,dt \ll_{D_M} L^{-D_M}$ for any fixed $D_M > 0$ chosen larger than all subsequent polylogarithmic losses. Splitting the $t$-integral at $\abs{t} = T_M$, applying Cauchy--Schwarz on $\abs{t} \le T_M$ (bounding the $\abs{t} > T_M$ tail by trivial $\abs{S_A} \ll_K Y$ and character orthogonality modulo $kN$ on $S_\alpha S_\beta$), integrating $\abs{\beta} \le 2 L^{A_0}/(N Y)$, summing over $1 \le k \le L^{A_0}$ and $\chi \bmod k$ (at most $L^{2 A_0}$ pairs), and integrating $\int \abs{\widehat{\psi}_1(\xi)}\,d\xi \ll 1$ gives~\eqref{eq:RE2-master}.
+\end{proof}
+
+\begin{lemma}[Principal character modulo $kN$]\label{lem:RE2-principal}
+Let $\psi_{\rm pr}$ be the principal character modulo $kN$. Fix $A' > 0$, $C_2 > 0$, and $\gamma_Z \in (0, 1)$. Uniformly for $1 \le k \le L^{A_0}$, $\abs{u} = \abs{v + t} \le L^{C_2}$, $M \ge x^{1/5}/2$, and any subinterval $I = (M_1, M_2] \subseteq (M, 2M]$,
+\begin{equation}\label{eq:principal-bound}
+ \bigl|S_\alpha(\psi_{\rm pr}; t)\bigr| = \left|\sum_{m \in I} \mu(m) R_Z(m) \ind_{(m, N)=1} m^{iu}\right| \ll_{A', C_2, \gamma_Z} M L^{-A'}.
+\end{equation}
+Consequently, choosing $A'$ sufficiently large makes the $\psi = \psi_{\rm pr}$ contribution to~\eqref{eq:RE2-master} at most $O_{A', K, C_1, \gamma_Z}(X Y L^{-A - 10})$.
+\end{lemma}
+
+\begin{proof}
+Because $Z = \exp(L^{\gamma_Z}) > k$, the condition $(m, k) = 1$ is automatic on $R_Z(m) = 1$. At most $\frac{\log N}{\log Z} \le 2 L^{1 - \gamma_Z}$ primes $p \mid N$ exceed $Z$, so removing $\ind_{(m, N)=1}$ changes the sum by at most $\sum_{p \mid N,\, p > Z} (2M/p + 1) \ll M L^{1 - \gamma_Z} \exp(-L^{\gamma_Z}) \ll M L^{-A'}$.
+
+Next, apply the identity $\mu(m) R_Z(m) = \sum_{d \mid m,\, P^+(d) \le Z} \mu(m/d)$. For $d > \sqrt{M}$ with $P^+(d) \le Z$, Rankin's trick at $\eta_0 = 1/\log Z = L^{-\gamma_Z}$ yields
+\[
+ 2 M \sum_{\substack{d > \sqrt{M} \\ P^+(d) \le Z}} \frac{1}{d} \le 2 M M^{-\eta_0/2} \prod_{p \le Z} \left(1 - p^{-(1 - \eta_0)}\right)^{-1} \ll M L^{\gamma_Z} \exp\bigl(-c L^{1 - \gamma_Z}\bigr) \ll_{A', \gamma_Z} M L^{-A'}
+\]
+for an absolute constant $c > 0$. For $d \le \sqrt{M}$, both endpoints $M_1/d, M_2/d$ of $I/d$ lie in $[\sqrt{M}, 2M/d]$ (where $\sqrt{M} \ge x^{1/10}/2$). Writing $\sum_{n \in I/d} \mu(n) n^{iu}$ as the difference of two initial-interval sums $\sum_{n \le M_2/d} \mu(n) n^{iu} - \sum_{n \le M_1/d} \mu(n) n^{iu}$, applying ordinary partial summation (losing $1 + \abs{u} \ll L^{C_2}$) to the classical unconditional Vinogradov--Korobov estimate $\bigl|\sum_{n \le y} \mu(n)\bigr| \ll_{B_0} y (\log y)^{-B_0}$ with $B_0 = A' + C_2 + 2$, and summing $\sum_{P^+(d) \le Z} 1/d \ll \log Z = L^{\gamma_Z}$ proves~\eqref{eq:principal-bound}.
+
+Finally, inserting $\abs{S_A} \ll_K Y$, $\abs{S_\beta} \le 2 N_2 L^C$, $k N/\varphi(k N) \ll \log L$, and $X/N < 1$ into the $\psi = \psi_{\rm pr}$ term of~\eqref{eq:RE2-master} (including its outer prefactor $L^{3 A_0 + 2 \max(A_0, C_1) + 2}$) yields
+\[
+ O_{K, \psi_1, \delta_0}\!\left(X Y L^{3 A_0 + 2 \max(A_0, C_1) + 2C - 2A' + 3}\right),
+\]
+which gives $O(X Y L^{-A - 10})$ once the freely chosen $A'$ is taken sufficiently large.
+\end{proof}
+
+\begin{lemma}[Band Extraction: Region~1 and Band-Dependent Exceptional Count]\label{lem:RE2-bands}
+Fix $1 \le k \le L^{A_0}$, $\chi \bmod k$, $\abs{\beta} \le 2 L^{A_0}/(N Y)$, $\abs{t} \le T_M$, and any $A_s > 0$. Factor $a = p_K a'$ ($p_K \in P_K^N$, $a' \in A_N' := \prod_{i=1}^{K-1} P_i^N$) and Mellin-separate $g_\beta(y) := y \psi_0(y) \e(-N \beta Y y)$ ($\abs{N \beta Y} \le 2 L^{A_0} \implies \|\widehat{g}_\beta\|_1 \ll L^{2 A_0 + 1}$):
+\[
+ S_A(\psi, \chi; \beta, t) = Y \int_\RR \widehat{g}_\beta(\xi_A) Y^{-i\xi_A} \left(\sum_{p \in P_K^N} \frac{(\psi\chi)(p) p^{i(t + \xi_A)}}{p}\right) \left(\sum_{a' \in A_N'} \frac{(\psi\chi)(a') (a')^{i(t + \xi_A)}}{a'}\right) d\xi_A.
+\]
+Partition $P_K^N \subset (\exp(L^{a_K}), \exp(2 L^{a_K})]$ into $O(L)$ dyadic intervals $[P, 2P)$, put $P_s(\widetilde{\psi}; P, u) := \sum_{p \in P_K^N \cap [P, 2P)} \widetilde{\psi}(p) p^{iu}/p$, and define the exceptional character set
+\[
+ \cE_\chi(P, u) := \bigl\{\psi \bmod{k N} : \abs{P_s(\psi\chi; P, u)} > L^{-A_s}\bigr\}.
+\]
+Then uniformly in $k, \chi, \beta, t, P, u$:
+\begin{enumerate}
+\item \emph{(Region~1, small $P_s$, unconditional.)}
+\begin{equation}\label{eq:RE2-reg1}
+ \frac{1}{N Y} \frac{k N}{\varphi(k N)} \sum_{\psi \notin \cE_\chi(P, u)} \abs{P_s(\psi\chi; P, u)}^2 \abs{S_\alpha(\psi; t)}^2 \abs{S_\beta(\psi; t)}^2 \ll \frac{k X}{Y} L^{2 C + 3 - 2 A_s}.
+\end{equation}
+Multiplying by $Y^2$ (note $k \le L^{A_0}$) and applying Minkowski's inequality over $\xi_A$ and the $O(L)$ dyads $P$, Region~1 contributes $O_K(X Y L^{-A - 10})$ to~\eqref{eq:RE2-master} once $A_s$ is chosen sufficiently large.
+\item \emph{(Region~2, exceptional character count, unconditional.)}
+\begin{equation}\label{eq:RE2-reg2-count}
+ \log(1+\#\cE_\chi(P, u)) \ll_{A_s} L^{1 - a_K} \log L + L^{a_K} = o(L).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~\eqref{eq:RE2-reg1}, bound $\abs{P_s(\psi\chi; P, u)} \le L^{-A_s}$, extend to all $\psi \bmod{k N}$, and apply exact character orthogonality on $(\ZZ/kN\ZZ)^\times$:
+\[
+ \sum_{\psi \bmod{k N}} \abs{S_\alpha(\psi; t) S_\beta(\psi; t)}^2 = \varphi(k N) \sum_{w_0 \in (\ZZ/kN\ZZ)^\times} \left|\sum_{\substack{m \in I,\, n \in I_\beta \\ m n \equiv w_0 \Mod{k N}}} \alpha_m \beta_n (m n)^{it}\right|^2.
+\]
+Since $m n \le 4 X < 4 N \le 4 k N$, each residue class $w_0 \bmod{k N}$ contains at most $4$ integers $w = m n \le 4 X$. Cauchy--Schwarz yields $\le 4 \varphi(k N) L^{2C} \sum_{w \le 4 X} \tau(w)^2 \ll \varphi(k N) X L^{2 C + 3}$. Multiplying by $\frac{1}{N Y}\frac{k N}{\varphi(k N)} L^{-2 A_s}$ cancels $\varphi(k N)$ and $N$, giving~\eqref{eq:RE2-reg1}.
+
+For~\eqref{eq:RE2-reg2-count}, set $r := \lfloor \frac{\log(k N)}{\log(2 P)} \rfloor \le 2 L^{1 - a_K}$, so $(2 P)^r \le k N < (2 P)^{r + 1}$. Write $P_s(\widetilde{\psi}; P, u)^r = \sum_{w \le (2 P)^r} c_w \widetilde{\psi}(w)$. Because $(2 P)^r \le k N$ (zero wrap-around modulo $k N$) and $\psi \mapsto \psi \chi$ permutes characters modulo $k N$,
+\begin{align*}
+ \#\cE_\chi(P, u) \cdot L^{-2 A_s r}
+ &\le \sum_{\widetilde{\psi} \bmod{k N}} \abs{P_s(\widetilde{\psi}; P, u)}^{2r}
+ = \varphi(k N) \sum_{w \le (2 P)^r} \abs{c_w}^2 \\
+ &\le \varphi(k N)\, r! \left(\sum_{p \in [P, 2P)} \frac{1}{p^2}\right)^r
+ \le \frac{k N}{P^r}\, r! \le 2^{r + 1} P \cdot r!.
+\end{align*}
+Thus $\log(1+\#\cE_\chi(P,u))\le\log(4P)+r(2A_s\log L+\log(2r))$ for $r\ge1$. The bounds $P\le\exp(2L^{a_K})$ and $r\le2L^{1-a_K}$ yield~\eqref{eq:RE2-reg2-count}.
+\end{proof}
+
+\begin{lemma}[Perron bound for the rough M\"obius sum]\label{lem:RE2-perron}
+Assume $\QRH(\theta)$ with $1/2\le\theta<1$. Fix $\theta<\sigma<1$ and $0<\gamma_Z<1$. In the boxes of this section, uniformly for $1\le k\le L^{A_0}$, nonprincipal $\psi\bmod kN$, $\abs{u}\le M$, and subintervals $I\subseteq(M,2M]$, we have
+\begin{equation}\label{eq:RE2-perron}
+ \bigl|S_\alpha(\psi;u-v)\bigr|
+ =\left|\sum_{m\in I}\mu(m)R_Z(m)\ind_{(m,N)=1}\psi(m)m^{iu}\right|
+ \ll_{\theta,\sigma,\gamma_Z} M^\sigma L .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\psi^*$ be the primitive nonprincipal character inducing $\psi$, of conductor $1<f\mid kN$, and put $\sigma_0=(\theta+\sigma)/2$. We first show that
+\[
+ \left|\sum_{p\le y}\psi^*(p)p^{-iw}\right|
+ \ll_{\theta,\sigma} y^{\sigma_0}L^2
+ \qquad(2\le y\le 2M,\quad |w|\le 2M^2).
+\]
+By the local partial-fraction formula for $L'/L$ and the zero count in a unit interval~\cite[Thm.~10.17 and Lemma~12.6, (12.5)]{MV2007}, on $\sigma_0\le\Re s\le2$ each nearby nontrivial zero is at distance at least $\sigma_0-\theta$. Thus $\abs{L'/L(s,\psi^*)}\ll_{\theta,\sigma}\log(f(2+|\Im s|))$, including bounded heights.
+In truncated Perron inversion~\cite[Thm.~5.2]{MV2007} for $\sum_{n\le y}\Lambda(n)\psi^*(n)n^{-iw}$ take $H=\lfloor y\rfloor+1/2$, height $H$ and initial abscissa $1+1/\log(2H)$. The half-integer endpoint and $\Lambda(n)\le\log n$ give truncation error $O(\log^2(2H))$ by summing $1/|n-H|$ for $H/2<n<2H$ and bounding the two tails absolutely. Shift $-L'/L(s+iw,\psi^*)$ with the Perron kernel to $\Re s=\sigma_0$. The rectangle is zero-free, $\psi^*$ is nonprincipal, and $\log(f(2+|w|+H))\ll L$ in these boxes. The vertical integral is $O_{\theta,\sigma}(H^{\sigma_0}L\log(2H))$ and the two horizontal sides cost $O_{\theta,\sigma}(L)$. Removing prime powers of exponent at least two costs $O(\sqrt y)$ by Chebyshev's bound. Partial summation removes $\log p$ and gives the displayed estimate.
+
+Put $c_0=1+1/L$ and $T_P=M^2$. For $s=\sigma_1+i\tau$ with $\sigma\le\sigma_1\le c_0$ and $|\tau|\le T_P$, take $w=\tau-u$ in the prime estimate. Partial summation against the real weight $y^{-\sigma_1}$ on $(Z,2M]$ and removal of the primes dividing $kN$ at which $\psi$ and $\psi^*$ differ give
+\[
+ \left|\sum_{Z<p\le2M}\frac{\psi(p)p^{iu}}{p^s}\right|
+ \ll_{\theta,\sigma} L^2 Z^{-(\sigma-\sigma_0)}
+       +\frac{\log(kN)}{\log Z}\,Z^{-\sigma}=o(1).
+\]
+Consider the finite Euler product
+\[
+ F(s)=\prod_{Z<p\le2M}\bigl(1-\psi(p)p^{-s+iu}\bigr)
+     =\sum_{n\ge1}\frac{c(n)}{n^s}.
+\]
+Unique factorization gives $|c(n)|\le1$ for every $n$, and $c(m)=\mu(m)R_Z(m)\psi(m)m^{iu}$ for every $m\le2M$, including $c(1)=1$. The character enforces $(m,N)=1$. In the logarithm of this product the terms of degree at least two have total absolute value at most
+\[
+ \sum_{p>Z}\sum_{j\ge2}\frac{p^{-j\sigma}}{j}
+ \le\frac{1}{1-Z^{-\sigma}}\sum_{n>Z}n^{-2\sigma}
+ \ll_\sigma Z^{1-2\sigma}=o(1).
+\]
+Together with the degree-one estimate this gives $|F(s)|\le e^{1/2}$ throughout the rectangle for all sufficiently large $x$.
+
+For $I=(M_1,M_2]$, write the interval sum as the difference of two partial sums of $c(n)$. The two terms $c(1)$ cancel. Apply truncated Perron inversion at $\lfloor M_2\rfloor+1/2$ and $\lfloor M_1\rfloor+1/2$, respectively. On $\Re s=c_0$ the coefficient bound gives truncation error $O(ML^2/T_P)$ at each endpoint, uniformly in the length of $I$. On shifting to $\Re s=\sigma$, the two horizontal sides contribute $O(M/T_P)$ and the vertical side contributes $O_\sigma(M^\sigma\log(2T_P))$. This proves~\eqref{eq:RE2-perron}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:RE-general}\textup{(RE2)}]
+Lemma~\ref{lem:RE2-principal} bounds the principal character in~\eqref{eq:RE2-master} by $O(XYL^{-A-10})$ for sufficiently large $A'$. On the remaining characters insert the Mellin--dyadic representation of $S_A$ from Lemma~\ref{lem:RE2-bands} and apply Minkowski's inequality over $\xi_A\in\RR$ and the $O(L)$ dyads $P$ before splitting into regions. Write $u_A=t+\xi_A$ for the frequency of the band sum and $u_\alpha=v+t$ for that of the M\"obius sum. At fixed $(k,\chi,\beta,t,P,\xi_A)$, Region~1 consists of the nonprincipal $\psi\notin\cE_\chi(P,u_A)$ and contributes $O(XYL^{-A-10})$ by Lemma~\ref{lem:RE2-bands}(1) with sufficiently large $A_s$. In Region~2, $\psi\in\cE_\chi(P,u_A)\setminus\{\psi_{\rm pr}\}$, the two reciprocal sums over $p$ and $a'$ have absolute values at most $V_K^N$ and $\prod_{i<K}V_i^N$, respectively, and $\abs{S_\beta}\le2N_2L^C$. Lemma~\ref{lem:RE2-perron} applies since $\abs{u_\alpha}\le L^{2B_{\mathrm{Mel}}}+T_M\le M$ for large $x$, uniformly in $\xi_A$. Fix $\theta<\sigma<1$. By Lemma~\ref{lem:RE2-bands}(2), the contribution at this dyad is bounded by
+\begin{multline*}
+ \frac{\log L}{N Y}\,\#\cE_\chi(P,u_A)\,Y^2(M^\sigma L)^2 N_2^2 L^{2C} \\
+ \ll_{\theta,\sigma,\gamma_Z} XY\,\frac{X}{N}\,M^{-2(1-\sigma)}
+ \exp\bigl(O_{A_s}(L^{1-a_K}\log L+L^{a_K})\bigr)
+ \ll XY\,x^{-2(1-\sigma)/5+o(1)}.
+\end{multline*}
+Here $X<N$ and $M\ge x^{1/5}/2$. The outer prefactors in~\eqref{eq:RE2-master} and the factor $\|\widehat g_\beta\|_1^2 L^2$ from Minkowski are powers of $L$ and are absorbed by $x^{o(1)}$. Taking $\sigma=(1+\theta)/2$ gives $XYx^{-(1-\theta)/5+o(1)}$. For every fixed $\varepsilon>0$, choosing $\sigma$ sufficiently close to $\theta$ gives $O_{\theta,\varepsilon}(XYx^{-2(1-\theta)/5+\varepsilon})$ with the other data fixed. At $\theta=7/8$ and $\theta=1/2$ the latter exponent is $-1/20+\varepsilon$ and $-1/5+\varepsilon$, respectively. In particular the exceptional contribution is $O(XYL^{-A-10})$, which completes the proof of~\textup{(RE2)}.
+\end{proof}
+
+% ============================================================================
+\section{Determinant-\texorpdfstring{$N$}{N} Root Counting in Arbitrary Rectangular Boxes}\label{sec:root-count}
+% ============================================================================
+
+For coprime positive integers $u, v$ and a nonzero integer $H$, define the unique determinant-$H$ matrix completion
+\begin{equation}\label{eq:GH-def}
+ G_H(u, v) := \begin{pmatrix} u & c \\ v & d \end{pmatrix}, \qquad 0 \le c < u, \quad c v \equiv -H \Mod{u}, \quad d := \frac{H + c v}{u} \in \ZZ.
+\end{equation}
+Notice that $d$ need not lie in $[0, v)$. The following root-counting lemma handles composite $\gcd(u, H)$ and covers both $U \le V$ and the balanced-box orientation $V < U$.
+
+\begin{lemma}[Determinant-$H$ Root-Counting Lemma]\label{lem:root-count}
+Let $U, V \ge 2$, $W := \min(U, V)$, and $0 < \abs{H} \le C_H U V$ for a fixed constant $C_H > 0$. Let $S \ge 1$ be squarefree with $(S, H) = 1$, and fix a matrix $G_0 \bmod S$ with $\det G_0 \equiv H \Mod{S}$. For any intervals $I_1, I_2 \subset [1, 16]$ and $I_3 \subset [0, 1)$,
+\begin{multline}\label{eq:root-count}
+ \#\left\{(u, v) \in \ZZ_{>0}^2 : (u, v) = 1,\ \frac{u}{U} \in I_1,\ \frac{v}{V} \in I_2,\ \frac{c}{u} \in I_3,\ G_H(u, v) \equiv G_0 \Mod{S}\right\} \\
+ = \frac{U V \abs{I_1} \abs{I_2} \abs{I_3}}{\zeta(2) \abs{\SL_2(\ZZ/S\ZZ)}} + O_{C_H}\!\left(U V S^2 \tau(\abs{H}) W^{-1/32}\right),
+\end{multline}
+uniformly in the interval endpoints and the matrix class $G_0 \bmod S$.
+\end{lemma}
+
+\begin{proof}
+\emph{Case 1: $U \le V$.} Write $G_0 = \bigl(\begin{smallmatrix} u_0 & c_0 \\ v_0 & d_0 \end{smallmatrix}\bigr)$. Fix $u \in U I_1$ with $u \equiv u_0 \Mod{S}$, put $q := u S$, and consider the set $\cR_u$ of pairs $(c, v) \bmod q$ satisfying
+\[
+ v \equiv v_0 \Mod{S}, \qquad c \equiv c_0 \Mod{S}, \qquad (v, u) = 1, \qquad c v \equiv u d_0 - H \Mod{q}.
+\]
+For each eligible $v$, writing $c = c_0 + S j$, the determinant condition $u_0 d_0 - v_0 c_0 \equiv H \Mod{S}$ ensures that $u d_0 - H - c_0 v$ is divisible by $S$, so $j \bmod u$ is uniquely determined. Moreover, at every prime $p \mid (u, S)$, $p \nmid H$ implies $v_0 \not\equiv 0 \Mod{p}$, so
+\begin{equation}\label{eq:Ru-size}
+ \abs{\cR_u} = u \prod_{\substack{p \mid u \\ p \nmid S}} \left(1 - \frac{1}{p}\right).
+\end{equation}
+
+We estimate the two-dimensional torus discrepancy of $\{(c/q, v/q) : (c, v) \in \cR_u\} \subset \TT^2$. Put $g := (u, S)$, $b := S/g$, $h := (u, \abs{H})$, $\xi := u d_0 - H$, and $t := u g$. Then $(b, t) = 1$. Modulo $b$, both coordinates $c, v$ are fixed; modulo $t$, $v$ runs over units with $v \equiv v_0 \Mod{g}$ and $c \equiv \xi v^{-1} \Mod{t}$, where $(\xi, t) = h$ (since $p \mid g \implies p \mid S \implies p \nmid H$). Choosing $\gamma$ with $\gamma b \equiv 1 \Mod{t}$, the Chinese Remainder Theorem and additive orthogonality modulo $g$ bound the exponential sum at nonzero frequency $(m, n) \in \ZZ^2 \setminus \{(0, 0)\}$ by
+\begin{equation}\label{eq:kloost-avg}
+ \left|\sum_{(c, v) \in \cR_u} \e\!\left(\frac{m c + n v}{q}\right)\right| \le \frac{1}{g} \sum_{j \bmod g} \bigl|K_t(\gamma n + j u, \gamma m \xi)\bigr|, \qquad K_t(A_1, B_1) := \sum_{y \bmod t}^* \e\!\left(\frac{A_1 y + B_1 y^{-1}}{t}\right).
+\end{equation}
+For $0 < \max(\abs{m}, \abs{n}) \le T := \lfloor u^{1/5} \rfloor$, the gcd $(\gamma n + j u, \gamma m \xi, t)$ is at most $g h T$: reduction modulo $u$ bounds it by $g (n, m \xi, u)$, which is at most $g (m \xi, u) \le g h \abs{m} \le g h T$ when $n = 0$ (since $(\xi, u) = h$ and $0 < \abs{m} \le T$) and at most $g \abs{n} \le g T \le g h T$ when $n \neq 0$.
+For $\Delta=(A_1,B_1,t)$, the Weil--Estermann bound~\cite[Corollary~11.12]{IK2004} gives $\abs{K_t(A_1,B_1)}\le\tau(t)(t\Delta)^{1/2}$ for every positive modulus $t$. Since $\Delta\le t$ and $\tau(t)\ll_\epsilon t^\epsilon$, this implies $\abs{K_t(A_1,B_1)}\ll_\epsilon t^{3/4+\epsilon}\Delta^{1/4}$. Taking $\epsilon=1/200$ and using $\Delta\le ghT$ in~\eqref{eq:kloost-avg} gives $O(u^{161/200}g^{201/200}h^{1/4})$. Here $161/200=3/4+1/200+1/20$ and $g^{201/200}\le S^2$.
+
+Enlarging or contracting each torus interval by $2\delta$ with $\delta := u^{-1/8}/10$ and convolving with a smooth probability density supported in $[-\delta, \delta]$ gives majorants and minorants whose means match the interval lengths up to $O(\delta)$ and whose Fourier coefficients satisfy $\ll_j \abs{m}^{-1}(1 + \delta\abs{m})^{-j}$. Taking products for a rectangle in $\TT^2$, the total absolute Fourier mass on $0 < \max(\abs{m}, \abs{n}) \le T$ is $O(\log^2(2 u))$, while the tail $\max(\abs{m}, \abs{n}) > T$ contributes $O(\abs{\cR_u} \log(2 u) (\delta T)^{-4})$. Hence the counting error on any torus rectangle (relative to main density $\abs{\cR_u}$) is
+\[
+ O\bigl(u \delta + u^{161/200} S^2 h^{1/4} \log^2(2 u) + u \log(2 u) (\delta T)^{-4}\bigr) \ll u^{7/8} S^2 h^{1/4}.
+\]
+Indeed, $\delta T\asymp u^{3/40}$, so the Fourier tail is $O(u^{7/10}\log(2u))$. Splitting the $v$-interval $V I_2$ at multiples of $q$ produces $O(1 + V/u)$ pieces (whose normalized lengths sum to $V \abs{I_2}/(u S)$), while the $c$-interval has normalized length $\abs{I_3}/S$. Summing the error over $u \in U I_1$ using
+\[
+ \sum_{u \le 16 U} (u, \abs{H})^{1/4} \le 16 U \sum_{e \mid \abs{H}} e^{-3/4} \le 16 U \tau(\abs{H})
+\]
+gives total error $O(U V U^{-1/8} S^2 \tau(\abs{H}))$. At a primitive root with $h=(u,\abs{H})>1$, the congruence $cv\equiv-H\Mod{u}$ forces $h\mid c$. The divisor sum above absorbs the resulting $h^{1/4}$ in the discrepancy, including for $H=N$. For the main term,~\eqref{eq:Ru-size} gives $\frac{V \abs{I_2} \abs{I_3}}{S^2} \sum_{\substack{u \in U I_1 \\ u \equiv u_0 \Mod{S}}} w_S(u)$, where $w_S(u) = \sum_{\ell \mid u,\, (\ell, S)=1} \mu(\ell)/\ell$. Expanding over $\ell \le 16 U$ yields
+\[
+ \sum_{\substack{u \in U I_1 \\ u \equiv u_0 \Mod{S}}} w_S(u) = \frac{U \abs{I_1}}{S \zeta(2)} \prod_{p \mid S} (1 - p^{-2})^{-1} + O(\log(2 U)).
+\]
+Since $\abs{\SL_2(\ZZ/S\ZZ)} = S^3 \prod_{p \mid S} (1 - p^{-2})$, this proves~\eqref{eq:root-count} with the stronger error $O(U V S^2 \tau(\abs{H}) U^{-1/8})$ for $U\le V$ and every nonzero $H$ coprime to $S$. The restriction $\abs{H}\le C_H U V$ controls the shear in Case~2.
+
+\emph{Case 2: $V < U$.} Swap the rows of $G_H(u, v)$, negating the determinant to $-H$, and normalize the second column modulo $v$. Putting $r := c/u \in [0, 1)$ and $\kappa := \lfloor d/v \rfloor = \lfloor r + H/(u v) \rfloor$, we have the exact identity
+\begin{equation}\label{eq:swap-shear}
+ G_{-H}(v, u) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} G_H(u, v) \begin{pmatrix} 1 & -\kappa \\ 0 & 1 \end{pmatrix}, \qquad r_* := \frac{d - \kappa v}{v} = \left\{r + \frac{H}{u v}\right\},
+\end{equation}
+with inverse relation $\kappa = -\lfloor r_* - H/(u v) \rfloor$. Because $\abs{H/(u v)} \le C_H$, only $O_{C_H}(1)$ integer values of $\kappa$ occur, and the matrix class $G_{-H}(v, u) \bmod S$ is uniquely fixed by $G_0$ on each region of constant $\kappa$. Partition the normalized box $I_1 \times I_2 \times [0, 1)$ in $(u/U, v/V, r_*)$ into cubes of side $\eta_{\mathrm{sh}} := W^{-1/32}$ (clipping boundary cubes). On $[1, 16]^2$, the function $H/(u v)$ and its first derivatives in $(u/U, v/V)$ are $O_{C_H}(1)$, so the transition surfaces where $\kappa$ jumps or where $\{r_* - H/(u v)\}$ crosses the endpoints of $I_3$ form $O_{C_H}(1)$ Lipschitz graphs; their boundary cubes have total volume $O_{C_H}(\eta_{\mathrm{sh}})$. Applying Case~1 (now with shorter coordinate $V = W < U$) to each cube (summing over the $O_{C_H}(1)$ matrix classes on boundary cubes) yields total counting error $O_{C_H}(U V S^2 \tau(\abs{H}) W^{-1/8} \eta_{\mathrm{sh}}^{-3}) = O_{C_H}(U V S^2 \tau(\abs{H}) W^{-1/32})$. Since circle translation $r_* \mapsto \{r_* - H/(u v)\}$ preserves Lebesgue measure at each fixed $(u, v)$ and every admissible matrix class has the same main density, integrating over interior cubes and adding the boundary volume $O_{C_H}(U V \eta_{\mathrm{sh}})$ establishes~\eqref{eq:root-count}.
+\end{proof}
+
+\begin{corollary}[First-Row Kernel Line Equidistribution]\label{cor:line-equidist}
+Under the hypotheses of Lemma~\ref{lem:root-count}, for each prime $p \mid S$ let $\ell_p \in \PP^1(\FF_p)$ be a prescribed projective line, and let $\ell_p(G_H(u, v)) := \ker((u, c) \bmod p) \in \PP^1(\FF_p)$ (which is well-defined because $p \nmid H$ forces $(u, c) \not\equiv (0, 0) \Mod{p}$). Then
+\begin{multline}\label{eq:line-equidist}
+ \#\left\{(u, v) \in \ZZ_{>0}^2 : (u, v) = 1,\ \frac{u}{U} \in I_1,\ \frac{v}{V} \in I_2,\ \frac{c}{u} \in I_3,\ \ell_p(G_H(u, v)) = \ell_p\ (\forall p \mid S)\right\} \\
+ = \frac{U V \abs{I_1} \abs{I_2} \abs{I_3}}{\zeta(2) \prod_{p \mid S} (p + 1)} + O_{C_H}\!\left(U V S^4 \tau(\abs{H}) W^{-1/32}\right).
+\end{multline}
+\end{corollary}
+
+\begin{proof}
+For each prime $p \mid S$ ($p \nmid H$), a prescribed first-row kernel line $\ell_p \in \PP^1(\FF_p)$ allows exactly $p - 1$ nonzero first rows $(u_0, c_0) \in \FF_p^2$; for each such row, the linear equation $u_0 d_0 - c_0 v_0 \equiv H \Mod{p}$ has exactly $p$ solutions $(v_0, d_0) \in \FF_p^2$. By the Chinese Remainder Theorem, exactly $\prod_{p \mid S} p(p - 1) \le S^2$ classes $G_0 \bmod S$ of determinant $H \bmod S$ match $(\ell_p)_{p \mid S}$. Since $\frac{\prod_{p \mid S} p(p - 1)}{\abs{\SL_2(\ZZ/S\ZZ)}} = \prod_{p \mid S} \frac{1}{p + 1}$, summing~\eqref{eq:root-count} over these $\le S^2$ classes gives~\eqref{eq:line-equidist}.
+\end{proof}
+
+% ============================================================================
+\section{The Reflected Minor-Arc Operator \textup{(RE1)}: Block-Diagonality, \texorpdfstring{$N$}{N}-Conjugacy, and Local Transfer}\label{sec:RE1}
+% ============================================================================
+
+Fix $\delta_0 \in (0, 1)$, $A > 0$, $C \ge 0$, and an admissible parameter tuple (either conservative or sharpened, Definition~\ref{def:admissible}). Put $J := \lfloor L^\eta \rfloor$, $n := J + 1$, $R := \lceil L^b/2 \rceil$, $B := \lceil L^{\gamma_B} \rceil$, $M_{\mem} := \lceil L^{\gamma_M} \rceil$, and fix $\rho := 1/2$. Take arbitrary $\alpha \in \cC_N(M; C, Z)$ and $\beta \in \cC_N(N_2; C, Z)$ on a box $(x, M, N_2) \in \cR_{\delta_0}(N)$, and for each dyadic $d_0 \in 2^\ZZ$ put
+\[
+ U := d_0 Y M, \qquad V := N_2, \qquad \Omega := [U, 16 U] \times [V, 2 V].
+\]
+Notice $W := \min(U, V) \ge x^{1/5}/2$ and $N / (U V) = N / (d_0 Y X) \le 1 / (\delta_0 d_0 Y) \le 1/\delta_0$.
+
+\subsection{Coprime-Mark Reduction, Punctured-Band \texorpdfstring{$\omega$}{omega}, and Endpoint Vector}\label{subsec:coprime-endpoint}
+
+\begin{proposition}[Coprime-Mark Reduction, Automatic Primitivity, and Endpoint Function]\label{prop:endpoint}
+For any integer $m \ge 1$, define its punctured-band part and punctured-band prime counts by
+\[
+ G(m) := \prod_{\substack{p^\nu \parallel m \\ p \in \bigcup_{i=1}^K P_i^N}} p^\nu, \qquad
+ \omega_i(m) := \sum_{p \in P_i^N} \ind_{p \mid m}, \qquad
+ \omega(m) := \sum_{i=1}^K \omega_i(m).
+\]
+Set $\Omega_N^* := \{P = (u, v)^T \in \Omega \cap \ZZ^2 : (u, v) = (u, N) = (v, N) = 1\}$, and define the list-independent endpoint function $f_{d_0}$ on $\Omega \cap \ZZ^2$ by
+\begin{equation}\label{eq:f-def}
+ f_{d_0}(P) := \begin{cases}
+  \alpha_{P_1 / G(P_1)}\, \overline{\beta_{P_2}} & \text{if } P \in \Omega_N^*,\ \mu^2(G(P_1)) = 1,\ \omega_i(P_1) = J + 1\ (1 \le i \le K), \\
+  0 & \text{otherwise.}
+ \end{cases}
+\end{equation}
+Then:
+\begin{enumerate}
+\item Pairs $(a, b) \in A_N^2$ with $(a, b) > 1$ contribute at most $O_K(X Y L^{4 C + 3 A_0 + 3} \exp(-L^{a_{\min}})) \ll_{A, K} X Y L^{-A - 10}$ to both $Q_Y^{\sgn}$ and $Q_Y^{(N), \maj}$.
+\item On the coefficient and kernel support of any coprime-mark term ($(a, b) = 1$, $d_0 \le D < 2 d_0$, $a, b \in [Y, 4 Y]$, $m, r \in (M, 2 M]$, $n, s \in (N_2, 2 N_2]$, $R_Z(m n r s) = 1$, $(m n r s, N) = 1$, $t := b m n - a r s \in N \ZZ$, and $t' := t/N$ satisfying $\abs{t'} \le R_{\psi_1} Y$), the vectors $P := (D b m, s)^T$ and $Q := (D a r, n)^T$ automatically satisfy $P, Q \in \Omega_N^*$, $G(P_1) = D b$, $G(Q_1) = D a$, $\omega_i(P_1) = \omega_i(Q_1) = J + 1$, $\omega(P_1) = \omega(Q_1) = K(J + 1)$, $\det(P, Q)/D = t$, and $f_{d_0}(P)\overline{f_{d_0}(Q)} = \alpha_m \overline{\alpha_r} \beta_n \overline{\beta_s}$.
+\item Uniformly in $d_0$, $\sup \abs{f_{d_0}} \le L^{2 C}$ and $\|f_{d_0}\| \ll (d_0 X Y)^{1/2} L^{2 C}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For $Q_Y^{\sgn}$, apply Cauchy--Schwarz over $h \neq 0$ and the divisor-square bound of Aquila~\cite[Lemma~4.8]{Aquila2026}: since $Y \le \exp(2 K L^{a_{\max}}) \le X^{1/4}$, each $\ell \in A_N \cap [Y, 4 Y]$ satisfies $\sum_{X < N - \ell h \le 4 X} \tau(N - \ell h)^2 \ll (X/Y) L^3$. For $Q_Y^{(N), \maj}$, as in Lemma~\ref{lem:RE2-parseval}, for each pair $(a, b)$ the congruence graph $b k \equiv a \ell \Mod{N}$ on $k, \ell \in (X, 4 X]$ has bounded degree $O(1)$ in \emph{both} directions since $(a, N) = (b, N) = 1$ and $X < N$, so Cauchy--Schwarz gives $\sum_{k, \ell} \tau(k)\tau(\ell) \ll X L^3$ before the arc measure $O(L^{3 A_0}/Y)$. Because there are only $O_K(Y^2 \exp(-L^{a_{\min}}))$ pairs $(a, b) \in (A_N \cap [Y, 4Y])^2$ sharing a band prime, both non-coprime sums are $O_K(X Y L^{4 C + 3 A_0 + 3} \exp(-L^{a_{\min}}))$.
+
+(2) For $(a, b) = 1$, Aquila~\cite[Lemma~2.10(ii)]{Aquila2026} gives $(N - mn)/a = (N - rs)/b \in \ZZ \setminus \{0\} \iff t = N(b - a)$. Since $\abs{b - a} \le 3 Y < 4 Y$ and $\psi_1 = 1$ on $[-4, 4]$, the raw indicator equals $\psi_1(t'/Y) \ind_{t' = b - a}$. Moreover, in both the raw and major-arc terms we cannot have $t' = 0$: $b m n = a r s$ with $a, b$ $Z$-smooth and $m, n, r, s$ $Z$-rough would force $b = a$, contradicting $(a, b) = 1$ and $b > 1$. Now suppose a prime $p$ divides $(D b m, s)$. Since $D b$ is $Z$-smooth while $s$ is $Z$-rough, $p > Z$ and $p \mid (m, s)$, whence $p \nmid N$ and $p \mid (b m n - a r s) = N t'$, so $p \mid t'$. This contradicts $0 < \abs{t'} \le R_{\psi_1} Y < Z < p$ for large $x$. Thus $(D b m, s) = 1$, and symmetrically $(D a r, n) = 1$. Since $d_0 Y M < D b m < 16 d_0 Y M$, both $P$ and $Q$ lie in $\Omega_N^*$; the remaining identities are immediate from~\eqref{eq:f-def}.
+
+(3) Counting $P_1 \in [U, 16 U]$ divisible by $g(\mathbf{p}) = \prod_{i, j} p_{i, j}$ gives at most $16 U / g(\mathbf{p})$ integers (zero $+1$ error since $0 \notin [U, 16 U]$), and summing against $\sigma(\mathbf{p}) = \prod_i (V_i^N)^{-(J+1)}$ gives $\sum_{\mathbf{p}} \sigma(\mathbf{p})/g(\mathbf{p}) \le 1$, just as in~\cite[(4.43)]{LWW2026v2}.
+\end{proof}
+
+\subsection{Projective Block-Diagonality and Primitive Lattice Block-Size Lemma}\label{subsec:block-diag}
+
+For each $\lambda \in (\ZZ/N\ZZ)^\times$ with canonical lift $\tilde{\lambda} \in \{1, \dots, N - 1\}$, define the physical projective block and the enlarged block (extending \emph{before} taking powers, since changing intermediate projections after taking powers can increase diagonal moments):
+\begin{align*}
+ C_\lambda &:= \bigl\{(u, v)^T \in \ZZ^2 : (u, v) = 1,\ v \equiv \tilde{\lambda} u \Mod{N}\bigr\} \qquad \bigl(\text{automatically } (u, N) = (v, N) = 1\bigr), \\
+ \widehat{C}_\lambda &:= \bigl\{(u, v)^T \in \Omega \cap \ZZ^2 : v \equiv \tilde{\lambda} u \Mod{N},\ \gcd(u, (v - \tilde{\lambda} u)/N) = 1\bigr\} \supseteq \Omega \cap C_\lambda.
+\end{align*}
+Let $\widehat{\cS}_\lambda$ be the finite set of pairs $(P, \mathbf{p})$ with $P \in \widehat{C}_\lambda$ and $\mathbf{p} = (\mathbf{p}_1, \dots, \mathbf{p}_K)$ ordered $(J + 1)$-tuples of distinct primes in $P_i^N$ dividing $P_1$, equipped with state measure $\sigma(P, \mathbf{p}) := \prod_{i=1}^K (V_i^N)^{-(J + 1)}$ and inner product $\langle g_1, g_2 \rangle := \sum_s g_1(s)\overline{g_2(s)}\sigma(s)$. Set $\widehat{\cS} := \bigsqcup_{\lambda \in (\ZZ/N\ZZ)^\times} \widehat{\cS}_\lambda$.
+
+Define the block operator $\widehat{T}_{C_\lambda, N}$ on $\ell^2(\widehat{\cS}_\lambda, \sigma)$ with the exact dyadic scalar weight $\ind_{d_0 \le D < 2 d_0}\frac{d_0}{D}$ and the punctured-band prime count $\omega(n) = \sum_{i=1}^K \omega_i(n)$:
+\begin{multline}\label{eq:T-def}
+ (\widehat{T}_{C_\lambda, N} g)(P, \mathbf{p}) := \ind_{d_0 \le D < 2 d_0} \left(\prod_{i=1}^K (V_i^N)^{-1}\right) \\
+ \times \sum_{\substack{p'_i \in P_i^N \setminus \{p_{i, 1}, \dots, p_{i, J+1}\} \\ 1 \le i \le K}} \sum_{\substack{Q : (Q, \mathbf{p}') \in \widehat{\cS}_\lambda}} K_N(P, Q; D, a, b)\, g(Q, \mathbf{p}'),
+\end{multline}
+where $D = \prod_{i=1}^K \prod_{j=1}^J p_{i, j}$, $b = \prod_{i=1}^K p_{i, J+1}$, $a = \prod_{i=1}^K p'_i$, $\mathbf{p}'_i = (p_{i, 1}, \dots, p_{i, J}, p'_i)$, $t = \det(P, Q)/D \in N \ZZ$, $t' := t/N$, and the real-valued kernel is
+\begin{multline}\label{eq:KN-def}
+ K_N(P, Q; D, a, b) := \frac{d_0}{D} \psi_0\!\left(\frac{a}{Y}\right) \psi_0\!\left(\frac{b}{Y}\right) \psi_1\!\left(\frac{t'}{Y}\right) \\
+ \times \left\{\ind_{t' = b - a} - \int_{\fM_1} \e\bigl(\phi(t' - b + a)\bigr)\,d\phi\right\} \rho^{\frac{\omega(P_1) + \omega(Q_1) - 2 K(J + 1)}{2}}.
+\end{multline}
+Let $S$ be the orthogonal projection averaging over permutations of each $\mathbf{p}_i$ (weight $((J+1)!)^{-K}$, so $S^2 = S = S^*$). Using the bijection $T_\lambda^+$ of Proposition~\ref{prop:N-conj} below, let $\Pi_N$ be the good-state projection on $\ell^2(\widehat{\cS}_\lambda, \sigma)$ given by L\"u--Wang--Wu~\cite[(4.26)--(4.27)]{LWW2026v2} evaluated at the primitive transformed vertex $T_\lambda^+ P$ (using the punctured bands $P_i^N$ and masses $V_i^N$). Since~\cite[(4.26)--(4.27)]{LWW2026v2} run symmetrically over all omitted entries, $\Pi_N^* = \Pi_N$ and $\Pi_N S = S \Pi_N$ on $\widehat{\cS}_\lambda$. Put $\widehat{T}_{C, N} := \bigoplus_\lambda \widehat{T}_{C_\lambda, N}$, $\widehat{K} := \bigoplus_\lambda S \widehat{T}_{C_\lambda, N} S$, and $\widehat{A}_{C, N} := \bigoplus_\lambda \widehat{A}_{C_\lambda, N}$ where $\widehat{A}_{C_\lambda, N} := \Pi_N S \widehat{T}_{C_\lambda, N} S \Pi_N$.
+
+\begin{proposition}[Projective Block-Diagonality and Primitive Lattice Block-Size Lemma]\label{prop:block-size}
+Put $W_1 := 16 U = 16 d_0 Y M$, $W_2 := 2 V = 2 N_2$, and $\Delta_{\blk} := W_1 W_2 / N = 32 d_0 Y X / N \asymp_{\delta_0} d_0 Y \ge 1$.
+\begin{enumerate}
+\item \emph{(Exact block-diagonality.)} Every contributing pair $P, Q \in \Omega_N^*$ with $N \mid \det(P, Q)$ satisfies $P_2 P_1^{-1} \equiv Q_2 Q_1^{-1} \Mod{N}$, conserving $\lambda(P) := P_2 P_1^{-1} \bmod N \in (\ZZ/N\ZZ)^\times$.
+\item \emph{(Primitive lattice block-size bound.)} Uniformly over all $\lambda \in (\ZZ/N\ZZ)^\times$ and all aspect ratios $M/N_2$,
+\begin{equation}\label{eq:block-size}
+ \#(\Omega \cap C_\lambda) \le 1 + 8 \Delta_{\blk} + 4 \Delta_{\blk}^{1/2} \le 13 \Delta_{\blk} = O_{\delta_0}(d_0 Y).
+\end{equation}
+\item \emph{(Spectral pairing bound.)} With $u_P(Q, \mathbf{p}) := \ind_{Q = P}$,
+\begin{equation}\label{eq:spectral-pairing}
+ \bigl|\langle f_{d_0}, \widehat{A}_{C, N} f_{d_0} \rangle\bigr| \le \|f_{d_0}\|^{2 - 1/R} \left(13 \Delta_{\blk} (\sup \abs{f_{d_0}})^2 \sum_{P \in \Omega_N^*} \left\langle u_P,\, \bigl(\widehat{A}_{C_{\lambda(P)}, N} \widehat{A}_{C_{\lambda(P)}, N}^*\bigr)^R u_P \right\rangle\right)^{1/(2 R)}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Immediate from $P_1 Q_2 - P_2 Q_1 \equiv 0 \Mod{N}$ and $(P_1 Q_1, N) = 1$.
+
+(2) Consider the index-$N$ lattice $\Lambda_\lambda := \{(x, y)^T \in \ZZ^2 : y \equiv \tilde{\lambda} x \Mod{N}\}$ ($\det \Lambda_\lambda = N$) and the symmetric convex body $\cK := [-W_1, W_1] \times [-W_2, W_2]$ with norm $\|v\|_{\cK} := \max(\abs{x}/W_1, \abs{y}/W_2)$ and $\vol(\cK) = 4 N \Delta_{\blk}$. By Minkowski's First Theorem, a shortest nonzero vector $v_1 \in \Lambda_\lambda \setminus \{0\}$ attains $\lambda_1 := \|v_1\|_{\cK} \le \Delta_{\blk}^{-1/2} \le 1$. Extend $v_1$ to a $\ZZ$-basis $(v_1, v_2)$ of $\Lambda_\lambda$, so $\abs{\det(v_1, v_2)} = N$. For any $P = c_1 v_1 + c_2 v_2 \in \Lambda_\lambda \cap \cK$,
+\[
+ \abs{c_2} N = \abs{\det(v_1, P)} \le 2 \lambda_1 W_1 W_2 = 2 \lambda_1 N \Delta_{\blk} \implies \abs{c_2} \le 2 \lambda_1 \Delta_{\blk}.
+\]
+At $c_2 = 0$, primitivity in $\ZZ^2$ and positivity $P \in (0, \infty)^2$ leave at most $1$ point. For each nonzero integer $c_2$ (at most $4 \lambda_1 \Delta_{\blk}$ values), any two solutions $c_1, c'_1$ satisfy $(c_1 - c'_1) v_1 \in 2 \cK$, giving $\abs{c_1 - c'_1} \le 2/\lambda_1$ and hence at most $2/\lambda_1 + 1$ choices of $c_1$. Therefore
+\[
+ \#(\Omega \cap C_\lambda) \le 1 + (4 \lambda_1 \Delta_{\blk})\left(\frac{2}{\lambda_1} + 1\right) = 1 + 8 \Delta_{\blk} + 4 \lambda_1 \Delta_{\blk} \le 1 + 8 \Delta_{\blk} + 4 \Delta_{\blk}^{1/2} \le 13 \Delta_{\blk}.
+\]
+
+(3) Write $f_\lambda := f_{d_0}|_{\Omega \cap C_\lambda}$ so that $\langle f_{d_0}, \widehat{A}_{C, N} f_{d_0} \rangle = \sum_\lambda \langle f_\lambda, \widehat{A}_{C_\lambda, N} f_\lambda \rangle$ (exact block-diagonality, zero overlap). By Cauchy--Schwarz, the spectral theorem on the positive semidefinite operator $\widehat{A}_{C_\lambda, N} \widehat{A}_{C_\lambda, N}^*$, and H\"older's inequality with exponents $(R/(R-1), R)$ (as in~\cite[(4.61)--(4.64)]{LWW2026v2}),
+\[
+ \sum_\lambda \bigl\|\widehat{A}_{C_\lambda, N}^* f_\lambda\bigr\|^2 \le \|f_{d_0}\|^{2 - 2/R} \left(\sum_\lambda \left\langle f_\lambda,\, \bigl(\widehat{A}_{C_\lambda, N} \widehat{A}_{C_\lambda, N}^*\bigr)^R f_\lambda \right\rangle\right)^{1/R}.
+\]
+For each $\lambda$, the finite Gram matrix $M_\lambda := \bigl(\langle u_P, (\widehat{A}_{C_\lambda, N} \widehat{A}_{C_\lambda, N}^*)^R u_Q \rangle\bigr)_{P, Q \in \Omega \cap C_\lambda}$ is positive semidefinite, so its top eigenvalue is bounded by its trace $d_\lambda = \sum_{P \in \Omega \cap C_\lambda} \langle u_P, (\widehat{A}_{C_\lambda, N} \widehat{A}_{C_\lambda, N}^*)^R u_P \rangle$. Using~\eqref{eq:block-size}, $\langle f_\lambda, (\widehat{A}_{C_\lambda, N} \widehat{A}_{C_\lambda, N}^*)^R f_\lambda \rangle \le d_\lambda \sum_{P \in \Omega \cap C_\lambda} \abs{f_{d_0}(P)}^2 \le 13 \Delta_{\blk} (\sup \abs{f_{d_0}})^2 d_\lambda$. Summing over $\lambda$ and pairing with $\|f_{d_0}\|$ yields~\eqref{eq:spectral-pairing}.
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$N$}{N}-Conjugacy, Continuous Matrix \texorpdfstring{$\mathcal{G}_N$}{G\_N}, and Reflected Boundary Derivatives}\label{subsec:N-conj}
+
+\begin{proposition}[Exact $N$-Conjugacy $T_\lambda^+$ and $\tilde{\lambda}$-Independent Coordinates]\label{prop:N-conj}
+For each $\lambda \in (\ZZ/N\ZZ)^\times$, define the linear map $T_\lambda^+(u, v)^T := (u, (v - \tilde{\lambda} u)/N)^T$ ($\det T_\lambda^+ = 1/N$).
+\begin{enumerate}
+\item $T_\lambda^+$ maps $\widehat{C}_\lambda$ bijectively onto the set of \emph{all} primitive integer vectors in $\Omega'_\lambda := T_\lambda^+(\Omega)$ (no $(u, N) = 1$ or parity condition on intermediate vertices).
+\item The induced unitary map $U_{T_\lambda^+}$ preserves $u$, prime lists, $\omega(u)$, and $\sigma$, transforms $t = \det(P, Q)/D$ into $t' = \det(T_\lambda^+ P, T_\lambda^+ Q)/D = t/N$, and conjugates $\widehat{A}_{C_\lambda, N}$ identically to the unit-shift operator $A_1^{\Omega'_\lambda}$ on primitive vectors in $\Omega'_\lambda$.
+\item Let $P = (u, v)^T \in \Omega \cap C_\lambda$, let $g = \bigl(\begin{smallmatrix} u & c \\ v & d \end{smallmatrix}\bigr) \in \SL_2(\ZZ)$ be its normalized completion ($0 \le c < u$), and write $N c = q_0 u + c'$ with $0 \le c' < u$, $r' := c'/u = \{N c/u\} \in [0, 1)$. Define
+\[
+ g'' := T_\lambda^+ g \begin{pmatrix} 1 & 0 \\ 0 & N \end{pmatrix} \begin{pmatrix} 1 & -q_0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} u & c' \\ w & d' \end{pmatrix} \in \SL_2(\ZZ), \qquad w := \frac{v - \tilde{\lambda} u}{N}, \quad d' := d - \tilde{\lambda} c - q_0 w.
+\]
+Then $r_{T_\lambda^+ P} \equiv r' \equiv N r_P \Mod{1}$, and
+\begin{equation}\label{eq:GN-indep}
+ (T_\lambda^+)^{-1} g'' = G_N(u, v) = \begin{pmatrix} u & c' \\ v & d'' \end{pmatrix}, \qquad d'' := \frac{v c' + N}{u} \in \ZZ,
+\end{equation}
+which coincides with~\eqref{eq:GH-def} at $H = N$ and is \emph{completely independent of $\tilde{\lambda}$}.
+\item For independent real arguments $(u, v, r') \in [U, 16 U] \times [V, 2 V] \times [0, 1)$, define the continuous determinant-$N$ matrix
+\begin{equation}\label{eq:cGN-def}
+ \cG_N(u, v, r') := \begin{pmatrix} u & u r' \\ v & v r' + N/u \end{pmatrix},
+\end{equation}
+which specializes to $G_N(u, v)$ at $r' = c'/u$. For any $z = (h, k)^T \in \ZZ^2$, setting $\tau'(z) := h + r' k$, the vector $\cG_N(u, v, r') z = (u(z), v(z))^T$ has coordinates
+\begin{equation}\label{eq:ref-coords}
+ u(z) = u \tau'(z), \qquad v(z) = v \tau'(z) + \frac{N k}{u}.
+\end{equation}
+Moreover, if $\cG_N(u, v, r') z \in \Omega$, then $\tau'(z) \in [1/16, 16]$, $\abs{k} \le 544 d_0 Y X / N \ll_{\delta_0} d_0 Y$, and $\abs{h} \le 16 + \abs{k} \ll_{\delta_0} d_0 Y$. For $(u, v) = (U s, V t_0)$, the inclusion $\cG_N(U s, V t_0, r') z \in \Omega$ is equivalent to
+\begin{equation}\label{eq:ref-boundary}
+ \frac{1}{\tau'(z)} \le s \le \frac{16}{\tau'(z)}, \qquad \frac{1}{\tau'(z)} - \frac{N k}{U V s \tau'(z)} \le t_0 \le \frac{2}{\tau'(z)} - \frac{N k}{U V s \tau'(z)},
+\end{equation}
+whose boundary functions have partial derivatives in $s$ and $r'$ bounded by $O_{\delta_0}(R^2 d_0 Y) = \exp(O_K(L^{\eta + a_{\max}}))$ throughout the feasible region $\cG_N(U s, V t_0, r') z \in \Omega$ and any neighborhood in $[1, 16] \times [1, 2] \times [0, 1)$ where $\tau'(z) \ge 1/32$ and $\abs{k} \le C_1 R d_0 Y$; moreover, on $\tau'(z) \in [1/16, 16]$ (resp.\ $\tau'(z) \ge 1/32$), any unimodular complement $w$ of $z$ ($\det(z, w) = 1$) satisfies
+\begin{equation}\label{eq:tau-deriv}
+ \partial_{r'}\!\left(\frac{\tau'(w)}{\tau'(z)}\right) = \frac{\det(z, w)}{\tau'(z)^2} = \frac{1}{\tau'(z)^2} \in \left[\frac{1}{256}, 256\right] \quad \bigl(\text{resp.\ } \le 1024\bigr).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Items (1)--(3) are direct matrix verifications: $\det g'' = (1/N) \cdot 1 \cdot N \cdot 1 = 1$, $c' = N c - q_0 u \in [0, u)$ satisfies $c' v \equiv N c v = N(u d - 1) \equiv -N \Mod{u}$, and $(T_\lambda^+)^{-1} \bigl(\begin{smallmatrix} u & c' \\ w & d' \end{smallmatrix}\bigr) = \bigl(\begin{smallmatrix} u & c' \\ \tilde{\lambda} u + N w & \tilde{\lambda} c' + N d' \end{smallmatrix}\bigr) = \bigl(\begin{smallmatrix} u & c' \\ v & d'' \end{smallmatrix}\bigr)$ since $u d'' - v c' = N \det g'' = N$.
+
+For (4),~\eqref{eq:ref-coords} is immediate from~\eqref{eq:cGN-def}. When $\cG_N(u, v, r') z \in \Omega$, we have $u(z), u \in [U, 16 U]$ and $v(z), v \in [V, 2 V]$, so $\tau'(z) = u(z)/u \in [1/16, 16]$ and $\abs{N k/u} = \abs{v(z) - v \tau'(z)} \le 34 V$, giving $\abs{k} \le 34 \cdot 16 U V / N = 544 d_0 Y X / N \ll_{\delta_0} d_0 Y$. Dividing~\eqref{eq:ref-coords} by $U$ and $V$ gives~\eqref{eq:ref-boundary}; since $N/(U V) \asymp_{\delta_0} 1/(d_0 Y)$, on any region where $\tau'(z) \ge 1/32$ (which prevents poles and holds on every sufficiently thin cube neighborhood of the feasible set) and $\abs{k} \le C_1 R d_0 Y$, differentiating~\eqref{eq:ref-boundary} yields $\abs{\partial_{r'}(c_1/\tau')} \ll R d_0 Y$, $\abs{\partial_s(N k/(U V s \tau'))} \ll_{\delta_0} R$, and $\abs{\partial_{r'}(c_2/\tau' - N k/(U V s \tau'))} \ll_{\delta_0} R^2 d_0 Y$. Finally,~\eqref{eq:tau-deriv} follows from the quotient rule on $(w_1 + r' w_2)/(h + r' k)$.
+\end{proof}
+
+\subsection{Local Return-Moment Bound via the \texorpdfstring{$J_0$}{J\_0} Shear and One-Edge Endpoint Removal}\label{subsec:local-and-one-edge}
+
+For $(u, v, r') \in [U, 16 U] \times [V, 2 V] \times [0, 1)$ and any line tuple $\ell = (\ell_p)_{p \in \bigcup_i P_i^N} \in \prod_p \PP^1(\FF_p)$, let $A_{1, \ell}^{(u, v, r')}$ be the reflected local operator on relative states $(z, \mathbf{p})$ with position mask $(O_{\refop} F)(z, \mathbf{p}, \mathbf{m}) := \ind_{\cG_N(u, v, r') z \in \Omega} F(z, \mathbf{p}, \mathbf{m})$ and good-state tests~\cite[(4.26)--(4.27)]{LWW2026v2} evaluated at $\tau'(w_z)/\tau'(z) \bmod 1$ (which agrees modulo $1$ with $r_{T_\lambda^+ P_z}$ at every vertex $P_z = \cG_N z$). Define the nonnegative return trace at a primitive root $P = (u, v)^T \in \Omega \cap \ZZ^2$ and the uniform product-line average (cf.~\cite[(4.93)]{LWW2026v2}):
+\begin{align}
+ F_R(P) &:= \left\langle u_{(1, 0)^T},\, \Bigl(A_{1, \ell(G_N(u, v))}^{(u, v, c'/u)} \bigl(A_{1, \ell(G_N(u, v))}^{(u, v, c'/u)}\bigr)^*\Bigr)^R u_{(1, 0)^T} \right\rangle \ge 0, \label{eq:FR-def}\\
+ M_R^{\refop}(u, v, r') &:= \left(\prod_{p \in \bigcup_i P_i^N} \frac{1}{p + 1}\right) \sum_{\ell \in \prod_p \PP^1(\FF_p)} \left\langle u_{(1, 0)^T},\, \Bigl(A_{1, \ell}^{(u, v, r')} \bigl(A_{1, \ell}^{(u, v, r')}\bigr)^*\Bigr)^R u_{(1, 0)^T} \right\rangle. \label{eq:MR-def}
+\end{align}
+By Proposition~\ref{prop:N-conj}, $F_R(P) = \langle u_P, (\widehat{A}_{C_{\lambda(P)}, N} \widehat{A}_{C_{\lambda(P)}, N}^*)^R u_P \rangle$ on every physical vertex $P \in \Omega_N^*$, so by nonnegativity we may enlarge the root sum in~\eqref{eq:spectral-pairing} to all primitive $P \in \Omega \cap \ZZ^2$:
+\begin{equation}\label{eq:enlarge-roots}
+ \sum_{P \in \Omega_N^*} \left\langle u_P,\, \bigl(\widehat{A}_{C_{\lambda(P)}, N} \widehat{A}_{C_{\lambda(P)}, N}^*\bigr)^R u_P \right\rangle \le \sum_{\substack{P = (u, v)^T \in \Omega \cap \ZZ^2 \\ (u, v) = 1}} F_R(P).
+\end{equation}
+
+\begin{proposition}[Reflected Local Return-Moment Bound via $J_0$ Shear]\label{prop:local-moment}
+Let $(\eta, b, \gamma_B, \gamma_M, a_{\min}, a_{\max})$ and $(E_{\mom}, G, A_0, K)$ satisfy
+\begin{equation}\label{eq:local-conditions}
+ 0 < a_{\min} < a_{\max} < 1, \qquad G > E_{\mom} > 0, \qquad A_0 > G + a_{\max}, \qquad \eta K > 2 G + \gamma_M,
+\end{equation}
+and suppose the memory-truncation tail $E_{\mem}$ at cap $M_{\mem} = \lceil L^{\gamma_M} \rceil$ satisfies $E_{\mem} \ll_D L^{-2 D R}$ for every fixed $D > 0$. Then, pointwise uniformly for $(s, t_0, r') \in [1, 16] \times [1, 2] \times [0, 1)$ and even $N$,
+\begin{equation}\label{eq:MR-bound}
+ \bigl|M_R^{\refop}(U s, V t_0, r')\bigr| \ll L^{-2 R E_{\mom}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $(u, v) = (U s, V t_0)$ and $r' \in [0, 1)$. Set $r := (1 - r')/2 \in (0, 1/2] \subset [0, 1)$ and $J_0 := \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr) \in \SL_2(\ZZ)$. With L\"u--Wang--Wu's convention $\tau_r(\hat{z}) := \hat{z}_1 - 2 r \hat{z}_2$~\cite[\S4.5]{LWW2026v2}, for every $z = (z_1, z_2)^T \in \ZZ^2$ we have the exact identity
+\[
+ \tau_r(J_0 z) = (z_1 + z_2) - 2\left(\frac{1 - r'}{2}\right) z_2 = z_1 + r' z_2 = \tau'(z).
+\]
+Furthermore, $J_0 (1, 0)^T = (1, 0)^T$ fixes the root, $\det(J_0 z, J_0 z') = \det(z, z')$, $J_0$ preserves primitivity and unimodular complements, preserves all good-state ratios $\tau_r(J_0 w)/\tau_r(J_0 z) = \tau'(w)/\tau'(z)$ (and at the root $z_0 = (1, 0)^T$, $-2 r = r' - 1 \equiv r' \Mod{1}$), and permutes $\PP^1(\FF_p)$ bijectively for every $p \in \bigcup_i P_i^N$. Directly in the original coordinates we also have $z'_2/\tau'(z') - z_2/\tau'(z) = \det(z, z')/(\tau'(z)\tau'(z'))$.
+
+Under this $\SL_2(\ZZ)$-isomorphism, $M_R^{\refop}(u, v, r')$ matches the local operator expansion of~\cite[\S\S4.6--4.7]{LWW2026v2} at $(u, v, r)$ with only four controlled changes:
+\begin{enumerate}
+\item \emph{Position mask:} The projection~\cite[(4.119)]{LWW2026v2} becomes
+\[
+ (O_{\refop} F)(\hat{z}, \mathbf{p}, \mathbf{m}) = \ind_{\cG_N(u, v, r') J_0^{-1} \hat{z} \in \Omega}\, F(\hat{z}, \mathbf{p}, \mathbf{m})
+\]
+(no parity mask $\ind_{2 \nmid \hat{z}_1}$). Since $O_{\refop}$ depends only on $\hat{z}$ and satisfies $\|O_{\refop}\| \le 1$, it commutes with list permutations and $G_j$, acts as a norm-$\le 1$ diagonal endpoint multiplier in~\cite[(4.129)]{LWW2026v2} for $O_j^{(0)}$, only discards nonnegative terms in the absolute Schur bounds for $O_j^{(\mathrm{ind})}$ and $O_j^{(\mathrm{arc})}$, and introduces no prime-selection constraint into~\cite[(4.146)]{LWW2026v2}. The coordinate bound of Proposition~\ref{prop:N-conj}(4) supplies~\cite[(4.118)]{LWW2026v2} after a fixed enlargement of $C_1$ depending on $\delta_0$.
+\item \emph{Punctured bands.} Put $q_0=q_{2R}=\sqrt{\rho}$ and $q_j=\rho$ for $0<j<2R$, and set $\eta'_j=1-q_j$. For $p\in P_i^N$ define
+\[
+ b'_p=1-\frac{\sum_{j=0}^{2R}\eta'_j}{p+1},\qquad
+ \nu_i^N(p)=\frac{1}{V_i^N(p+1)b'_p},\qquad s_i^N=\sum_{p\in P_i^N}\nu_i^N(p).
+\]
+By~\eqref{eq:Vi-asymp}, $1/2\le V_i^N<1$. As $p_{\min}=\min\bigcup_i P_i^N>\exp(L^{a_{\min}})$, these definitions give $0<b'_p\le1$, $pV_i^N\nu_i^N(p)=1+O((2R+1)/p)$ and $s_i^N=1+O_K(R/p_{\min})$. In particular $(s_i^N)^{J+1}=1+o(1)$ and $\Delta_{\atom}=\max_{i,p}\nu_i^N(p)\ll_K e^{-L^{a_{\min}}}$, as required in~\cite[(4.120)--(4.121)]{LWW2026v2}.
+\item \emph{Reflected adjoint cutoff:} Because $K_N \in \RR$, edge transposition exchanges $a, b$, negates $t'$, and replaces $\psi_1(\cdot)$ by $\psi_1(-\cdot)$, which has reflected support of the same radius $R_{\psi_1}$ and identical Schwartz Fourier decay.
+\item \emph{Memory cap and edge norms.} Restrict both endpoints to total memory length at most $M_{\mem}$ and work on functions symmetric in the coordinates of each memory tuple $m_i$. An ordered tuple of length $l$ carries product measure divided by $l!$. In the Schur test we average the kernels over permutations of the source and target memory coordinates in each band. These kernels act identically to the original operators on symmetric functions. On this subspace the factorial identities preceding~\cite[(4.124)]{LWW2026v2} interchange appending and removing coordinates in the adjoint, including repeated coordinates. Choose $\rho^{1/4}<\vartheta<1$ and $v_0>1$ so that $\sqrt{\rho}/\vartheta^2+1/(\vartheta v_0)<1$. For the Schur weight $w=v_0^{\sum_i |m_i|}$, let $h_i$ count the coordinates matching the current line in band $i$. In both directions the band factor for $G_j$ is bounded by $\exp(O_\rho(s_i^N))(q_j/\vartheta^2+\eta'_j/(\vartheta v_0))^{h_i}$, since $V_i^N<1$. Thus its row and column bounds are $O_{K,\rho}(1)$. For $O_j$, each fixed determinant permits at most $16$ successors by~\eqref{eq:ref-coords}. The arc kernel sums over $O(Y)$ determinant values with weight $\le\abs{\fM_1}\ll L^{3A_0}/Y$ each. Allowing $M_{\mem}^K$ choices of stored coordinates gives the crude row and column bound $O_{K,\rho}(M_{\mem}^K(1+L^{3A_0}))\le L^{C_*}$.
+
+On the part $O_j^{(0)}$ with no transfer to or from memory, the lattice box of~\cite[(4.126)--(4.129)]{LWW2026v2} has side parameters $A'B'\asymp Y$, each between $Y^{0.1}$ and $Y^{0.9}$. For $\phi\notin\fM_1$ and Fourier frequency $|v|\le L^{A_0}/2$, a Dirichlet approximant to $\phi+v/Y$ has denominator $L^{A_0}<d\le\lceil Y/L^{A_0}\rceil$. The determinant matrix is a tensor product up to column permutation. The Gram bound in~\cite[(4.130)]{LWW2026v2}, after division by $Y$, is $\ll d^{-1}+Y^{-0.1}\log(2Y)+d\log(2d)/Y$. The matrix has $O(Y)$ rows and columns, so its normalized norm is $O(1)$ on the Fourier tail, where $\widehat\psi_1$ has rapid decay. The absolute collision cost is $O_{K,\rho}((1+L^{3A_0})\Delta_{\atom})$. Since $\log Y\ll_K L^{a_{\max}}$ on active scales and $A_0>G+a_{\max}$, these bounds give $\|O_j^{(0)}\|\le L^{-G}/3$ for large $x$.
+
+Let $S$ index transfers from the prime lists to memory, and $I$ transfers from memory to the new lists. For $I\ne\varnothing$, fix a stored coordinate $(p_*,\ell_*)$ in band $\max I$. On the indicator part, the determinant $D(b-a)$ is $Db\not\equiv0\bmod p_*$. The condition $[D(b-a)w_z+h z]_{p_*}=\ell_*$ fixes at most one class for $h$, independently of the omitted entries, since $Db$ is the product of the old lists. With $h$ in this class, the condition $1/16\le\tau'(z')/\tau'(z)\le16$ gives a translate modulo one of $[1/(16p_*),16/p_*]$. Its length is $255/(16p_*)<16/p_*$. By the good-state separation test~\cite[(4.27), (4.131)--(4.132)]{LWW2026v2}, outside fresh choices of total weight $O_{K,\rho}(e^{-cL^{a_{\min}}})$, this window admits at most one product of $D$ and the other transferred primes. Its factors in the old lists determine $D$, hence the omitted entry in every band. This choice has permutation weight $(J+1)^{-K}$. Repeated copies of an eligible coordinate incur a bounded factor by $h\vartheta^{h-1}\ll_\vartheta1$ for $0<\vartheta<1$. There are at most $M_{\mem}$ choices of the distinguished coordinate and at most $M_{\mem}^K$ choices on the exceptional set. Thus the weighted row bound is $\varepsilon_K=C_{K,\rho}(M_{\mem}(J+1)^{-K}+M_{\mem}^K e^{-cL^{a_{\min}}})$ when $I\ne\varnothing$, and $O_{K,\rho}(1)$ when $I=\varnothing$. The column bound is the row bound with $S$ and $I$ interchanged. For $S\cup I\ne\varnothing$ the weighted Schur test gives
+\[
+ \|O_j^{(\mathrm{ind})}\| \ll_{K, \rho} \sqrt{\varepsilon_K} \ll_{K, \rho} L^{(\gamma_M - \eta K)/2} + L^{-G - 1} \le \frac{1}{3 \cdot 4^K} L^{-G}
+\]
+for large $x$ because $\eta K>2G+\gamma_M$. On the arc part a transferred prime $p\nmid D$ imposes a nonzero linear congruence in the same lattice box. Fixing one coordinate and counting a single residue class for the other gives $O(A'B'/p+\max(A',B'))\ll Y(p^{-1}+Y^{-0.1})$ choices. The factor $\abs{\fM_1}\ll L^{3A_0}/Y$ cancels $Y$, and the other direction uses the crude bound. When only $S$ is nonempty this argument applies to the adjoint. Thus~\cite[(4.133)--(4.134)]{LWW2026v2} gives $\|O_j^{(\mathrm{arc})}\|\ll_{K,\rho}L^{C_\dagger}(p_{\min}^{-1}+Y^{-0.1})^{1/2}\le L^{-G}/(3\cdot4^K)$. Summing over the at most $4^K$ pairs $(S,I)$ proves $\|O_j\|\le L^{-G}$.
+\end{enumerate}
+
+It remains to impose distinctness of the independently selected primes. The expansion~\cite[(4.137)--(4.140)]{LWW2026v2} has an initial vector of squared norm $\|b\|^2=\prod_i(s_i^N)^{J+1}=1+o(1)$ and an exterior product of factors in $(0,1]$. The discarded part has absolute mass at most $E_{\mem}$. The initial entries, the fresh selections of the $2R$ edge operators, and the ordered coordinates appended by the $2R+1$ memory operators use a set $\mathcal B$ of at most $K(J+1)+2KR+K(2R+1)M_{\mem}$ indices. Enforcing distinctness on the active indices by the partition identity~\cite[(4.140)]{LWW2026v2} gives collections of disjoint equality classes. At rank $\kappa=\sum_C(|C|-1)$ their total absolute combinatorial coefficient is at most $\abs{\mathcal B}^{2\kappa}$, by encoding a permutation of that rank with $\kappa$ transpositions.
+
+In each class, the first selection is free and every subsequent selection prescribes a prime of mass at most $\Delta_{\atom}$. The fixed-selection row estimates~\cite[(4.142)--(4.143)]{LWW2026v2} thus give a total of at most $L^{C_*(2R+1)}(C_{K,\rho}\abs{\mathcal B}^2\Delta_{\atom})^\kappa$ at rank $\kappa$, after increasing $C_*$. The base in parentheses is at most $\exp(-L^{a_{\min}}/2)$. Take $\kappa_0=\lceil C_0\,2R\log L/L^{a_{\min}}\rceil$ with $C_0>2(C_*+E_{\mom}+2)$. Summing the geometric tail over $\kappa\ge\kappa_0$ gives at most
+\[
+ 2L^{C_*(2R+1)-C_0R}\le 2L^{-2RE_{\mom}+C_*-4R}\le 2L^{-2RE_{\mom}},
+\]
+where $4R\ge C_*$ for all sufficiently large $L$.
+
+For $\kappa<\kappa_0$, let $\mathcal B_{\rm act}$ consist of the actual selections in a term. A class $C$ contributes zero unless $C\subseteq\mathcal B_{\rm act}$. On that event Fourier orthogonality in~\cite[(4.146)]{LWW2026v2} expresses equality of the selected values by placing a phase at each of their selection indices. If an index in $C$ belongs to band $i$ of $O_j$, retain only the fresh selection with measure $\nu_i^N$. A prime transferred from memory keeps its original selection index. On re-entry its factor $1/V_i^N$ belongs to the run starting at that vertex in the per-prime expansion~\cite[(4.122), (4.137) and p.~54]{LWW2026v2}. For each tuple of length $l$ appended by $G_j$ in one band, let $\Phi_l$ be the product of all phases assigned to that tuple. Set $\Phi_l=0$ if any of its specified coordinate indices exceeds $l$.
+
+Fix the Fourier variables. Each subsequent operator preserves symmetry in the existing memory coordinates, since removals and transfers sum over eligible indices and the activity indicators depend only on the selection type and tuple length. The appended tuple is therefore summed against a symmetric function with permutation-invariant product measure divided by $l!$. Replacing $\Phi_l$ by its average over the $l!$ permutations preserves the matrix element, including for tuples with repeated entries. This averaged multiplier has modulus at most one, so the Schur bounds on the symmetric subspace give $\|G_j\|\ll_{K,\rho}1$ also for the modified factors. The classes of rank $\kappa$ involve at most $2\kappa$ indices. Hence at most $2\kappa$ edges use the absolute $L^{C_*}$ bound and every other edge retains $\|O_j\|\le L^{-G}$. The rank sum is at most
+\[
+ C_{K,\rho}^{2R+1}\|b\|^2
+ \sum_{\kappa<\kappa_0}\abs{\mathcal B}^{2\kappa}
+ L^{-G(2R-2\kappa)+2C_*\kappa}\ll L^{-2GR+o(R)}
+\]
+since $\abs{\mathcal B}\le L^{O_K(1)}$ and $\kappa_0=o(R)$. Together with the high ranks and $E_{\mem}\ll L^{-2RE_{\mom}}$, the strict gap $G>E_{\mom}$ proves~\eqref{eq:MR-bound}.
+\end{proof}
+
+\begin{proposition}[Exact $B_{d_0}/d_0$ Recovery and One-Edge Excluded-Endpoint Removal]\label{prop:recovery-and-one-edge}
+Assume $\eta+a_{\max}<1$ and put $B_{d_0}:=\langle f_{d_0},\widehat T_{C,N} f_{d_0}\rangle$. Then:
+\begin{enumerate}
+\item \emph{(Exact recovery.)} Summing over the $O_K(L^{\eta + a_{\max}})$ dyadic $d_0 \in 2^\ZZ$ meeting the range of $D$,
+\begin{equation}\label{eq:recovery-split}
+ \bigl|Q_Y^{\sgn} - Q_Y^{(N), \maj}\bigr| \le \sum_{d_0} \frac{\bigl|\langle f_{d_0}, \widehat{A}_{C, N} f_{d_0} \rangle\bigr|}{d_0} + \sum_{d_0} \frac{\bigl|\langle f_{d_0}, \widehat{T}_{C, N} f_{d_0} \rangle - \langle f_{d_0}, \widehat{A}_{C, N} f_{d_0} \rangle\bigr|}{d_0} + O_{A, K}(X Y L^{-A}).
+\end{equation}
+\item \emph{(One-edge excluded-endpoint removal.)} The second sum in~\eqref{eq:recovery-split} satisfies
+\begin{equation}\label{eq:one-edge-bound}
+ \sum_{d_0} \frac{\bigl|\langle f_{d_0}, \widehat{T}_{C, N} f_{d_0} \rangle - \langle f_{d_0}, \widehat{A}_{C, N} f_{d_0} \rangle\bigr|}{d_0} \ll_{A, K, \rho} X Y L^{-A - 1}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Proposition~\ref{prop:endpoint}(2), on the support of $f_{d_0}$ no added vertex in $\widehat{C}_\lambda \setminus (\Omega \cap C_\lambda)$ contributes, $\omega(P_1) = \omega(Q_1) = K(J + 1)$ (so the damping factor in~\eqref{eq:KN-def} equals $1$), $K_N \in \RR$, and $f_{d_0}(P)\overline{f_{d_0}(Q)} = \alpha_m \overline{\alpha_r} \beta_n \overline{\beta_s}$. The exact weight identity (matching~\cite[(4.45)]{LWW2026v2}) is
+\[
+ \frac{\sigma(P, \mathbf{p})}{d_0} \left(\prod_{i=1}^K (V_i^N)^{-1}\right) \frac{d_0}{D} = \left(\prod_{i=1}^K (V_i^N)^{-2}\right) \prod_{i=1}^K \prod_{j=1}^J \frac{1}{p_{i, j} V_i^N}.
+\]
+Summing $B_{d_0}/d_0$ over $d_0 \in 2^\ZZ$ removes $\ind_{d_0 \le D < 2 d_0}$ identically, giving
+\[
+ \sum_{d_0} \frac{B_{d_0}}{d_0} = \left(\prod_{i=1}^K (V_i^N)^{-2}\right) \sum_{\substack{a, b \in A_N \\ (a, b) = 1}} w_N(a, b) D_N(a, b),
+\]
+where $D_N(a, b)$ is the unnormalized $(a, b)$-summand (including $\psi_0(a/Y)\psi_0(b/Y)$, prior to the outer factor $\bigl(\prod_{i=1}^K V_i^N\bigr)^{-2}$) of $Q_Y^{\sgn} - Q_Y^{(N), \maj}$, and $w_N(a, b)$ is the product over $1 \le i \le K$ of the ordered distinct-$J$-tuple reciprocal probability avoiding $\{p_{i, a}, p_{i, b}\}$. By a union bound, $0 \le 1 - w_N(a, b) \ll_K J^2 \exp(-L^{a_{\min}})$. Combining this with the uniform absolute bounds $Q_Y^{\mathrm{raw}, \mathrm{abs}} \ll_K X Y L^{4 C + 3}$ and $Q_Y^{\maj, \mathrm{abs}} \ll_K X Y L^{4 C + 3 A_0 + 3}$ from Proposition~\ref{prop:endpoint}(1) yields~\eqref{eq:recovery-split}.
+
+(2) Since $f_{d_0}(P, \mathbf{p}) = f_{d_0}(P)$ is permutation-invariant, $S f_{d_0} = f_{d_0}$, $S^* = S$, $\Pi_N^* = \Pi_N$, and $\Pi_N S = S \Pi_N$, whence $\langle f_{d_0}, \widehat{T}_{C, N} f_{d_0} \rangle = \langle f_{d_0}, \widehat{K} f_{d_0} \rangle$ and
+\begin{equation}\label{eq:38-split}
+ \langle f_{d_0}, \widehat{T}_{C, N} f_{d_0} \rangle - \langle f_{d_0}, \widehat{A}_{C, N} f_{d_0} \rangle = \langle (1 - \Pi_N) f_{d_0}, \widehat{K} f_{d_0} \rangle + \langle \Pi_N f_{d_0}, \widehat{K} (1 - \Pi_N) f_{d_0} \rangle.
+\end{equation}
+Because $f_{d_0}$ vanishes identically on $\widehat{C}_\lambda \setminus (\Omega \cap C_\lambda)$ and $S$ preserves position, \emph{zero added vertices contribute} to either term of~\eqref{eq:38-split}: every nonzero edge connects two physical vertices $P, Q \in \Omega \cap C_\lambda$, where $r_{T_\lambda^+ P} \equiv N r_P \Mod{1}$ and $r_{T_\lambda^+ Q} \equiv N r_Q \Mod{1}$.
+
+Define the two \emph{nonnegative} one-edge weights (matching~\cite[(4.94)]{LWW2026v2})
+\[
+ W_0(w) := \ind_{w = 0}, \qquad W_1(w) := \left|\int_{\fM_1} \e(\phi w)\,d\phi\right|,
+\]
+and let $\Phi_{W_j}^{\refop}(u,v,r';\ell)$ be the one-edge sum with kernel factor $\abs{\psi_1(t'/Y)}W_j(t'-b+a)$, both position cutoffs, the original compatible lists and $d_0\le D<2d_0$, restricted to failure of~\cite[(4.26)--(4.27)]{LWW2026v2} at the root. In this sum we set the damping factor to one. On a compatible edge each endpoint has $K(J+1)$ listed primes, hence both $\omega_\ell(z_0)$ and $\omega_\ell(z_1)$ are at least $K(J+1)$. Their normalized damping in~\eqref{eq:KN-def} is therefore at most one. Taking absolute values first, using $\abs{f_{d_0}(P)\overline{f_{d_0}(Q)}}\le L^{4C}$, and enlarging the sum of these nonnegative weights to all primitive roots gives
+\[
+ \frac{\bigl|\langle (1 - \Pi_N) f_{d_0}, \widehat{K} f_{d_0} \rangle\bigr|}{d_0 X Y} \le L^{4 C} \sum_{j \in \{0, 1\}} \frac{1}{U V} \sum_{\substack{P = (u, v)^T \in \Omega \cap \ZZ^2 \\ (u, v) = 1}} \Phi_{W_j}^{\refop}\bigl(u, v, c'/u; \ell(G_N(u, v))\bigr).
+\]
+Fix the listed primes and $z_1$. The only line conditions are $\ell_p=[z_0]_p$ for $p\mid Db$ and $\ell_p=[z_1]_p$ for $p\mid Da$. The integers $D,a,b$ are pairwise coprime and squarefree. At $p\mid D$ the two conditions agree exactly when $p\mid\det(z_0,z_1)$, by primitivity. Thus the line probability is
+\[
+ \ind_{D\mid\det(z_0,z_1)}\prod_{p\mid Dab}(p+1)^{-1}.
+\]
+Corollary~\ref{cor:line-equidist} applies with $S=Dab$, $(S,N)=1$ and $\log S\ll_K(J+2)L^{a_{\max}}=o(L)$. To include the geometric cutoffs, tile $(s,t_0,r')$ with cubes of side $x^{-1/8000}$. The position boundaries in~\eqref{eq:ref-boundary} have slopes $x^{o(1)}$ near their feasible sets. For fixed lists the failing-root set $E(\mathbf p)$ is a union of intervals with $x^{o(1)}$ endpoints: the tests in~\cite[(4.26)--(4.27)]{LWW2026v2} change only at endpoints of intervals $\|m r'\|\le\epsilon$. Both the number of tests and their integer frequencies are $\exp(O_K((J+2)L^{a_{\max}}))$. The boundary cubes consequently have volume $x^{-1/8000+o(1)}$. With $W=\min(U,V)\gg x^{1/5}$, the total normalized discrepancy on the $O(x^{3/8000})$ cubes is $x^{-47/8000+o(1)}$. These errors cover summation over the $x^{o(1)}$ possible lists and feasible $z_1$ as well: $\abs{z_1}\ll_{\delta_0}d_0Y+1=x^{o(1)}$, and $\prod_i(V_i^N)^{-(J+2)}=x^{o(1)}$. For the integral, summing $\prod_{p\mid Dab}(p+1)^{-1}$ over ordered distinct choices is bounded by $\prod_i(V_i^N)^{J+2}$. The normalized inner product above is therefore
+\begin{multline*}
+ \ll L^{4 C} \sum_{j \in \{0, 1\}} \sup_{\mathbf{p}, (p'_i)} \int_1^{16} \int_1^2 \int_{E(\mathbf{p})} \sum_{\substack{\cG_N(U s, V t_0, r') z_1 \in \Omega \\ D \mid \det(z_0, z_1)}} \left|\psi_1\!\left(\frac{t'}{Y}\right)\right| W_j(t' - b + a)\,dr'\,dt_0\,ds \\
+ + O\!\left(x^{-1/8000+o(1)}\right).
+\end{multline*}
+Since $z_0 = (1, 0)^T$ and $t' = \det(z_0, z_1)/D$, we have $z_1 = (h, D t')^T$ with $1/16 \le h + r' D t' \le 16$, allowing at most $16$ integers $h$ per $t' \in \ZZ$. Thus $W_0$ gives $\le 16$ and $W_1$ (with $\abs{t'} \le R_{\psi_1} Y$ and $\abs{\fM_1} \ll L^{3 A_0}/Y$) gives $O_{\psi_1}(L^{3 A_0})$. Moreover, the good-state measure proof~\cite[(4.28)--(4.31)]{LWW2026v2} applies directly to $r' \in [0, 1)$ with punctured bands $P_i^N$ (since $K \log(J + 1) + 2 \sum_{i < i_*} L^{a_i} = o(L^{a_{i_*}})$ for any strictly increasing $a_i > 0$), giving $\meas(E(\mathbf{p})) \ll_K e^{-c L^{a_{\min}}}$. Hence
+\begin{align*}
+ \bigl|\langle (1 - \Pi_N) f_{d_0}, \widehat{K} f_{d_0} \rangle\bigr|
+ &\ll_{A, K, \rho} d_0 X Y \left(L^{4 C + 3 A_0} e^{-c L^{a_{\min}}} + x^{-1/8000 + o(1)}\right) \\
+ &\ll_{A, K, \rho} d_0 X Y L^{-A - 2}.
+\end{align*}
+
+For the second term of~\eqref{eq:38-split}, exact adjoint conjugation gives
+\[
+ \langle \Pi_N f_{d_0}, \widehat{K} (1 - \Pi_N) f_{d_0} \rangle = \overline{\langle (1 - \Pi_N) f_{d_0}, \widehat{K}^* \Pi_N f_{d_0} \rangle},
+\]
+so $\abs{\langle \Pi_N f_{d_0}, \widehat{K} (1 - \Pi_N) f_{d_0} \rangle} = \abs{\langle (1 - \Pi_N) f_{d_0}, \widehat{K}^* \Pi_N f_{d_0} \rangle}$. Rerooting at $Q \in \Omega_N^*$ (which negates $t'$, replacing $\psi_1(t'/Y)$ by $\psi_1(-t'/Y)$ and $b - a$ by $a - b$), using $\abs{\Pi_N f_{d_0}(P)} \le L^{2 C}$, and applying the identical $16$-count yields the same bound $O_{A, K, \rho}(d_0 X Y L^{-A - 2})$. Dividing by $d_0$ and summing over the $O_K(L^{\eta + a_{\max}})$ dyads $d_0$ proves~\eqref{eq:one-edge-bound}.
+\end{proof}
+
+\subsection{Conservative return moment and dyadic summation}\label{subsec:conservative-return}
+
+\begin{proof}[Proof of Theorem~\ref{thm:RE-general}\textup{(RE1)} under the conservative inequalities]
+Put $a=a_{\max}$ and $\xi=b+\eta+a$. Fix an active pair $d_0,Y$.
+We first show that for some $c>0$ the arithmetic root sum satisfies
+\begin{multline}\label{eq:root-integral}
+ \frac{1}{U V} \sum_{\substack{P = (u, v)^T \in \Omega \cap \ZZ^2 \\ (u, v) = 1}} F_R(P)
+ = \frac{1}{\zeta(2)} \int_1^{16} \int_1^2 \int_0^1 M_R^{\refop}(U s, V t_0, r')\,dr'\,dt_0\,ds \\
+ + O\!\left(\exp(-c L^{\gamma_B}) + x^{-1/8000 + o(1)}\right).
+\end{multline}
+
+\emph{1. Ordered walks.}
+Expand both moments in~\eqref{eq:FR-def}--\eqref{eq:MR-def} as in~\cite[(4.99)--(4.103)]{LWW2026v2}.
+The positions have $z_0=z_{2R}=(1,0)^T$. Each feasible $z_j=(h_j,k_j)^T$ has both coordinates $O_{\delta_0}(1+d_0Y)$ by Proposition~\ref{prop:N-conj}(4).
+There are at most $\prod_i\abs{P_i^N}^{\,n}$ ordered list choices at each vertex, and each list permutation is averaged with total weight one.
+Since $\log(2d_0Y)\ll_K (J+1)L^a$ and $\log\abs{P_i^N}\le 2L^a$, the total number of position and list sequences is $\exp(O(L^\xi))$.
+The list normalizations cost $\prod_i(V_i^N)^{-(n+2R)}$ and the geometric edge factors cost at most $O_{\psi_0,\psi_1}(1)^{2R}$.
+Pull the constant damping factor $\rho^{-2RKn}$ outside the line product as in~\cite[(4.111)]{LWW2026v2}.
+These factors together with the walk count are still $\exp(O(L^\xi))$.
+
+\emph{2. Truncating the line product.}
+Let $S_0$ be the product of the distinct listed primes on a walk. Its support has size at most $K(n+2R)$, since each edge replaces one entry per band.
+At an unlisted band prime put
+\[
+ H_p(\ell_p)=1-\rho^{\sum_{j=0}^{2R}c_j\ind_{\ell_p=[z_j]_p}},
+ \qquad c_0=c_{2R}=\tfrac12,\quad c_j=1\ (0<j<2R).
+\]
+The listed part of~\cite[(4.111)]{LWW2026v2} lies in $[0,1]$.
+Truncate the product $\prod_{p\nmid S_0}(1-H_p)$ over unlisted band primes before degree $B$.
+Bonferroni bounds the absolute error by the degree-$B$ elementary symmetric sum of the $H_p$.
+Since $\mathbb E H_p\le(2R+1)/(p+1)$, independence and~\eqref{eq:Vi-asymp} bound its mean by $(C_KR)^B/B!$.
+For the arithmetic roots apply Corollary~\ref{cor:line-equidist} separately to the truncated terms at $S=S_0q_1\cdots q_k$, $k<B$, and to this positive error bound at $S=q_1\cdots q_B$, as in~\cite[(4.112)--(4.117)]{LWW2026v2}.
+In both applications $(S,N)=1$ and $\log S\ll_K(n+2R+B)L^a\ll_K L^{\gamma_B+a}=o(L)$.
+
+\emph{3. Integrating over the roots.}
+Tile $[1,16]\times[1,2]\times[0,1)$ with boxes of side at most $x^{-1/8000}$.
+On a box meeting the feasible set, $\tau'(z_j)\ge1/32$ for large $x$ because $\abs{k_j}x^{-1/8000}=o(1)$.
+The boundary graphs in~\eqref{eq:ref-boundary} have slopes $O_{\delta_0}(R^2d_0Y)$ there.
+The good-state tests~\cite[(4.26)--(4.27), (4.104)--(4.110)]{LWW2026v2} involve $x^{o(1)}$ frequencies of size $x^{o(1)}$.
+By~\eqref{eq:tau-deriv} the ratio in each such test is monotone with bounded derivative on the feasible interval, so the tests cut it at $x^{o(1)}$ points.
+Thus the boundary boxes have total volume $x^{-1/8000+o(1)}$ per walk.
+Since $N\asymp_{\delta_0}x$, the divisor bound gives $\tau(N)\le\exp(O_{\delta_0}(L/\log L))$. Thus for every $\epsilon>0$, $\tau(N)\le x^\epsilon$ for all admissible $N$ once $x\ge x_0(\epsilon,\delta_0)$.
+With $W\ge x^{1/5}/2$, summing the normalized discrepancy $O_{\delta_0}(S^4\tau(N)W^{-1/32})$ over $O(x^{3/8000})$ boxes, the truncation tuples and their line choices costs $x^{-47/8000+o(1)}$.
+The volume term in Corollary~\ref{cor:line-equidist} supplies $1/\zeta(2)$ and the uniform product-line measure in~\eqref{eq:MR-def}.
+Stirling's inequality gives $(C_K R)^B/B!\le\exp(-(\gamma_B-b)B\log L+O_K(B))$.
+Multiplying these errors by the bound in step~1 proves~\eqref{eq:root-integral} because $\xi<\gamma_B$ and $\gamma_B+a<1$.
+
+\emph{4. Memory truncation.}
+In the history expansion~\cite[(4.137)--(4.138)]{LWW2026v2} an omitted history has more than $M_{\mem}$ stored coordinates at some point. At most $2KR$ can have been appended by edge operators. Double the absolute weight for each append by a $G_j$.
+For an unlisted prime, fixing its append index makes the sum over removal indices telescope to at most one before the factor $2/((p+1)b'_p)$. Including omission and summing over append indices costs $1+O_\rho(R/p)$, whose product is $\exp(O_{K,\rho}(R))$.
+For each listed prime the prefix and suffix have at most $(2R+2)^2$ choices together. The intervening returns are forced by distinctness. Each starting run contributes one $1/V_i^N$, and there are $Kn+2RK$ starting runs in total.
+Using the ordered-walk bound in step~1, the absolute tail therefore satisfies
+\[
+ E_{\mem}\le 2^{-M_{\mem}+2KR}
+ \exp\!\bigl(O(L^\xi+(J+R)\log(2R+2)+R)\bigr)
+ \ll_D L^{-2DR}
+\]
+for each fixed $D>0$ by $\gamma_M>\xi$.
+Proposition~\ref{prop:local-moment} now bounds the integrand by $O(L^{-2R E_{\mom}})$ uniformly in $s,t_0,r'$.
+The errors in~\eqref{eq:root-integral} satisfy the same bound since $\gamma_B>b$.
+By~\eqref{eq:enlarge-roots} and $UV=d_0XY$, the physical root sum is $O(d_0XY L^{-2R E_{\mom}})$.
+
+\emph{5. Spectral pairing and dyads.}
+In~\eqref{eq:spectral-pairing}, $(13\Delta_{\blk})^{1/(2R)}=O(1)$ since $\log(2d_0Y)\ll_K L^{\eta+a}$ and $\eta+a\le b$.
+Proposition~\ref{prop:endpoint}(3) supplies $(d_0XY)^{1/2}L^{2C}$ in the endpoint norm and $L^{2C}$ in the supremum. The powers $2-1/R$ and $1/R$ give $L^{4C}$ and the root sum supplies the remaining $(d_0XY)^{1/(2R)}$. Hence
+\[
+ \frac{\abs{\langle f_{d_0},\widehat A_{C,N} f_{d_0}\rangle}}{d_0}
+ \ll XY L^{4C-E_{\mom}}.
+\]
+The range of $\log D$ has length at most $J\sum_i L^{a_i}$, so at most $2+J\sum_i L^{a_i}/\log 2$ dyads contribute. Summation costs $O_K(L^{\eta+a})$.
+By~\eqref{eq:adm-cons-prec} the sum is $O(XY L^{-A})$. Proposition~\ref{prop:recovery-and-one-edge} bounds the two omitted endpoint terms and gives~\eqref{eq:RE1-bound}.
+\end{proof}
+
+% ============================================================================
+\section{The Sharpened Analytic Estimates Behind \texorpdfstring{$\Omega(N - p) = 9$}{Omega(N - p) = 9}}\label{sec:sharpened}
+% ============================================================================
+
+In L\"u--Wang--Wu~\cite[\S\S4.5, 4.7]{LWW2026v2}, the global walk sum after~\cite[(4.117)]{LWW2026v2} and the memory tail~\cite[(4.138)]{LWW2026v2} are bounded by $\exp(O_{K, \rho}(L^{b + \eta + a_{\max}}))$, which forces $b + \eta + a_{\max} < \gamma_B$ and hence $2 \eta + 3 a_{\max} < 1$ (giving $\eta < 1/2$ and Theorem~\ref{thm:27}). In this section we prove five sharpened lemmas that remove the extra $\eta$ from the walk and memory exponents (pushing the barrier to $\eta + 3 a_{\max} < 1$) and eliminate the dyadic summation overhead completely, establishing Theorem~\ref{thm:RE-general}\textup{(RE1)} under the sharpened inequalities.
+
+\begin{lemma}[Exact Unordered Orbit Expansion on $\operatorname{im}(S)$]\label{lem:orbit}
+Let $n := J + 1$, and for each line tuple $\ell$ let $\cE_\ell$ denote the set of pairs $(z, \mathbf{E})$ where $z \in \ZZ^2$ is primitive, $\mathbf{E} = (E_1, \dots, E_K)$ consists of unordered $n$-element subsets $E_i \subset P_i^N$, and $[z]_p = \ell_p$ for all $p \in \bigcup_i E_i$. Equip $\cE_\ell$ with the orbit measure $\tilde{\sigma}(z, \mathbf{E}) := \prod_{i=1}^K n! (V_i^N)^{-n}$. Then for every $(u, v, r')$,
+\begin{multline}\label{eq:orbit-expansion}
+ \left\langle u_{(1, 0)^T},\, \Bigl(A_{1, \ell}^{(u, v, r')} \bigl(A_{1, \ell}^{(u, v, r')}\bigr)^*\Bigr)^R u_{(1, 0)^T} \right\rangle \\
+ = \sum_{\substack{(z_j, \mathbf{E}^{(j)}) \in \cE_\ell\ (0 \le j \le 2R) \\ z_0 = z_{2R} = (1, 0)^T}} \tilde{\sigma}(z_0, \mathbf{E}^{(0)}) \prod_{j=0}^{2R-1} \tilde{a}_\ell^{(j)}\bigl(z_j, \mathbf{E}^{(j)}; z_{j+1}, \mathbf{E}^{(j+1)}\bigr),
+\end{multline}
+where $\mathbf{E}^{(2R)}$ is unconstrained (not forced equal to $\mathbf{E}^{(0)}$), and $\tilde{a}_\ell^{(j)}(z, \mathbf{E}; z', \mathbf{E}')$ vanishes unless $\abs{E_i \cap E'_i} = J$ for every $1 \le i \le K$ (with unique departing prime $p_{i, \mathrm{out}} \in E_i \setminus E'_i$ and entering prime $p'_i \in E'_i \setminus E_i$). On such adjacent pairs, putting $D := \prod_{i=1}^K \prod_{p \in E_i \cap E'_i} p$, $b := \prod_{i=1}^K p_{i, \mathrm{out}}$, and $a := \prod_{i=1}^K p'_i$, the forward ($j$ even) coefficient is
+\begin{multline}\label{eq:orbit-coeff}
+ \tilde{a}_\ell^{(j)}(z, \mathbf{E}; z', \mathbf{E}') := \ind_{\cG_N z,\, \cG_N z' \in \Omega}\, \ind_{d_0 \le D < 2 d_0}\, G(z, \mathbf{E})\, G(z', \mathbf{E}') \\
+ \times \left(\prod_{i=1}^K \frac{1}{n V_i^N}\right) K_{1, \ell}(z, z'; D, a, b),
+\end{multline}
+where $G(z, \mathbf{E})$ denotes the permutation-invariant good-state indicator~\cite[(4.26)--(4.27)]{LWW2026v2} at $(\cG_N z, \mathbf{E})$ and $K_{1, \ell}$ is the local kernel corresponding to~\eqref{eq:KN-def} (carrying $D \mid \det(z, z')$ automatically from $[z]_p = \ell_p = [z']_p$ for $p \mid D$). For odd $j$, $\tilde{a}_\ell^{(j)}(z, \mathbf{E}; z', \mathbf{E}') := \tilde{a}_\ell^{(0)}(z', \mathbf{E}'; z, \mathbf{E})$ is the transposed coefficient.
+\end{lemma}
+
+\begin{proof}
+Every orbit of ordered tuples $\mathbf{p}$ sharing the same unordered sets $\mathbf{E}$ has size $(n!)^K$, so the isometric restriction of $\langle \cdot, \cdot \rangle_\ell$ to $\operatorname{im}(S)$ induces the orbit measure $\tilde{\sigma}(z, \mathbf{E}) = (n!)^K \sigma(z, \mathbf{p}) = \prod_{i=1}^K n! (V_i^N)^{-n}$. Since $S^2 = S$, $\Pi_N S = S \Pi_N$, and $u_{(1, 0)^T}$ is $S$-invariant, we may compute $A_{1, \ell}^{(u, v, r')} = \Pi_N S T_{1, \ell} S \Pi_N$ directly on $\operatorname{im}(S)$. Given neighboring unordered sets $\mathbf{E}, \mathbf{E}'$ with $\abs{E_i \cap E'_i} = J$ for each $i$, the departing prime $p_{i, \mathrm{out}}$ is unique; exactly $(n - 1)!$ of the $n!$ orderings of $E_i$ place $p_{i, \mathrm{out}}$ in the $(J + 1)$-st slot, so the source permutation average $S$ contributes $(n - 1)!/n! = 1/n$ per band, while the target symmetrization $S$ acts as the identity on $\operatorname{im}(S)$. Multiplying by $\prod_i (V_i^N)^{-1}$ from~\eqref{eq:T-def} gives the edge multiplier $\prod_i (n V_i^N)^{-1}$ in both forward and adjoint directions (since $\tilde{\sigma}$ is constant across $\cE_\ell$). Iterating $2 R$ steps and pairing with $u_{(1, 0)^T}(z_{2R}, \mathbf{E}^{(2R)}) = \ind_{z_{2R} = (1, 0)^T}$ (which places no restriction on $\mathbf{E}^{(2R)}$) yields~\eqref{eq:orbit-expansion}.
+\end{proof}
+
+\begin{lemma}[Compatible Normalized Prime-Line Damping]\label{lem:norm-damping}
+Fix a set walk $\gamma = (z_j, \mathbf{E}^{(j)})_{j=0}^{2R}$ with $z_0 = z_{2R} = (1, 0)^T$, and let $S_0 := \prod_{p \in \bigcup_{j=0}^{2R} \bigcup_{i=1}^K E_i^{(j)}} p$. Set $c_0 = c_{2R} := 1/2$ and $c_j := 1$ for $0 < j < 2R$. For any line tuple $\ell = (\ell_p)_{p \in \bigcup_i P_i^N}$, put $H_p(\ell_p) := 1 - \rho^{\sum_{j=0}^{2R} c_j \ind_{\ell_p = [z_j]_p}}$, and define
+\begin{equation}\label{eq:F0-norm}
+ F_0^{\norm}(\ell) := \begin{cases}
+  \displaystyle \prod_{p \mid S_0} \rho^{\sum_{j=0}^{2R} c_j \bigl(\ind_{\ell_p = [z_j]_p} - \ind_{p \in E^{(j)}}\bigr)} & \text{if } \ell_p = [z_j]_p \text{ for all } 0 \le j \le 2R \text{ and } p \in E^{(j)}, \\
+  0 & \text{otherwise.}
+ \end{cases}
+\end{equation}
+Then $F_0^{\norm}(\ell) \in [0, 1]$ identically, and the full normalized prime-line path weight satisfies
+\begin{equation}\label{eq:F-factor}
+ F(\ell) := \left(\prod_{j=0}^{2R} \prod_{p \in E^{(j)}} \ind_{\ell_p = [z_j]_p}\right) \prod_{j=0}^{2R-1} \rho^{\frac{\omega_\ell(z_j) + \omega_\ell(z_{j+1}) - 2 K n}{2}}
+ = F_0^{\norm}(\ell) \prod_{\substack{p \in \bigcup_i P_i^N \\ p \nmid S_0}} \bigl(1 - H_p(\ell_p)\bigr).
+\end{equation}
+Consequently, truncating the expansion of $\prod_{p \nmid S_0} (1 - H_p(\ell_p))$ at length $B$ gives the absolute Bonferroni bound $\abs{F(\ell) - F_{< B}(\ell)} \le F_0^{\norm}(\ell) E_B(\ell) \le E_B(\ell)$ for either parity of $B$, with no factor $\rho^{-2 K R n}$.
+\end{lemma}
+
+\begin{proof}
+Observe that
+\[
+ \sum_{j=0}^{2R-1} \frac{\omega_\ell(z_j) + \omega_\ell(z_{j+1}) - 2 K n}{2} = \sum_{j=0}^{2R} c_j \bigl(\omega_\ell(z_j) - K n\bigr).
+\]
+Since $\omega_\ell(z_j) = \sum_{p \in \bigcup_i P_i^N} \ind_{\ell_p = [z_j]_p}$ and $K n = \sum_{p \mid S_0} \ind_{p \in E^{(j)}}$, separating $p \mid S_0$ from $p \nmid S_0$ gives~\eqref{eq:F-factor} immediately. On every compatible assignment $\ell$, $\ind_{\ell_p = [z_j]_p} \ge \ind_{p \in E^{(j)}}$ for every $p \mid S_0$ and $0 \le j \le 2R$, so every exponent in~\eqref{eq:F0-norm} is nonnegative and $0 \le F_0^{\norm}(\ell) \le 1$; on incompatible assignments both sides of~\eqref{eq:F-factor} vanish. Since $H_p(\ell_p) \in [0, 1]$, standard Bonferroni inclusion--exclusion gives $\abs{F(\ell) - F_{< B}(\ell)} \le F_0^{\norm}(\ell) E_B(\ell) \le E_B(\ell)$.
+\end{proof}
+
+\begin{lemma}[Global Coarse-Interval Walk Count and Sharpened Integral Formula]\label{lem:coarse-walk}
+Let $\mathcal{W}_{\mathrm{op}}$ be the set of unordered set walks $\gamma = (z_j, \mathbf{E}^{(j)})_{j=0}^{2R}$ with primitive $z_j \in \ZZ^2$, $z_0 = z_{2R} = (1, 0)^T$, and unordered $n$-element subsets $E_i^{(j)} \subset P_i^N$ ($1 \le i \le K$) satisfying the nonzero edge-support conditions of~\eqref{eq:orbit-coeff}:
+\begin{enumerate}
+\item[(a)] for every $0 \le j < 2R$ and $1 \le i \le K$, $\abs{E_i^{(j)} \cap E_i^{(j+1)}} = J$, the shared product $D_j := \prod_{i=1}^K \prod_{p \in E_i^{(j)} \cap E_i^{(j+1)}} p$ lies in $[d_0, 2 d_0)$, and $D_j \mid \det(z_j, z_{j+1})$;
+\item[(b)] there exists at least one $(s, t_0, r') \in [1, 16] \times [1, 2] \times [0, 1)$ such that $\cG_N(U s, V t_0, r') z_j \in \Omega$ for all $0 \le j \le 2R$ and $\abs{\det(z_j, z_{j+1})} \le R_{\psi_1} D_j Y$ for all $0 \le j < 2R$.
+\end{enumerate}
+Put $N_{\walks} := \#\mathcal{W}_{\mathrm{op}}$. Then:
+\begin{enumerate}
+\item Every $\gamma \in \mathcal{W}_{\mathrm{op}}$ has $\omega(S_0) \le K(n + 2 R)$ distinct band primes, and
+\begin{equation}\label{eq:N-walks}
+ \log N_{\walks} \ll_{K, \psi_1} L^{\eta + a_{\max}} + L^{b + a_{\max}}.
+\end{equation}
+\item Whenever $\eta + a_{\max} \le b$, $b + a_{\max} < \gamma_B$, and $\gamma_B + a_{\max} < 1$, the root integral formula~\eqref{eq:root-integral} holds with some $c>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At $j = 0$, $\mathbf{E}^{(0)}$ contains $K n$ primes, and each of the $2 R$ transitions introduces at most $K$ new primes, so $\omega(S_0) \le K(n + 2 R)$.
+
+By Proposition~\ref{prop:N-conj}(4), every feasible vertex $z_j=(h_j,k_j)^T$ has $\abs{k_j}\le544d_0YX/N\le C_1d_0Y$ with $C_1=544$, since $X<N$. At a realizing triple the ratio $\tau'(z_{j+1})/\tau'(z_j)=u(z_{j+1})/u(z_j)$ lies in $[1/16,16]$ because both first coordinates lie in the same interval $[U,16U]$. Partition $[0,1)$ into $M_{\coarse}:=\lceil 2^{12}R_{\psi_1}C_1R d_0Y\rceil$ coarse intervals $J_m$ of length $\delta_{\coarse}\le(2^{12}R_{\psi_1}C_1R d_0Y)^{-1}$. Since $\log(Rd_0Y)\ll_K L^{\eta+a_{\max}}$, we have $\log M_{\coarse}\ll_{K,\psi_1}L^{\eta+a_{\max}}$.
+
+Fix one coarse interval $J_m$ for the entire walk. If a primitive vector $z_j$ satisfies $\tau'_{r'_0}(z_j) \in [1/16, 16]$ for some $r'_0 \in J_m$, then for every $r' \in J_m$, $\abs{\tau'_{r'}(z_j) - \tau'_{r'_0}(z_j)} = \abs{r' - r'_0} \abs{k_j} \le 2^{-12} < 1/32$, so $\tau'_{r'}(z_j) \in [1/32, 17]$ throughout $J_m$. Now fix $z_j$, a unimodular complement $w_j$ ($\det(z_j, w_j) = 1$), and $\mathbf{E}^{(j+1)}$ (determining $D_j \in [d_0, 2 d_0)$). By condition~(a) and~(b), $t' := \det(z_j, z_{j+1})/D_j$ is an integer with $\abs{t'} \le R_{\psi_1} Y$, giving at most $2 R_{\psi_1} Y + 1$ choices of $t'$. Write $z_{j+1} = D_j t' w_j + h z_j$ ($h \in \ZZ$). On any feasible edge at $r' \in J_m$, $\tau'_{r'}(z_{j+1})/\tau'_{r'}(z_j) = h + D_j t' \tau'_{r'}(w_j)/\tau'_{r'}(z_j) \in [1/16, 16]$. By~\eqref{eq:tau-deriv},
+\[
+ \left|\partial_{r'}\!\left(D_j t' \frac{\tau'_{r'}(w_j)}{\tau'_{r'}(z_j)}\right)\right| = \frac{D_j \abs{t'}}{\tau'_{r'}(z_j)^2} \le 32^2 \cdot (2 d_0)(R_{\psi_1} Y) = 2^{11} R_{\psi_1} d_0 Y,
+\]
+so $D_j t' \tau'_{r'}(w_j)/\tau'_{r'}(z_j)$ varies by at most $1/2 \le 1$ across all of $J_m$. Therefore, across the entire interval $J_m$, at most $18$ integers $h$ can satisfy $h + D_j t' \tau'_{r'}(w_j)/\tau'_{r'}(z_j) \in [1/16, 16]$ for any $r' \in J_m$ (even if different successors occur at different slopes).
+
+There are at most $\prod_{i=1}^K \binom{\abs{P_i^N}}{n} \le \exp(O_K(L^{\eta + a_{\max}}))$ choices of $\mathbf{E}^{(0)}$, and at each of the $2 R$ steps at most $\prod_{i=1}^K (n \abs{P_i^N}) \cdot (2 R_{\psi_1} Y + 1) \cdot 18 = \exp(O_{K, \psi_1}(L^{a_{\max}} + \log L))$ choices of $(\mathbf{E}^{(j+1)}, t', h)$. Summing over the $M_{\coarse}$ coarse intervals yields~\eqref{eq:N-walks}.
+
+(2) Expand $F_R(P)$ via Lemma~\ref{lem:orbit} (every contributing walk belongs to $\mathcal{W}_{\mathrm{op}}$), and for each fixed $\gamma \in \mathcal{W}_{\mathrm{op}}$ let $B_\gamma \subseteq [1, 16] \times [1, 2] \times [0, 1)$ be the set of triples $(s, t_0, r')$ on which $\cG_N z_j \in \Omega$ and the good-state indicators $G(z_j, \mathbf{E}^{(j)})$ hold for all $0 \le j \le 2 R$. Factor the prime-line path weight via Lemma~\ref{lem:norm-damping}, so $\abs{F(\ell) - F_{< B}(\ell)} \le E_B(\ell)$ pointwise, and apply Corollary~\ref{cor:line-equidist} \emph{separately} with cube side $x^{-1/8000}$ and Bonferroni truncation $B = \lceil L^{\gamma_B} \rceil$ to: (i) the nonnegative remainder sum $\frac{1}{U V} \sum_{P \in B_\gamma} E_B(\ell(G_N(P)))$ at moduli $S = q_1 \cdots q_B$, and (ii) the truncated signed sum $\frac{1}{U V} \sum_{P \in B_\gamma} F_{< B}(\ell(G_N(P)))$ at moduli $S = S_0 q_1 \cdots q_k$ ($0 \le k < B$), exactly as in~\cite[(4.112)--(4.117)]{LWW2026v2}. Every modulus $S$ satisfies
+\[
+ \log S \le 2 K (n + 2 R + B) L^{a_{\max}} \ll_K L^{\gamma_B + a_{\max}} = o(L)
+\]
+because $\gamma_B > b \ge \eta$ and $\gamma_B + a_{\max} < 1$. The cube-counting error per walk (summed over $O(x^{3/8000})$ cubes and at most $\exp(O_K(L^{\gamma_B + a_{\max}}))$ Bonferroni tuples and lines) is $O(x^{-1/160 + 3/8000 + o(1)}) = O(x^{-47/8000 + o(1)})$. By Proposition~\ref{prop:N-conj}(4), on the feasible cubes (where $\tau'(z_j) \ge 1/32$) the position boundary derivatives and threshold frequencies in~\cite[(4.26)--(4.27), (4.108)]{LWW2026v2} are $\exp(O_K(L^{\eta + a_{\max}})) = x^{o(1)}$, giving boundary volume $\#\cQ_\partial x^{-3/8000} \ll x^{-1/8000 + o(1)}$. Passing to the product-line expectation $\mathbb{E}_\ell$, we have $\mathbb{E}_\ell[H_p(\ell_p)] \le \frac{2 R + 1}{p + 1}$ and hence
+\[
+ \mathbb{E}_\ell\bigl[E_B(\ell)\bigr] \le \frac{1}{B!} \left(\sum_{p \in \bigcup_i P_i^N} \frac{2 R + 1}{p + 1}\right)^B \le \frac{(C_K R)^B}{B!} \le \exp\bigl(-(\gamma_B - b) L^{\gamma_B} \log L + O_K(L^{\gamma_B})\bigr),
+\]
+which controls both the arithmetic-root remainder sum for $E_B$ and replacing $\mathbb{E}_\ell[F_{< B}(\ell)]$ by $\mathbb{E}_\ell[F(\ell)]$. Finally, on active $Y$, the undamped geometric kernel has supremum at most $\max(1, \|\psi_1\|_\infty \abs{\fM_1}) \le 1$ for large $x$ (since $\psi_1 = 1$ on $[-4, 4]$ and $\abs{\fM_1} \ll L^{3 A_0}/Y = o(1)$), each orbit edge multiplier is at most $(2/n)^K \le 1$, and $\log \tilde{\sigma} = O_K(L^\eta \log L)$. Multiplying by $\tilde{\sigma}$ and $N_{\walks}$ (with $\log N_{\walks} \ll_{K, \psi_1} L^{b + a_{\max}}$ and $b + a_{\max} < \gamma_B$) leaves total error $O(\exp(-c L^{\gamma_B}) + x^{-1/8000 + o(1)})$, proving~\eqref{eq:root-integral}.
+\end{proof}
+
+\begin{lemma}[Separate Absolute-Weight Bound for the Memory Tail $E_{\mem}$]\label{lem:Emem}
+At fixed $(u, v, r') \in [U, 16 U] \times [V, 2 V] \times [0, 1)$, let $E_{\mem}$ be the absolute sum of discarded histories in~\cite[(4.138)]{LWW2026v2} whose auxiliary tuple lengths exceed $M_{\mem} = \lceil L^{\gamma_M} \rceil$ at some step. Whenever $\gamma_M > b + a_{\max}$ (with $\eta + a_{\max} \le b$), we have
+\begin{equation}\label{eq:Emem-sharp}
+ E_{\mem} \le 2^{-M_{\mem} + 2 K R} \exp\!\Bigl(O_{K, \rho, \psi_1}\bigl(L^{\eta + a_{\max}} + L^{b + a_{\max}} + (J + R)\log(2 R + 2)\bigr)\Bigr) \ll_D L^{-2 D R}
+\end{equation}
+for every fixed $D > 0$.
+\end{lemma}
+
+\begin{proof}
+Because $E_{\mem}$ sums absolute weights \emph{after} expanding the prime-line product over histories, we bound the total absolute mass of all histories with each $G_j$-append marked by a factor $2$ (exactly as in~\cite[(4.138)]{LWW2026v2}). Fix an unordered set walk $\gamma = (z_j, \mathbf{E}^{(j)})_{j=0}^{2R}$ realized at $(u, v, r')$.
+\begin{itemize}
+\item Write $\eta'_j=1-\rho^{c_j}$ with $c_j$ from Lemma~\ref{lem:norm-damping}, and $b'_p=1-\sum_j\eta'_j/(p+1)=1+O(R/p)\ge1/2$ for large $x$. For $p\nmid S_0$, the history either omits $p$ or appends it at $a$ and removes it at $c>a$. With $y_j=\eta'_j\ind_{[z_j]_p=[z_a]_p}$, the doubled absolute contribution at a fixed $a$ is
+\[
+ \frac{2\eta'_a}{(p+1)b'_p}\sum_{c>a}y_c\prod_{a<j<c}(1-y_j)
+ =\frac{2\eta'_a}{(p+1)b'_p}\left(1-\prod_{j>a}(1-y_j)\right).
+\]
+This follows by retaining the stored pair between its two selections in~\cite[(4.122), (4.137)]{LWW2026v2}. Summing over $a$ costs $O_\rho(R/p)$, including omission gives $1+O_\rho(R/p)$, and multiplying over unlisted primes gives $\exp(O_{K,\rho}(R))$ by~\eqref{eq:Vi-asymp}.
+\item For a listed prime $p\mid S_0$ put $A_p=\{j:p\in E^{(j)}\}$. A nonzero history uses the same projective line at every index of $A_p$. Between consecutive runs of $A_p$ it retains the selected prime in memory, since distinctness forbids a fresh selection of that prime. Only the prefix before its first run and the suffix after its last run have a choice of append or removal index, including an empty prefix or suffix. This gives at most $(2R+2)^2$ choices per prime. The factor for a first selection is $1/((p+1)b'_p)$, and the count of runs supplies $(V_{i(p)}^N)^{-\kappa_p}$, where $\kappa_p$ is the number of runs~\cite[p.~54]{LWW2026v2}. The remaining retention factors have modulus at most one, and a marked first append contributes at most two. All the prefix and suffix factors together therefore cost $\exp(O_K((J+R)\log(2R+2)))$. There are $Kn$ runs starting at $j=0$. At every edge the lists of size $J+1$ share exactly $J$ entries per band, so precisely $K$ runs start, including returns after an absence. Thus
+\begin{equation}\label{eq:kappa-sum}
+ \sum_{p \mid S_0} \kappa_p = K n + 2 R K.
+\end{equation}
+Consequently, the tuple-reentry factors $\prod_{p \mid S_0} (V_{i(p)}^N)^{-\kappa_p}$ (from~\cite[p.~54]{LWW2026v2}) total at most $2^{K n + 2 R K} = \exp(O_K(J + R))$.
+\item For fixed adjacent sets the departing prime is prescribed in each band. Of the $n!$ source orderings, $(n-1)!$ place it last, and the $n!$ target permutations have total averaging weight one. Hence the two permutation averages cost $n^{-K}\le1$ per edge. The orders of distinct auxiliary primes appended as one tuple cancel its factorial denominator. The initial lists alone contribute $(n!)^K=\exp(O_K(J\log(J+1)))$.
+\end{itemize}
+Finally, because every $O_j$ retains the shared-prime divisibility $D_j \mid \det(z_j, z_{j+1})$ and dyadic cutoff $d_0 \le D_j < 2 d_0$~\cite[p.~48]{LWW2026v2}, every contributing set walk $\gamma$ realized at $(u, v, r')$ belongs to $\mathcal{W}_{\mathrm{op}}$. Summing over $\gamma \in \mathcal{W}_{\mathrm{op}}$ (bounded by $N_{\walks}$ from~\eqref{eq:N-walks}) and dividing by $2^{M_{\mem} - 2 K R}$ (since the $2 R$ operators $O_j$ append at most $2 K R$ coordinates) yields~\eqref{eq:Emem-sharp}. Because $\gamma_M > b + a_{\max} \ge \max(\eta + a_{\max}, b)$, $2^{-L^{\gamma_M} + O_K(L^b)}$ dominates the exponential factor and decays faster than $L^{-2 D R}$ for every fixed $D > 0$.
+\end{proof}
+
+\begin{lemma}[Direct Rough-Support Majorant and Dyad-Summation Lemma]\label{lem:dyad-sum}
+Let $\alpha \in \cC_N(M; C, Z)$ and $\beta \in \cC_N(N_2; C, Z)$ with $M, N_2 \ge x^{1/5}/2$ and $Z = \exp(L^{\gamma_Z})$ ($\gamma_Z \in (0, 1)$). Define $w_{d_0} := \|f_{d_0}\|^2 / (d_0 X Y)$. Then:
+\begin{enumerate}
+\item For every fixed ordered tuple $\mathbf{p}$ of product $g = \prod_{i=1}^K \prod_{j=1}^{J+1} p_{i, j}$, any dyadic $d_0 \in 2^\ZZ$ for which $\mathbf{p}$ contributes to $f_{d_0}$ satisfies
+\begin{equation}\label{eq:active-d0}
+ \frac{g}{16 Y} \le d_0 \le \frac{2 g}{Y},
+\end{equation}
+so at most $6$ dyadic values of $d_0$ occur for $\mathbf{p}$, and $\sum_{d_0 \text{ active}} 1/d_0 \le 32 Y / g$.
+\item Summing over all dyadic $d_0 \in 2^\ZZ$ meeting the range of $D$ gives
+\begin{equation}\label{eq:dyad-sum-norm}
+ \sum_{d_0} w_{d_0} = \sum_{d_0} \frac{\|f_{d_0}\|^2}{d_0 X Y} \ll L^{4 C - 2 \gamma_Z}.
+\end{equation}
+\item If $\sum_{P \in \Omega_N^*} F_R(P) \ll d_0 X Y L^{-2 R E_{\mom}}$ uniformly in $d_0$ and $\eta + a_{\max} \le b$, then
+\begin{equation}\label{eq:dyad-sum-pairing}
+ \sum_{d_0} \frac{\bigl|\langle f_{d_0}, \widehat{A}_{C, N} f_{d_0} \rangle\bigr|}{d_0} \ll_{K, \delta_0} X Y L^{4 C - 2 \gamma_Z - E_{\mom}}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) On the support of $f_{d_0}$, a tuple $\mathbf{p}$ of product $g$ satisfies $P_1 = g m$ with $M < m \le 2 M$ and $d_0 Y M \le P_1 \le 16 d_0 Y M$, which gives $d_0 Y M \le 2 g M$ and $g M \le 16 d_0 Y M$, i.e.~\eqref{eq:active-d0}. Since the ratio of endpoints is $32 = 2^5$, at most $6$ powers of $2$ lie in $[g/(16 Y), 2 g/Y]$, and their reciprocals form a geometric series bounded by $2 \cdot (16 Y / g) = 32 Y / g$.
+
+(2) Because $\alpha \in \cC_N(M; C, Z)$ and $\beta \in \cC_N(N_2; C, Z)$, we have $\abs{\alpha_m} \le L^C R_Z(m)$ and $\abs{\beta_s} \le L^C R_Z(s)$. Since $M, N_2 \ge x^{1/5}/2$ and $Z = \exp(L^{\gamma_Z}) = x^{o(1)}$, the uniform Selberg upper-bound sieve (e.g.\ Aquila~\cite[Lemma~6.7]{Aquila2026}, with one forbidden residue class per prime $p \le Z$ and remainder $O(Z^2(\log 2Z)^{10}) = x^{o(1)} \ll M/\log Z$) yields
+\begin{align*}
+ \sum_{M < m \le 2 M} \abs{\alpha_m}^2 &\le L^{2 C} \sum_{M < m \le 2 M} R_Z(m) \ll L^{2 C} \frac{M}{\log Z}, \\
+ \sum_{N_2 < s \le 2 N_2} \abs{\beta_s}^2 &\le L^{2 C} \sum_{N_2 < s \le 2 N_2} R_Z(s) \ll L^{2 C} \frac{N_2}{\log Z}.
+\end{align*}
+Summing $\|f_{d_0}\|^2 / d_0$ over $d_0$ first and then over $\mathbf{p}$ via~\eqref{eq:active-d0} gives
+\begin{align*}
+ \sum_{d_0} \frac{\|f_{d_0}\|^2}{d_0 X Y}
+ &\le \frac{1}{X Y} \sum_{\mathbf{p}} \sigma(\mathbf{p}) \left(\sum_{d_0 \text{ active}} \frac{1}{d_0}\right) \left(\sum_{M < m \le 2 M} \abs{\alpha_m}^2\right) \left(\sum_{N_2 < s \le 2 N_2} \abs{\beta_s}^2\right) \\
+ &\ll L^{4 C - 2 \gamma_Z} \sum_{\mathbf{p}} \frac{\sigma(\mathbf{p})}{g(\mathbf{p})} \le L^{4 C - 2 \gamma_Z},
+\end{align*}
+since $\sum_{\mathbf{p}} \sigma(\mathbf{p})/g(\mathbf{p}) \le \prod_{i=1}^K \bigl((V_i^N)^{-1} \sum_{p \in P_i^N} p^{-1}\bigr)^{J+1} = 1$.
+
+(3) Insert $\sum_{P \in \Omega_N^*} F_R(P) \ll d_0 X Y L^{-2 R E_{\mom}}$, $\sup \abs{f_{d_0}} \le L^{2 C}$, and $(13 \Delta_{\blk})^{1/(2R)} = O_{K, \delta_0}(1)$ (since $\eta + a_{\max} \le b$) into~\eqref{eq:spectral-pairing}, noting that $(\sup \abs{f_{d_0}})^{1/R} = L^{2 C / R} = 1 + o(1)$:
+\[
+ \frac{\bigl|\langle f_{d_0}, \widehat{A}_{C, N} f_{d_0} \rangle\bigr|}{d_0} \ll_{K, \delta_0} X Y L^{-E_{\mom}}\, w_{d_0}^{1 - 1/(2 R)}.
+\]
+There are $\# d_0 \ll_K L^{\eta + a_{\max}}$ dyads, so $(\# d_0)^{1/(2 R)} = \exp(O_K((\log L)/L^b)) = O(1)$. Applying H\"older's inequality with exponents $(2 R / (2 R - 1), 2 R)$ and~\eqref{eq:dyad-sum-norm} gives
+\[
+ \sum_{d_0} w_{d_0}^{1 - 1/(2 R)} \le \left(\sum_{d_0} w_{d_0}\right)^{1 - 1/(2 R)} (\# d_0)^{1/(2 R)} \ll \bigl(L^{4 C - 2 \gamma_Z}\bigr)^{1 - 1/(2 R)} \ll L^{4 C - 2 \gamma_Z},
+\]
+since $L^{(2 \gamma_Z - 4 C)/(2 R)} = 1 + o(1)$. This proves~\eqref{eq:dyad-sum-pairing}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:RE-general}\textup{(RE1)} under the sharpened inequalities]
+Write $S_{d_0}=\abs{\langle f_{d_0},\widehat A_{C,N} f_{d_0}\rangle}/d_0$.
+By Proposition~\ref{prop:recovery-and-one-edge} it suffices to bound $\sum_{d_0} S_{d_0}$.
+Lemma~\ref{lem:Emem} bounds the memory error by $O_D(L^{-2DR})$ since $\gamma_M>b+a_{\max}$.
+Proposition~\ref{prop:local-moment} then gives $\abs{M_R^{\refop}}\ll L^{-2R E_{\mom}}$.
+Lemma~\ref{lem:coarse-walk}(2) and~\eqref{eq:enlarge-roots} give
+$\sum_{P\in\Omega_N^*}F_R(P)\ll d_0XY L^{-2R E_{\mom}}$ because $\gamma_B>b$ and $b<1$.
+Applying Lemma~\ref{lem:dyad-sum}(3) and~\eqref{eq:adm-sharp-prec} yields
+\[
+ \sum_{d_0} S_{d_0}\ll XY L^{4C-2\gamma_Z-E_{\mom}}\le XY L^{-A}.\qedhere
+\]
+\end{proof}
+
+% ============================================================================
+\section{Deduction of Theorems~\ref{thm:27} and~\ref{thm:9} and Corollary~\ref{cor:aquila-datum}}\label{sec:deduction}
+% ============================================================================
+
+Let $G_N(k) := \sum_{a \in A_N} \ind_{a \mid (N - k)} \ind_{\mathrm{prime}}((N - k)/a)$. For $\delta N\le x\le N/4$ and $y \in (x, 2 x]$ define $T_N(x; y) := \sum_{x < k \le y} \Lambda(k) G_N(k)$ and the main term
+\[
+ M_N(x; y) := \sum_{a \in A_N} \frac{\fS(a N)}{a} \int_x^y \frac{du}{\log((N - u)/a)}, \qquad \fS(a N) = \fS(N) \prod_{p \mid a} \frac{p - 1}{p - 2}.
+\]
+We first verify explicitly that Aquila's sifted Vaughan identity and Type~I estimate~\cite[Prop.~2.2, \S\S4.2--4.3]{Aquila2026} remain valid for small band exponents $0 < a_{\min} < a_{\max} < \gamma_Z < 1$ and high roughness cutoff $Z = \exp(L^{\gamma_Z})$ (in particular $\gamma_Z = 0.95$).
+
+\begin{proposition}[Adapted Sifted Vaughan Identity and Type~I Estimate]\label{prop:typeI-adapted}
+Fix $0 < a_{\min} = a_1 < \dots < a_K = a_{\max} < \gamma_Z < 1$, $\delta \in (0, 1/4)$, and $A_I > 0$. Put $Z := \exp(L^{\gamma_Z})$, $U_V = V_V := x^{1/5}$, and $F := G_N \ind_{(x, y]}$ for $x \in [\delta N, N/4]$ and $y \in (x, 2 x]$. Then for all sufficiently large $x$, uniformly in even $N$ and $y \in (x, 2 x]$:
+\begin{enumerate}
+\item $G_N(k) \in \{0, 1\}$ for $k \le 2 x(1 + L^{-5})$, and Aquila's sifted Vaughan identity holds:
+\begin{equation}\label{eq:vaughan}
+ T_N(x; y) = T_1(F) - T_2(F) + T_3(F) + O(Z),
+\end{equation}
+where
+\[
+ T_3(F) = \sum_{\substack{d > U_V,\ r > V_V \\ x < d r \le y}} \mu(d) R_Z(d) c_{V_V}(r) R_Z(r) G_N(d r), \qquad
+ c_{V_V}(r) = \sum_{\substack{\ell \mid r \\ \ell > V_V}} \Lambda(\ell) \in [0, \log r].
+\]
+\item The Type~I sums satisfy unconditionally
+\begin{equation}\label{eq:typeI-bound}
+ (T_1 - T_2)(F) = M_N(x; y) + O_{A_I, \delta, K, (a_i), \gamma_Z}\bigl(x L^{-A_I}\bigr).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $a \le \exp(2 K L^{a_{\max}}) = x^{o(1)}$ and $Z = \exp(L^{\gamma_Z}) = x^{o(1)}$, we have $h \ge N/(3 a) > \max(Z, \exp(2 L^{a_{\max}}))$ on $N - k \ge N/3$, so $G_N(k) \in \{0, 1\}$ just as in~\cite[Lemma~4.2(e)]{Aquila2026}. Multiplying Vaughan's identity on $x<n\le y$ by $R_Z(n)F(n)$ gives~\eqref{eq:vaughan} by complete multiplicativity of $R_Z$. The omitted prime powers $p^j\in(x,2x]$ with $p\le Z$ contribute at most $\|F\|_\infty\sum_{p\le Z}\log p\ll Z$, since at most one power of each $p$ lies in this interval~\cite[Prop.~2.2]{Aquila2026}.
+
+(2) In the Type~I argument of~\cite[Prop.~4.3]{Aquila2026}, the band conditions give $2<p<Z$ for $p\mid a$, $\#A_N\le\exp(2K L^{a_{\max}})=x^{o(1)}$, and $\sum_{a\in A_N}1/a=\prod_i V_i^N\le1$ by~\eqref{eq:Vi-asymp}. These bounds are uniform in $N$.
+\begin{itemize}
+\item In the sieve truncation on $k$ with $R_I := \lceil C_{\mathrm{tr}} \log L \rceil$, every modulus $m = q r$ satisfies $m \le Q_0 := x^{2/5} Z^{R_I} = x^{2/5+o(1)}$. Since $H_a=(N-x)/a=x^{1-o(1)}$, we have $Q_0\ll_B H_a^{1/2}(\log H_a)^{-B}$ for every fixed $B>0$. The progression estimate uses Bombieri--Vinogradov with a maximum over endpoints up to $H_a$. The weight $1$ or $\log((N-ah)/q)$ on $[(N-y)/a,H_a)$ has total variation at most $\log(y/x)\le\log 2$. The truncation counting error $x^{2/5} \#A_N Z^{R_I+1}=x^{2/5+o(1)}$ is negligible.
+\item In~\cite[Lemma~4.6]{Aquila2026}, Rankin's trick at $\sigma = 1/\log Z = L^{-\gamma_Z}$ bounds the smooth-divisor tail $\sum_{e > \sqrt{U_V}} \abs{g(e)}/e$ by $O(L^{\gamma_Z} \exp(-c L^{1 - \gamma_Z}))$. Although this is weaker than $e^{-c\sqrt{L}}$ when $\gamma_Z > 1/2$, for any fixed $\gamma_Z < 1$ it still satisfies $L^{O(1)} \exp(-c L^{1 - \gamma_Z}) \ll_{A_I, \gamma_Z} L^{-A_I - 2}$, which suffices in~\cite[(45)]{Aquila2026}. The Euler-product identity $\Sigma_g = \fS(N)/V_Z(N)$ and $\fS(N) V_Z(a N)/V_Z(N) = \fS(a N)$ remain exact since every $p \mid a$ satisfies $2 < p < Z$ and $p \nmid N$.
+\end{itemize}
+Collecting all errors gives~\eqref{eq:typeI-bound}.
+\end{proof}
+
+The Bombieri--Vinogradov constant used here is ineffective. Under Dirichlet GRH the progression step has an effective alternative. For a reduced class $c\bmod m$ and $t\in[(N-y)/a,H_a]$ the GRH prime number theorem in progressions gives
+$\abs{\pi(t;m,c)-\operatorname{li}(t)/\varphi(m)}\ll\sqrt{H_a}\log^2(2mH_a)$ with an effective constant. Here $t\asymp H_a$ and $t\ge m$ uniformly for large $x$, as required in~\cite[Thm.~1]{EHP2022} for $m\ge3$. The cases $m=1,2$ follow from the zeta explicit formula. Each modulus determines its $Z$-rough part $q$ and $Z$-smooth part $r$. The coefficient at $q$ is $O(L)$ and the weight has supremum $O(L)$ and bounded variation. Partial summation and summation over $a$ therefore bound the total progression error by
+$O(L^4 Q_0\sum_{a\in A_N}\sqrt{H_a})=O(x^{9/10+o(1)})$.
+
+\begin{proof}[Proof of Theorems~\ref{thm:27} and~\ref{thm:9} and Corollary~\ref{cor:aquila-datum}]
+Fix any $\theta\in[1/2,1)$ for which $\QRH(\theta)$ holds. The only use of this hypothesis in the deduction is through \textup{(RE2)} in Theorem~\ref{thm:RE-general}. One may take $\theta=1/2$ by~\cite{Alpoge2026} or $\theta=7/8$ by~\cite{QRH2026}.
+Let $x = N/4$, $\delta = 1/8$, $\delta_0 = \delta/5$, and $y \in (x, 2 x]$. Following Aquila~\cite[\S4.4, (46)--(47)]{Aquila2026} with Mellin smoothing exponent $B_{\mathrm{Mel}} = 5$: deleting terms with $(mn, N) > 1$ costs $E_{\mathrm{del}} \ll x L^3 / Z = o(x/L)$; smoothing $\ind_{(x, y]}$ and Mellin truncation at $\abs{v} \le L^{2 B_{\mathrm{Mel}}} = L^{10}$ cost $E_{\mathrm{sm}} + E_{\mathrm{Mel}} \ll x L^{3 - B_{\mathrm{Mel}}} + x^{1/2} L^2 = O(x L^{-2})$; and the $O(L)$ kept boxes $(M, N_2)$ all satisfy $(x, M, N_2) \in \cR_{\delta_0}(N)$, yielding
+\begin{equation}\label{eq:T3-reduce}
+ \abs{T_3(F)} \ll L \log L \cdot \max_{\substack{(M, N_2) \text{ kept} \\ \abs{v} \le L^{10}}} \sum_{Y \in 2^\ZZ} \abs{T_Y} + O(x L^{-2}), \qquad \abs{T_Y}^2 \ll \frac{X}{Y L} \left(\prod_{i=1}^K V_i^N\right)^2 Q_Y^{\sgn}(\alpha, \beta),
+\end{equation}
+where
+\begin{align*}
+ \alpha_m &= \mu(m) R_Z(m) \ind_{(m, N)=1} \ind_{(M, 2M]}(m) m^{iv} \in \cC_N^\mu(M; 5, Z), \\
+ \beta_n &= c_{V_V}(n) R_Z(n) \ind_{(n, N)=1} \ind_{(N_2, 2 N_2]}(n) n^{iv}.
+\end{align*}
+By Proposition~\ref{prop:typeI-adapted}(1),
+\begin{equation}\label{eq:beta-norm-majorant}
+ \abs{\widetilde{\beta}_n} := \frac{\abs{\beta_n}}{2 L} \le R_Z(n) \frac{\sum_{\ell \mid n} \Lambda(\ell)}{2 L} = R_Z(n) \frac{\log n}{2 L} \le R_Z(n)
+\end{equation}
+for large $x$, since the kept boxes start at $M\ge x^{1/5}$ and $n\le 2X/M<6x^{4/5}$. Thus $\widetilde{\beta} \in \cC_N(N_2; 0, Z)$ (and $\cC_N(N_2; 0.001, Z)$).
+
+For any fixed admissible tuple with $A > 5 + 2 a_{\max}$, Theorem~\ref{thm:RE-general} and the triangle inequality give $Q_Y^{\sgn}(\alpha, \widetilde{\beta}) \ll X Y L^{-A}$. By quadratic homogeneity in $\beta$, $Q_Y^{\sgn}(\alpha, \beta) = (2 L)^2 Q_Y^{\sgn}(\alpha, \widetilde{\beta}) \ll X Y L^{2 - A}$. Using $V_i^N < 1$ in~\eqref{eq:T3-reduce}, we obtain $\abs{T_Y} \ll X L^{(1 - A)/2}$. Since every $a \in A_N$ satisfies $\log a \le 2 K L^{a_{\max}}$ and $\psi_0(a/Y) \neq 0 \implies a/4 \le Y \le a$, at most $O_K(L^{a_{\max}})$ dyadic $Y$ contribute, so~\eqref{eq:T3-reduce} gives
+\[
+ \abs{T_3(F)} \ll_K x L^{\frac{3 - A}{2} + a_{\max}} \log L + O(x L^{-2}) = o(x/L),
+\]
+uniformly for $y \in (x, 2 x]$ because $A > 5 + 2 a_{\max} \implies \frac{3 - A}{2} + a_{\max} < -1$.
+
+We verify the explicit parameter inequalities for each theorem:
+\begin{itemize}
+\item \emph{Corollary~\ref{cor:aquila-datum}:} At Aquila's original datum, Theorem~\ref{thm:RE-general} discharges Hypothesis $\RE(\Bexp, \theta)$ directly, yielding $5{,}403$ and $4{,}603$ via~\cite[Cor.~B.1]{Aquila2026}. For $3{,}043$, taking $a_i = 0.1 + \frac{i}{1000(K+1)} \in (0.10, 0.101)$, $A = 5.204 > 5.202$, $C = 0.001$, $E_0 = 7.209 > A + 4C + 2 = 7.208$, $G = 12.209$, $A_0 = 17$, and $K = 3{,}042 > 200(E_0 + 8) = 3{,}041.8$ yields $T_3(F) \ll x L^{-1.001}\log L + O(x L^{-2}) = o(x/L)$.
+\item \emph{Theorem~\ref{thm:27}.} For $K=26$ we have $a=a_{26}=53/27000$ and $C=0$.
+With the conservative row of Table~\ref{tab:params}, $b-\eta-a=\gamma_B-b-\eta-a=\gamma_M-b-\eta-a=7/6750$ and $1-\gamma_B-a=11/5400$. The precision parameters give
+\[
+ E_{\mom}-A-\eta-a=\frac{179}{3375},\quad G-E_{\mom}=\frac1{20},\quad
+ A_0-G-a=\frac{32347}{27000},\quad \eta K-2G-\gamma_M=\frac{137}{500}.
+\]
+Thus \S\ref{subsec:conservative-return} gives exponent $-A-179/3375$ after dyadic summation.
+Write $\sigma_{27}=(A-5-2a)/2=2647/27000$. The Type~II exponent is $-1-\sigma_{27}$. For Aquila's bands $a_i \in (0.10, 0.101)$, the row with $K = 36$ in Table~\ref{tab:params} likewise satisfies~\eqref{eq:adm-cons-geom}--\eqref{eq:adm-cons-prec} strictly ($\eta K = 12.42 > 2 G + \gamma_M = 12.196$).
+\item \emph{Theorem~\ref{thm:9} ($\Omega = 9$):} Take $K = 8$, $a_i = 0.001 + \frac{i}{9000} \in (0.001, 0.002)$ (so $a_{\min} = a_1 = 1/900 > 0.001$ and $a_{\max} = a_8 = 17/9000 < 0.002$), $\gamma_Z = 0.95$, $\eta = 0.980$, $b = 0.983$, $\gamma_B = \gamma_M = 0.988$, $A = 5.005 > 5.004 > 5 + 2 a_{\max}$, $C = 0$, $E_{\mom} = 3.110$, $G = 3.200$, $A_0 = 5$. Every sharpened condition~\eqref{eq:adm-sharp-geom}--\eqref{eq:adm-sharp-prec} holds with strict margin:
+\begin{gather*}
+ \eta + a_{\max} < 0.982 < 0.983 = b, \qquad b + a_{\max} < 0.985 < 0.988 = \gamma_B = \gamma_M, \\
+ \gamma_B + a_{\max} < 0.990 < 1, \qquad A_0 = 5 > 3.202 > G + a_{\max}, \\
+ E_{\mom} + 2\gamma_Z = 3.110 + 1.900 = 5.010 > 5.005 = A, \\
+ \eta K = 0.980 \times 8 = 7.840 > 7.388 = 2 G + \gamma_M.
+\end{gather*}
+At these values the Type~II exponent $(3-A)/2+a_8$ equals $-1-11/18000$, so the factor $\log L$ in the preceding bound still leaves $o(x/L)$.
+\end{itemize}
+
+In every case, Proposition~\ref{prop:typeI-adapted} at $A_I=2$ and~\eqref{eq:vaughan} give $T_N(x;y)=M_N(x;y)+o(x/L)$ uniformly for $x<y\le2x$. For $K=26$ the error is $O_\theta(xL^{-1-\sigma_{27}}\log L)$. At most one power $p^j$ of each $p\le\sqrt{2x}$ lies in $(x,2x]$ with $j\ge2$. Removing those terms costs $O(\sqrt{x})$ by Chebyshev's bound and $0\le G_N\le1$ on the interval. If $E(u)=\sum_{x<p\le u}(\log p)G_N(p)-M_N(x;u)$, partial summation bounds its contribution to $P_N(x)$ by
+\[
+ \sup_{x\le u\le2x}|E(u)|
+ \left(\frac1{\log(2x)}+\int_x^{2x}\frac{du}{u\log^2u}\right)
+ =\frac{\sup_{x\le u\le2x}|E(u)|}{L}.
+\]
+Consequently
+\[
+ P_N(x) = \sum_{a \in A_N} \frac{\fS(a N)}{a} \int_x^{2 x} \frac{du}{\log u \cdot \log((N - u)/a)} + o\!\left(\frac{x}{L^2}\right).
+\]
+with error $O_\theta(xL^{-2-\sigma_{27}}\log L)$ for $K=26$.
+On $(x,2x]$ we have $\log((N-u)/a)=L(1+O_K(L^{a_{\max}-1}))$, $\log u=L+O(1)$ and $\fS(aN)/\fS(N)=1+O_K(e^{-L^{a_{\min}}})$.
+For a quantitative evaluation of the band mass, put $z_i=\exp(L^{a_i})$.
+Partial summation of the classical prime number theorem with remainder $O(t e^{-c\sqrt{\log t}})$ on $(z_i,z_i^2]$ gives $\sum_{z_i<p\le z_i^2}1/p=\log 2+O((1+\log z_i)e^{-c\sqrt{\log z_i}})$. The excluded primes dividing $N$ contribute at most $2L/z_i$. Thus for each fixed $B>0$ the product $\prod_i V_i^N$ equals $(\log 2)^K+O_{B,K,(a_i)}(L^{-B})$ uniformly in $N$.
+Since $1-a_{26}>\sigma_{27}$ and $\fS(N)\ge2C_2>1.32$, the relative error in~\eqref{eq:asymp-27} is $O_\theta(L^{-\sigma_{27}}\log L)$. The same evaluation gives~\eqref{eq:asymp-9}, and in both cases the main term guarantees $P_N(N/4)\ge1$ for every sufficiently large even $N$.
+\end{proof}
+
+\begin{corollary}[Prescribed factor counts of either parity]\label{cor:all-fixed-counts}
+Fix an integer $k\ge9$, put $K=k-1$ and $x=N/4$, and take $a_i=0.001+i/(1000(K+1))$ for $1\le i\le K$. Write $P_{N,K}(x)$ for $P_N(x)$ with these $K$ bands. As $N$ tends to infinity through the even integers,
+\[
+ P_{N,K}(x) \sim \fS(N)(\log 2)^K\,\frac{x}{(\log x)^2}.
+\]
+Thus for each fixed $k\ge9$, every even $N\ge N_0(k)$ has a prime $p\in(N/4,N/2]$ with $\Omega(N-p)=k$.
+\end{corollary}
+\begin{proof}
+Keep the other parameters of Theorem~\ref{thm:9}. The bounds $0.001<a_1<a_K<0.002$ give the same margins in~\eqref{eq:adm-sharp-geom}--\eqref{eq:adm-sharp-prec} and give $5+2a_K<5.004<A$. The remaining inequality is $\eta K\ge 0.980\cdot8=7.840>7.388=2G+\gamma_M$. The spacing $a_{i+1}-a_i=1/(1000k)$ gives the sufficient band-separation condition $L=\log(N/4)>2^{1000k}$, and~\eqref{eq:Vi-asymp} gives $\prod_i V_i^N\sim(\log 2)^K$. The Type~I estimate, the deduction from~\eqref{eq:T3-reduce}, and partial summation above now give the stated asymptotic. Each counted $N-p$ has one prime from each of the $K$ bands and the prime cofactor $h$.
+\end{proof}
+
+For $k=9$, band separation uses $L>2^{9000}=10^{2709.26\ldots}$. In the low-rank sum of Proposition~\ref{prop:local-moment} the rank-dependent loss in the exponent of $L$ per edge is at most
+\[
+ \frac{\kappa_0}{2R}\left(2G+2C_*+\frac{2\log\abs{\mathcal B}}{\log L}\right).
+\]
+For scale, put $y=\log L$. Keeping the leading exponents $1.971$ for $\abs{\mathcal B}$ and $22.904$ for the absolute edge bound, and evaluating $C_0$ at $2(22.904+3.110+2)$, gives the model loss $56.028\cdot56.150\, y e^{-y/900}$. On its decreasing branch it equals $G-E_{\mom}=0.090$ at $y\simeq1.82\cdot10^4$, or $\log_{10} L\simeq 7924$. The proof also absorbs the factor $C_{K,\rho}^{2R+1}$, the strict slack in $C_0$ and the implied constants. For the discarded histories in Lemma~\ref{lem:Emem}, $L^{\gamma_M-b-a_{\max}}$ must dominate the walk-count constant, and $L^{\gamma_M-b}/\log L=L^{0.005}/\log L$ must dominate the constants in the memory and moment bounds. The threshold at $\theta=1/2$ is $N_0(k,1/2)$. A numerical value would also require explicit constants in the reflected estimates.
+
+% ============================================================================
+\section{Concluding Remarks: Diagnostics and the Frontier Toward Goldbach}\label{sec:remarks}
+% ============================================================================
+
+\begin{remark}[Reproducible Finite-Instance Diagnostics]
+The accompanying scripts check the parameter inequalities and the following finite instances of the argument. They cover (i) exact $B_{d_0}/d_0$ recovery for $J = 1, 2$ with non-even $\psi_1$, zero added-vertex leakage and complex-conjugate rerooting in~\eqref{eq:38-split}, $N$-conjugacy and the $J_0$ shear, exhaustive verification of~\eqref{eq:block-size} on $344$ projective blocks, L\"u--Wang--Wu's prime-lifespan identity on $\PP^1(\FF_p)$, combined Parseval modulo $kN$ at both $(k, N) = 1$ and $(k, N) = 6$, the full Euler product in Lemma~\ref{lem:RE2-perron} with an imprimitive character, and the $e_j$ Newton--Girard identity; (ii) independent enumeration of $20{,}250$ determinant-$H$ matrix completions and $4{,}841$ residue classes testing Lemma~\ref{lem:root-count}; and (iii) direct verification of Lemma~\ref{lem:coarse-walk} on $400$ random coarse intervals, Lemma~\ref{lem:norm-damping} and~\eqref{eq:kappa-sum} on a compatible geometric closed walk with primes both inside and outside $S_0$, the pointwise rough majorant~\eqref{eq:beta-norm-majorant}, and Lemma~\ref{lem:dyad-sum} across $14$ dyadic scales.
+\end{remark}
+
+\begin{remark}[Why Eight Prescribed Small Factors Cannot Simply Be Deleted]\label{rem:goldbach-frontier}
+Eight is the minimum number of marks allowed by the sharpened inequalities together with the precision $A>5+2a_{\max}$ used in~\eqref{eq:T3-reduce}. Indeed, $\gamma_Z<1$ and $C\ge0$ give $G>E_{\mom}\ge A+4C-2\gamma_Z>3$, while $\gamma_M>b+a_{\max}>\eta$. Hence $\eta K>2G+\gamma_M>6+\eta$. Since $\eta<1$, this forces $K\ge8$.
+
+Although Theorem~\ref{thm:9} brings the fixed odd factor count down to $\Omega(N - p) = 9$, all eight auxiliary primes $p_1, \dots, p_8 \in P_i^N$ have size $N^{o(1)}$ and are structurally required by the current bilinear square $Q_Y^{\sgn}$. Indeed, if one deletes the auxiliary primes entirely by setting the sole mark to $a = 1$, then on the balanced box $x = N/4$, $M = N_2 = \sqrt{x}$ at twist $v = 0$, every unordered pair of distinct primes $r, s \in (M, \sqrt{2} M]$ avoiding $N$ contributes only $(r, s)$ and $(s, r)$ to $w = r s$, with normalized Vaughan coefficient $-\log(r s)/(2 L)$ of modulus at least $1/2$. By the prime number theorem this forces $Q_Y^{\sgn} \gg x / L^2$ unconditionally, contradicting any $O(x L^{-5.005})$ cancellation bound. Reaching rough odd partners---for instance, $P^-(N - p) > N^{1/10}$ with $\Omega(N - p)$ odd (which still allows up to nine prime factors, while permitting $N - p$ itself to be prime)---therefore requires a genuinely new parity-sensitive estimate beyond the present auxiliary-band square.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{Alpoge2026}
+L.~Alp\"oge, \emph{Lean proof of the Riemann hypothesis and Dirichlet GRH},
+November 2026. The declaration
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/d27f71347abceb76cd37dc8a5fccbe556ec2be90/src/Main.lean}{\texttt{LFunction\_ne\_zero\_of\_half\_lt\_re}}
+gives the zero-free half-plane in Definition~\ref{def:QRH}.
+A.~V.~Sutherland records the statement and independent kernel checks at
+\url{https://math.mit.edu/~drew/grh/}.
+
+\bibitem{Aquila2026}
+W.~Aquila,
+\emph{Conditional results at $N - p$: higher divisor sums, band-prime cofactors, and a conditional reduction},
+preprint, Hexagon Math 2611.00959v1 (24 November 2026).
+
+\bibitem{Chen1973}
+J.~R.~Chen,
+\emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes},
+Sci. Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{EHP2022}
+A.-M.~Ernvall-Hyt\"onen and N.~Paloj\"arvi,
+\href{https://doi.org/10.1090/mcom/3691}{\emph{Explicit bound for the number of primes in arithmetic progressions assuming the generalized Riemann hypothesis}},
+Math.~Comp. \textbf{91} (2022), 1317--1365.
+
+\bibitem{Estermann1961}
+T.~Estermann, \href{https://doi.org/10.1112/S0025579300002187}{\emph{On Kloosterman's sum}},
+Mathematika \textbf{8} (1961), 83--86.
+
+\bibitem{IK2004}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory},
+American Mathematical Society Colloquium Publications \textbf{53} (2004),
+\href{https://people.math.ethz.ch/~kowalski/ik-ant-exp-sums.pdf}{Chapter~11}.
+
+\bibitem{LWW2026v2}
+G.~L\"u, Z.~Wang, and J.~Wu,
+\emph{On the Hardy--Littlewood--Chowla conjecture},
+arXiv:2610.20242v2 (19 November 2026).
+
+\bibitem{MV2007}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\href{https://doi.org/10.1017/CBO9780511618314}{\emph{Multiplicative Number Theory I: Classical Theory}},
+Cambridge Studies in Advanced Mathematics \textbf{97}, Cambridge University Press.
+
+\bibitem{QRH2026}
+OpenAI, \emph{The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $\Re(s)>7/8$},
+30 September 2026.
+\href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{Lean declaration for Dirichlet characters}.
+
+\end{thebibliography}
+
+\end{document}
