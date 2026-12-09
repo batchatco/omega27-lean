@@ -112,6 +112,18 @@ zero errors). Two declarations raise `maxHeartbeats` locally above the global
 
 ---
 
+## Provenance and AI Disclosure
+
+The Lean 4 formalization, accompanying manuscripts, diagnostic scripts, and
+independent multi-model referee audits in this repository were produced with
+substantial assistance from large language models (Google Gemini, Anthropic
+Claude, and OpenAI Codex) under the author's direction. All 36 active Lean 4
+modules (92,731 lines) are type-checked by the Lean 4 kernel (`v4.30.0-rc2`)
+with zero `sorry`, zero custom axioms, and only Lean's three standard axioms
+`[propext, Classical.choice, Quot.sound]`.
+
+---
+
 ## Licenses
 
 - **Lean 4 code, Lake configuration, and scripts (`lean/`, `scripts/`, `lakefile.toml`, `lean-toolchain`):**

@@ -1127,6 +1127,10 @@ Eight is the minimum number of marks allowed by the sharpened inequalities toget
 Although Theorem~\ref{thm:9} brings the fixed odd factor count down to $\Omega(N - p) = 9$, all eight auxiliary primes $p_1, \dots, p_8 \in P_i^N$ have size $N^{o(1)}$ and are structurally required by the current bilinear square $Q_Y^{\sgn}$. Indeed, if one deletes the auxiliary primes entirely by setting the sole mark to $a = 1$, then on the balanced box $x = N/4$, $M = N_2 = \sqrt{x}$ at twist $v = 0$, every unordered pair of distinct primes $r, s \in (M, \sqrt{2} M]$ avoiding $N$ contributes only $(r, s)$ and $(s, r)$ to $w = r s$, with normalized Vaughan coefficient $-\log(r s)/(2 L)$ of modulus at least $1/2$. By the prime number theorem this forces $Q_Y^{\sgn} \gg x / L^2$ unconditionally, contradicting any $O(x L^{-5.005})$ cancellation bound. Reaching rough odd partners---for instance, $P^-(N - p) > N^{1/10}$ with $\Omega(N - p)$ odd (which still allows up to nine prime factors, while permitting $N - p$ itself to be prime)---therefore requires a genuinely new parity-sensitive estimate beyond the present auxiliary-band square.
 \end{remark}
 
+\section*{Provenance and AI Disclosure}
+
+The analytic derivations, exposition, diagnostic scripts, and independent multi-model audits in this manuscript were produced with substantial assistance from large language models (Google Gemini, Anthropic Claude, and OpenAI Codex) under the author's direction. The $\Omega(N - p) = 27$ theorem (Theorem~\ref{thm:27}) and its underlying reflected minor-arc, major-arc, smoothed-Perron, and Type~I/II estimates have been independently formalized and kernel-checked in Lean~4 (\url{https://github.com/batchatco/omega27-lean}, Zenodo DOI~\href{https://doi.org/10.5281/zenodo.24985231}{\texttt{10.5281/zenodo.24985231}}); the sharpened $\Omega(N - p) = 9$ estimates in \S\ref{sec:sharpened} are presented in prose only and have not yet been formalized in Lean.
+
 \begin{thebibliography}{9}
 
 \bibitem{Alpoge2026}

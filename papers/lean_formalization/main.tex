@@ -446,6 +446,10 @@ Three well-defined engineering and mathematical milestones remain to remove the 
 \item \emph{Discharging the Type~I progression hypothesis:} Although \code{BombieriVinogradovInput} asks for level $x^{1/2}/(\log x)^B$, the Type~I module (\code{ConcreteOmega27TypeI.lean}) actually invokes it only for moduli up to $Q_0 = Q_{\max} Z^{R_I}$ with $Q_{\max} \le U^2 = x^{2/5}$. Weakening the Type~I progression interface to level $x^{2/5 + o(1)}$ would let our already-proved smoothed-Perron bound (\code{qrh_implies_vonMangoldt}, valid for any $\sigma_0 > \theta$, summed over characters modulo $q$ together with the principal-character bound) discharge the progression input directly for any $\theta < 3/5$---in particular under \code{QRHStrong (1/2)}---without needing to push the contour to $\sigma_0 = 1/2$ or formalize the large sieve.
 \end{enumerate}
 
+\section*{Provenance and AI Disclosure}
+
+The Lean~4 formalization, mathematical exposition, and multi-model referee audits reported in this paper were produced with substantial assistance from large language models (Google Gemini, Anthropic Claude, and OpenAI Codex) under the author's direction. All 36 Lean~4 modules in the active import DAG (92{,}731 lines) are independently type-checked by the Lean~4 kernel (\code{v4.30.0-rc2}) with zero \code{sorry}, zero custom axioms, and only Lean's three standard axioms \code{[propext, Classical.choice, Quot.sound]}.
+
 \begin{thebibliography}{10}
 
 \bibitem{Alpoge2026}
