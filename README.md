@@ -112,6 +112,23 @@ zero errors). Two declarations raise `maxHeartbeats` locally above the global
 
 ---
 
+## Related Contemporaneous Preprints
+
+Contemporaneously with our early-December 2026 companion manuscript, unrefereed
+Zenodo preprints by K. Lin (29 November 2026,
+[DOI 10.5281/zenodo.24635814](https://doi.org/10.5281/zenodo.24635814)) and
+C. Karalis & R. Cleveland (4–7 December 2026,
+[DOI 10.5281/zenodo.24915629](https://doi.org/10.5281/zenodo.24915629) and
+[DOI 10.5281/zenodo.24867496](https://doi.org/10.5281/zenodo.24867496))
+independently pursued reflected bilinear estimates at $N - p$ in prose, with
+Karalis–Cleveland claiming representations down to $\Omega(N - p) = 8$ under a
+zero-free half-plane. Those preprints are prose-only; the distinctive
+contribution of this repository is the complete, machine-checked Lean 4
+formalization of the $\Omega(N - p) = 27$ theorem and its intermediate
+analytic/combinatorial machinery.
+
+---
+
 ## Provenance and AI Disclosure
 
 The Lean 4 formalization, accompanying manuscripts, diagnostic scripts, and

@@ -53,7 +53,7 @@
 
 \title[Formalized Proof of $\Omega(N - p) = 27$ in Lean~4]{A Formalized Proof of Prime Representations \texorpdfstring{$N = \lowercase{p} + \lowercase{m}$}{N = p + m} with Fixed Odd \texorpdfstring{$\Omega(N - \lowercase{p}) = 27$}{Omega(N - p) = 27} in Lean~4}
 \author{Bradley Arthur Taylor}
-\date{December 8, 2026}
+\date{December 9, 2026}
 
 \begin{document}
 
@@ -73,7 +73,7 @@ Let $N$ be a large even integer, and let $\Omega(n)$ denote the number of prime 
 
 In the unpublished companion analytic manuscript~\cite{Companion2026}, Hypothesis $\RE(\cB_{\exp}, \theta)$ was discharged in prose across all Type~II boxes, giving $\Omega(N - p) = 27$ under the conservative operator parameters ($K = 26$ auxiliary prime bands, retaining the global walk count of~\cite{LWW2026v2}) and proposing $\Omega(N - p) = 9$ under sharpened parameters ($K = 8$; the sharpened $\Omega = 9$ argument is not part of the present Lean formalization). That prose proof, however, imported several substantial analytic black boxes: the Weil--Estermann bound for Kloosterman sums~\cite{Estermann1961}, the local operator and good-state estimates~\textup{(4.26)--(4.31)} and \textup{(4.119)--(4.147)} of~\cite{LWW2026v2}, the one-dimensional upper-bound sieve, and the uniform Perron contour-shift estimate passing from $\QRH(\theta)$ to twisted prime sums.
 
-The purpose of the present paper is to document and explain a complete Lean~4 formalization of the $\Omega(N - p) = 27$ theorem that \emph{eliminates every one of those intermediate black boxes inside Lean}. Specifically, the 36-module, 92{,}731-line formalization rooted at \code{ConcreteOmega27Perron.lean} proves inside Lean~4 (\code{v4.30.0-rc2} + Mathlib):
+Contemporaneously with the development of~\cite{Companion2026}, unrefereed Zenodo preprints by Lin~\cite{Lin2026} (29 November 2026) and Karalis--Cleveland~\cite{KC2026bilinear,KC2026factors} (4--7 December 2026) independently pursued reflected bilinear estimates at a Goldbach target $N - p$ in prose, with Karalis--Cleveland claiming representations with $\Omega(N - p) = 8$ (and $\Omega(N - p) = j$ for every fixed $j \ge 8$) under a zero-free half-plane $\Re s > \beta_0$. Those manuscripts are prose-only and have not been formalized. The contribution of the present paper is not the sharpest prose factor count, but a complete, end-to-end machine-checked Lean~4 formalization of the $\Omega(N - p) = 27$ theorem that \emph{eliminates every intermediate analytic black box inside Lean}. Specifically, the 36-module, 92{,}731-line formalization rooted at \code{ConcreteOmega27Perron.lean} proves inside Lean~4 (\code{v4.30.0-rc2} + Mathlib):
 \begin{enumerate}
 \item an elementary $3/4$-exponent bound for complete Kloosterman sums $K_t(A, B)$ for \emph{all} moduli $t \ge 1$ (\code{KloostermanFourthMoment.lean}), following Kloosterman's 1926 fourth-moment method~\cite{Kloosterman1926} and completely replacing Weil--Estermann;
 \item the entire unconditional reflected minor-arc estimate~\textup{(RE1)} (\S\ref{sec:re1}), proving from scratch every L\"u--Wang--Wu good-state, return-moment, high-rank, low-rank, first-excess, and unmodified-edge bound together with all reflected $N$-scaling ingredients and exact recovery of the bilinear form $Q_Y^{\sgn} - Q_Y^{(N),\maj}$;
@@ -450,7 +450,7 @@ Three well-defined engineering and mathematical milestones remain to remove the 
 
 The Lean~4 formalization, mathematical exposition, and multi-model referee audits reported in this paper were produced with substantial assistance from large language models (Google Gemini, Anthropic Claude, and OpenAI Codex) under the author's direction. All 36 Lean~4 modules in the active import DAG (92{,}731 lines) are independently type-checked by the Lean~4 kernel (\code{v4.30.0-rc2}) with zero \code{sorry}, zero custom axioms, and only Lean's three standard axioms \code{[propext, Classical.choice, Quot.sound]}.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{16}
 
 \bibitem{Alpoge2026}
 L.~Alp\"oge, \emph{Lean proof of the Riemann hypothesis and Dirichlet GRH},
@@ -493,9 +493,30 @@ Mathematika \textbf{8} (1961), 83--86.
 H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory},
 American Mathematical Society Colloquium Publications \textbf{53} (2004).
 
+\bibitem{KC2026bilinear}
+C.~Karalis and R.~Cleveland,
+\emph{A bilinear estimate at a Goldbach target: two primes and a small multiplier},
+preprint, Zenodo (v1: 4 December 2026,
+DOI~\href{https://doi.org/10.5281/zenodo.24832945}{\texttt{10.5281/zenodo.24832945}};
+v4: 7 December 2026,
+DOI~\href{https://doi.org/10.5281/zenodo.24915629}{\texttt{10.5281/zenodo.24915629}}).
+
+\bibitem{KC2026factors}
+C.~Karalis and R.~Cleveland,
+\emph{The number of prime factors of $N - p$ and of $p + 2$},
+preprint, Zenodo (v1: 5 December 2026,
+DOI~\href{https://doi.org/10.5281/zenodo.24867496}{\texttt{10.5281/zenodo.24867496}};
+v4: 7 December 2026).
+
 \bibitem{Kloosterman1926}
 H.~D.~Kloosterman, \emph{On the representation of numbers in the form $ax^2 + by^2 + cz^2 + dt^2$},
 Acta Math. \textbf{49} (1926), 407--464.
+
+\bibitem{Lin2026}
+K.~Lin,
+\emph{Quantitative reflected binary Chowla, prime--M\"obius correlations, and rough parity},
+preprint, Zenodo (29 November 2026,
+DOI~\href{https://doi.org/10.5281/zenodo.24635814}{\texttt{10.5281/zenodo.24635814}}).
 
 \bibitem{LWW2026v2}
 G.~L\"u, Z.~Wang, and J.~Wu,
