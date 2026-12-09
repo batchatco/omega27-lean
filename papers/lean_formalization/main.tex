@@ -423,7 +423,7 @@ Zero \code{sorry}, zero \code{admit}, zero custom \code{axiom}. All audited decl
 
 \clearpage
 \begin{remark}[Reproducibility, Cold-Rebuild Verification, and Axiom Audit]
-The release archive packages all 36 Lean~4 modules as a self-contained Lake project (\code{lean-toolchain}, \code{lakefile.toml}, \code{lean/}, and \code{scripts/verify_lean.sh}) with global flag \code{-DmaxHeartbeats=200000} (two declarations raise \code{maxHeartbeats} locally: \code{Proposition45OneEdge.lean:752} to \code{400000} and \code{Lemma31AndCor32Concrete.lean:2238} to \code{2400000}). To verify a fresh checkout from scratch:
+The release archive (\url{https://github.com/batchatco/omega27-lean}, tag \code{v1.0.0}; Zenodo DOI \href{https://doi.org/10.5281/zenodo.24985231}{\texttt{10.5281/zenodo.24985231}}) packages all 36 Lean~4 modules as a self-contained Lake project (\code{lean-toolchain}, \code{lakefile.toml}, \code{lean/}, and \code{scripts/verify_lean.sh}) with global flag \code{-DmaxHeartbeats=200000} (two declarations raise \code{maxHeartbeats} locally: \code{Proposition45OneEdge.lean:752} to \code{400000} and \code{Lemma31AndCor32Concrete.lean:2238} to \code{2400000}). To verify a fresh checkout from scratch:
 \begin{enumerate}
 \item install \code{leanprover/lean4:v4.30.0-rc2} and fetch prebuilt Mathlib \code{.olean} files for commit \code{5450b53e5ddc75d46418fabb605edbf36bd0beb6};
 \item check the source manifest and build all 36 modules through \code{ConcreteOmega27Perron.lean}:
@@ -468,8 +468,9 @@ Sci. Sinica \textbf{16} (1973), 157--176.
 
 \bibitem{Companion2026}
 B.~A.~Taylor, \emph{Prime representations $N = p + a h$ with fixed odd $\Omega(N - p) = 9$},
-companion analytic manuscript in this release archive, \code{papers/analytic_manuscript/main.tex}
-(dated 3 December 2026; SHA-256 prefix \code{6b7a829d5d53}).
+companion analytic manuscript archived at Zenodo,
+DOI~\href{https://doi.org/10.5281/zenodo.24985231}{\texttt{10.5281/zenodo.24985231}}
+and \url{https://github.com/batchatco/omega27-lean} (\code{papers/analytic_manuscript/main.tex}, dated 3 December 2026).
 
 \bibitem{Davenport2000}
 H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery,

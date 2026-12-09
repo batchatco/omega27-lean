@@ -1,5 +1,7 @@
 # Prime Representations $N = p + m$ with Fixed Odd $\Omega(N - p) = 27$ in Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24985231.svg)](https://doi.org/10.5281/zenodo.24985231)
+
 This archive contains:
 
 1. **Lean 4 formalization (`lean/`, 36 modules, 92,731 lines):** a zero-`sorry`,
